@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NUSU AI</title>
+  <title>AI_ASSISTANT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -309,9 +309,9 @@
     }
     .orb-brand {
       font-family: 'Orbitron', sans-serif;
-      font-size: 24px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: #ffffff;
       text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
       margin-top: 4px;
@@ -606,10 +606,10 @@
       <div class="orb-core">
         <div class="orb-crown">👑</div>
         <div class="orb-n-wrap">
-          <div class="orb-n" id="orbLetter">N</div>
+          <div class="orb-n" id="orbLetter">A</div>
           <div class="saturn-ring"></div>
         </div>
-        <div class="orb-brand" id="brandTitle">NUSU AI</div>
+        <div class="orb-brand" id="brandTitle">AI_ASSISTANT</div>
         <div class="orb-sub">YOUR PERSONAL ASSISTANT</div>
       </div>
     </div>
@@ -617,7 +617,7 @@
     <div class="speaking-wrap">
       <div class="speaking-pill">
         <span class="speaking-dot"></span>
-        <span id="statusLabel">NUSU AI SPEAKING...</span>
+        <span id="statusLabel">AI_ASSISTANT SPEAKING...</span>
       </div>
       <div class="interrupt-hint" id="hintLabel">Tap mic to interrupt</div>
     </div>
@@ -669,11 +669,11 @@
 
   <div class="chat-overlay" id="chatOverlay">
     <div class="chat-top">
-      <strong style="color:#5ce1ff;font-family:'Orbitron',sans-serif;">NUSU AI CHAT</strong>
+      <strong style="color:#5ce1ff;font-family:'Orbitron',sans-serif;">AI_ASSISTANT CHAT</strong>
       <button class="neon-circle" id="closeChatBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
     </div>
     <div class="chat-log" id="chatLog">
-      <div class="bubble ai">হ্যালো! আমি NUSU AI। কথা বলুন বা নিচে লিখুন।</div>
+      <div class="bubble ai">হ্যালো! আমি AI_ASSISTANT। কথা বলুন বা নিচে লিখুন।</div>
     </div>
     <form class="chat-form" id="chatForm">
       <input type="text" id="chatInput" placeholder="কিছু লিখুন..." autocomplete="off" />
@@ -795,7 +795,7 @@
         addBubble(reply, "ai");
         speakText(reply);
       } catch (err) {
-        addBubble("Worker কানেক্ট হয়নি। আগে WORKER_URL সেট করুন।", "ai");
+        addBubble("Worker কানেক্ট হয়নি। CORS বা Worker কোড চেক করুন।", "ai");
         statusLabel.textContent = `${BRAND_NAME} READY...`;
       }
     }
@@ -841,7 +841,7 @@
     }
 
     document.getElementById("langCard").onclick = () => {
-      speakText("হ্যালো, আমি নুসু এআই। কেমন আছেন?");
+      speakText("হ্যালো, আমি AI Assistant। কেমন আছেন?");
     };
   </script>
 </body>
