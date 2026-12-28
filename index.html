@@ -595,7 +595,7 @@
       gap: 2px;
       color: #94a3b8;
       font-size: 10px;
-      padding: 6px 8px;
+      padding: 6px 7px;
       border-radius: 16px;
       border: 1px solid transparent;
       cursor: pointer;
@@ -607,8 +607,8 @@
       background: rgba(0, 217, 255, 0.12);
     }
     .dock-mic {
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       margin-top: -34px;
       border: 3px solid #ffffff;
@@ -701,7 +701,6 @@
       border-color: #22c55e;
     }
 
-    /* Messenger Modal Styles */
     .msg-status {
       font-size: 12px;
       color: #7eeeff;
@@ -769,7 +768,7 @@
   <div class="phone-frame" id="appFrame">
     <div class="top-bar">
       <div class="side-btns">
-        <button class="neon-circle" id="openChatBtn" title="Chat">💬</button>
+        <button type="button" class="neon-circle" id="openChatBtn" title="Chat">💬</button>
       </div>
 
       <div class="top-avatar-pill">
@@ -784,8 +783,8 @@
       </div>
 
       <div class="side-btns">
-        <button class="neon-circle" id="settingsBtn" title="Settings">⚙️</button>
-        <button class="neon-circle" id="addChannelBtn" title="Channel">+</button>
+        <button type="button" class="neon-circle" id="settingsBtn" title="Settings">⚙️</button>
+        <button type="button" class="neon-circle" id="addChannelBtn" title="Channel">+</button>
       </div>
     </div>
 
@@ -858,20 +857,21 @@
     <div class="dock">
       <div class="dock-btn active" id="dockHome"><div>🏠</div><div>Home</div></div>
       <div class="dock-btn" id="dockChat"><div>💬</div><div>Chat</div></div>
-      <button class="dock-mic" id="micBtn" title="Speak">🎤</button>
+      <button type="button" class="dock-mic" id="micBtn" title="Speak">🎤</button>
       <div class="dock-btn" id="dockMessenger"><div>📨</div><div>ম্যাসেঞ্জার</div></div>
+      <div class="dock-btn" id="dockUpdates"><div>🕘</div><div>History</div></div>
       <div class="dock-btn" id="dockSettings"><div>⚙️</div><div>Settings</div></div>
     </div>
   </div>
 
-  <!-- Messenger Modal (Group Chat + Voice Auto-Typing + Agora 1-to-1 & Group Call) -->
+  <!-- Messenger Modal -->
   <div class="modal" id="messengerModal">
     <div class="modal-header">
       <div>
         <span class="modal-title">ম্যাসেঞ্জার — <span id="msgGroupTitle">General</span></span>
         <div class="msg-status" id="msgCallStatus">কল স্ট্যাটাস: অফলাইন</div>
       </div>
-      <button class="neon-circle" id="closeMessengerBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+      <button type="button" class="neon-circle" id="closeMessengerBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
     </div>
 
     <div style="display:flex;gap:8px;margin-bottom:10px;">
@@ -914,7 +914,7 @@
   <div class="modal" id="screenModal">
     <div class="modal-header">
       <span class="modal-title">LIVE SCREEN & CAM</span>
-      <button class="neon-circle" id="closeScreenBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+      <button type="button" class="neon-circle" id="closeScreenBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
     </div>
 
     <video id="screenPreview" autoplay playsinline muted style="display:none;width:100%;border-radius:12px;background:#020617;border:1px solid rgba(0,217,255,0.35);max-height:46vh;object-fit:contain;"></video>
@@ -943,8 +943,8 @@
     <div class="chat-top">
       <strong style="color:#5ce1ff;font-family:'Orbitron',sans-serif;">AI_ASSISTANT CHAT</strong>
       <div style="display:flex;gap:8px;align-items:center;">
-        <button class="neon-circle" id="newChatBtn" title="New Chat" style="width:34px;height:34px;font-size:14px;">↻</button>
-        <button class="neon-circle" id="closeChatBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+        <button type="button" class="neon-circle" id="newChatBtn" title="New Chat" style="width:34px;height:34px;font-size:14px;">↻</button>
+        <button type="button" class="neon-circle" id="closeChatBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
       </div>
     </div>
     <div class="chat-log" id="chatLog">
@@ -969,7 +969,7 @@
   <div class="modal" id="channelModal">
     <div class="modal-header">
       <span class="modal-title">CHANNELS</span>
-      <button class="neon-circle" id="closeChannelBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+      <button type="button" class="neon-circle" id="closeChannelBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
     </div>
     <div style="display:flex; flex-direction:column; gap:10px;">
       <a href="https://t.me/EARNING_ZONE_0_1" target="_blank" rel="noopener noreferrer" style="padding:12px; border-radius:10px; background:#0f172a; color:#5ce1ff; text-decoration:none; border:1px solid #1e293b;">📌 EARNING ZONE 0 1</a>
@@ -981,28 +981,28 @@
   <div class="modal" id="settingsModal">
     <div class="modal-header">
       <span class="modal-title">SETTINGS</span>
-      <button class="neon-circle" id="closeSettingsBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+      <button type="button" class="neon-circle" id="closeSettingsBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
     </div>
 
     <div class="setting-group">
       <span class="setting-label">Language Mode (Auto / Bangla / English)</span>
       <div class="chip-row" id="langChips">
-        <button class="chip-btn active" data-lang="auto">Auto</button>
-        <button class="chip-btn" data-lang="bn">Bangla</button>
-        <button class="chip-btn" data-lang="en">English</button>
+        <button type="button" class="chip-btn active" data-lang="auto">Auto</button>
+        <button type="button" class="chip-btn" data-lang="bn">Bangla</button>
+        <button type="button" class="chip-btn" data-lang="en">English</button>
       </div>
     </div>
 
     <div class="setting-group">
       <span class="setting-label">Voice Gender Switch</span>
       <div class="chip-row" id="voiceChips">
-        <button class="chip-btn active" data-voice="female">Female</button>
-        <button class="chip-btn" data-voice="male">Male</button>
-        <button class="chip-btn" data-voice="auto">Auto</button>
+        <button type="button" class="chip-btn active" data-voice="female">Female</button>
+        <button type="button" class="chip-btn" data-voice="male">Male</button>
+        <button type="button" class="chip-btn" data-voice="auto">Auto</button>
       </div>
     </div>
 
-    <button id="testVoiceBtn" style="padding:12px;border-radius:12px;background:#00d9ff;color:#020617;font-weight:700;border:none;cursor:pointer;">Test Voice</button>
+    <button type="button" id="testVoiceBtn" style="padding:12px;border-radius:12px;background:#00d9ff;color:#020617;font-weight:700;border:none;cursor:pointer;">Test Voice</button>
   </div>
 
   <!-- Memories Modal -->
@@ -1010,8 +1010,8 @@
     <div class="modal-header">
       <span class="modal-title">MEMORIES</span>
       <div style="display:flex;gap:8px;align-items:center;">
-        <button class="neon-circle" id="clearMemoriesBtn" title="Clear All" style="width:34px;height:34px;font-size:13px;">🗑️</button>
-        <button class="neon-circle" id="closeMemoriesBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+        <button type="button" class="neon-circle" id="clearMemoriesBtn" title="Clear All" style="width:34px;height:34px;font-size:13px;">🗑️</button>
+        <button type="button" class="neon-circle" id="closeMemoriesBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
       </div>
     </div>
 
@@ -1036,7 +1036,7 @@
   <div class="modal" id="updatesModal">
     <div class="modal-header">
       <span class="modal-title">UPDATES & HISTORY</span>
-      <button class="neon-circle" id="closeUpdatesBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+      <button type="button" class="neon-circle" id="closeUpdatesBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
     </div>
     <div id="updatesLog" style="color:#94a3b8;font-size:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
   </div>
@@ -1044,7 +1044,7 @@
   <script>
     const WORKER_URL = "https://ai-assistant.rakiblslim286.workers.dev";
     const AGORA_APP_ID = "b2d0e3b525684f72a0519b64ece9ab8e";
-    const AGORA_TOKEN_WORKER_URL = "https://YOUR-AGORA-TOKEN-WORKER.workers.dev";
+    const AGORA_TOKEN_WORKER_URL = "https://ai-assistant.rakiblslim286.workers.dev/token";
     const BRAND_NAME = "AI_ASSISTANT";
 
     const appFrame = document.getElementById("appFrame");
@@ -1107,7 +1107,6 @@
     let voicePreference = localStorage.getItem("ai_voice_pref") || "female";
     let lastDetectedLang = "bn";
 
-    // Messenger state (fallback to localStorage if Firebase not configured yet)
     const MSG_STORAGE_KEY = "ai_messenger_fallback_v1";
     let msgState = JSON.parse(localStorage.getItem(MSG_STORAGE_KEY) || "null") || {
       currentGroup: "General",
@@ -1424,7 +1423,7 @@
         addBubble(reply, "ai", outImg);
         chatHistory.push({ role: "model", text: reply });
         speak(reply, { resumeAfter: shouldListen, lang: detectLanguage(reply) });
-      } catch (err) {
+      } catch (_) {
         isThinking = false;
         if (!silentFrame) addBubble("Worker কানেক্ট হয়নি। CORS বা Worker কোড চেক করুন।", "ai");
         if (shouldListen) scheduleRestart(350);
@@ -1450,6 +1449,11 @@
     document.getElementById("dockHome").onclick = () => {
       closeChat();
       messengerModal.classList.remove("open");
+      channelModal.classList.remove("open");
+      settingsModal.classList.remove("open");
+      memoriesModal.classList.remove("open");
+      updatesModal.classList.remove("open");
+      screenModal.classList.remove("open");
     };
     document.getElementById("newChatBtn").onclick = () => {
       clearAttachedPhoto();
@@ -1776,7 +1780,6 @@
       else stopListening(false);
     };
 
-    // Messenger Voice Auto-Typing
     let msgRec = null;
     let msgListening = false;
     document.getElementById("msgVoiceBtn").onclick = () => {
@@ -1802,7 +1805,6 @@
       btn.textContent = "⏹️";
     };
 
-    // Agora RTC (1-to-1 & Group Audio/Video Call)
     const agoraClient = AgoraRTC.createClient({ mode: "rtc", codec: "vp8" });
     let localAudioTrack = null;
     let localVideoTrack = null;
@@ -1843,9 +1845,10 @@
         setMsgCallStatus(`"${channel}" রুমে কানেক্ট হচ্ছে...`);
 
         let token = null;
-        if (AGORA_TOKEN_WORKER_URL && !AGORA_TOKEN_WORKER_URL.includes("YOUR-AGORA-TOKEN-WORKER")) {
-          const r = await fetch(`${AGORA_TOKEN_WORKER_URL}?channel=${encodeURIComponent(channel)}&uid=${uid}`);
-          const j = await r.json();
+        if (AGORA_TOKEN_WORKER_URL) {
+          const sep = AGORA_TOKEN_WORKER_URL.includes("?") ? "&" : "?";
+          const r = await fetch(`${AGORA_TOKEN_WORKER_URL}${sep}channel=${encodeURIComponent(channel)}&uid=${uid}`);
+          const j = await r.json().catch(() => ({}));
           token = j.token || null;
         }
 
@@ -1895,7 +1898,6 @@
     };
     document.getElementById("agoraLeaveBtn").onclick = leaveAgoraCall;
 
-    // Local fallback handlers (overridden automatically once Firebase module loads)
     function renderFallbackMessenger() {
       const gList = document.getElementById("msgGroupList");
       document.getElementById("msgGroupTitle").textContent = msgState.currentGroup;
@@ -1903,6 +1905,7 @@
       gList.innerHTML = "";
       Object.keys(msgState.groups).forEach(g => {
         const b = document.createElement("button");
+        b.type = "button";
         b.className = "chip-btn" + (g === msgState.currentGroup ? " active" : "");
         b.textContent = g;
         b.onclick = () => { msgState.currentGroup = g; renderFallbackMessenger(); };
@@ -1965,19 +1968,26 @@
   <!-- Firebase Realtime Database Live Group & Messaging -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, set, push, onValue, get, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const FIREBASE_CONFIG = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyCFxoHsHcgg3342p1p0fYNoHCfX3jsiycA",
+      authDomain: "aiassistant-d3a96.firebaseapp.com",
+      databaseURL: "https://aiassistant-d3a96-default-rtdb.firebaseio.com",
+      projectId: "aiassistant-d3a96",
+      storageBucket: "aiassistant-d3a96.firebasestorage.app",
+      messagingSenderId: "767302373895",
+      appId: "1:767302373895:web:ce24af0b2264bd459ed0a2",
+      measurementId: "G-6GSW2Q7XLB"
     };
 
-    if (!FIREBASE_CONFIG.apiKey.startsWith("YOUR_")) {
+    const escapeText = (s) => String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    if (!FIREBASE_CONFIG.apiKey.includes("...") && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_")) {
       const app = initializeApp(FIREBASE_CONFIG);
       const db = getDatabase(app);
       const sender = localStorage.getItem("ai_msg_sender") || ("User_" + Math.floor(1000 + Math.random() * 9000));
@@ -1994,17 +2004,22 @@
         unsubMsgs = onValue(ref(db, `messages/${groupName}`), (snap) => {
           const box = document.getElementById("msgBox");
           const list = Object.values(snap.val() || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-          box.innerHTML = list.map(m => `<div class="msg-item"><div class="msg-meta">${m.sender || "User"} • ${m.time || ""}</div><div>${m.text || ""}</div></div>`).join("");
+          box.innerHTML = list.map(m => `<div class="msg-item"><div class="msg-meta">${escapeText(m.sender || "User")} • ${escapeText(m.time || "")}</div><div>${escapeText(m.text || "")}</div></div>`).join("");
           box.scrollTop = box.scrollHeight;
         });
       }
 
-      onValue(ref(db, "groups"), (snap) => {
-        const groups = snap.val() || { General: true };
+      onValue(ref(db, "groups"), async (snap) => {
+        const groups = snap.val();
+        if (!groups) {
+          await set(ref(db, "groups/General"), { createdBy: "System", createdAt: serverTimestamp() });
+          return;
+        }
         const gList = document.getElementById("msgGroupList");
         gList.innerHTML = "";
         Object.keys(groups).forEach(g => {
           const b = document.createElement("button");
+          b.type = "button";
           b.className = "chip-btn" + (g === currentGroup ? " active" : "");
           b.textContent = g;
           b.onclick = () => selectFbGroup(g);
@@ -2033,6 +2048,12 @@
           ts: Date.now()
         });
       };
+
+      get(ref(db, "groups/General")).then((snap) => {
+        if (!snap.exists()) {
+          set(ref(db, "groups/General"), { createdBy: "System", createdAt: serverTimestamp() });
+        }
+      }).catch(() => {});
 
       selectFbGroup("General");
     }
