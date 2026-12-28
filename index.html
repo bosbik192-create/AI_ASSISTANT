@@ -704,14 +704,88 @@
     .msg-status {
       font-size: 12px;
       color: #7eeeff;
-      margin-bottom: 10px;
+      margin-top: 2px;
     }
-    .msg-groups {
+
+    /* Telegram-style Chat List Rows */
+    .tg-row {
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(0, 217, 255, 0.22);
+      text-decoration: none;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
+    .tg-row:active,
+    .tg-row.active {
+      border-color: #00d9ff;
+      background: rgba(8, 33, 62, 0.95);
+    }
+    .tg-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: #020617;
+      background: linear-gradient(135deg, #38f2ff, #0284c7);
+      box-shadow: 0 0 12px rgba(0, 217, 255, 0.35);
+    }
+    .tg-avatar.channel {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+    }
+    .tg-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .tg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .tg-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tg-time {
+      font-size: 10.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .tg-preview {
+      font-size: 12px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .tg-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 217, 255, 0.18);
+      color: #5ce1ff;
+      border: 1px solid rgba(0, 217, 255, 0.35);
+      white-space: nowrap;
+    }
+
     .msg-videos {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -739,7 +813,7 @@
     .msg-box {
       flex: 1;
       min-height: 180px;
-      max-height: 260px;
+      max-height: 300px;
       overflow-y: auto;
       background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(0, 217, 255, 0.25);
@@ -864,50 +938,87 @@
     </div>
   </div>
 
-  <!-- Messenger Modal -->
+  <!-- Telegram-style Messenger Modal -->
   <div class="modal" id="messengerModal">
     <div class="modal-header">
       <div>
-        <span class="modal-title">ম্যাসেঞ্জার — <span id="msgGroupTitle">General</span></span>
+        <span class="modal-title" id="msgHeaderTitle">Messenger</span>
         <div class="msg-status" id="msgCallStatus">কল স্ট্যাটাস: অফলাইন</div>
       </div>
-      <button type="button" class="neon-circle" id="closeMessengerBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="neon-circle" id="msgBackBtn" title="Chats" style="display:none;width:34px;height:34px;font-size:14px;">←</button>
+        <button type="button" class="neon-circle" id="closeMessengerBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+      </div>
     </div>
 
-    <div style="display:flex;gap:8px;margin-bottom:10px;">
+    <!-- Chat List View -->
+    <div id="msgListView" style="display:flex;flex-direction:column;gap:8px;flex:1;overflow-y:auto;">
       <input
         type="text"
-        id="newGroupInput"
-        placeholder="নতুন গ্রুপের নাম..."
-        style="flex:1;min-width:0;height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(0,217,255,0.4);background:#0f172a;color:#fff;font-size:13px;outline:none;"
+        id="msgSearchInput"
+        placeholder="Search chats or groups..."
+        style="height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;"
       />
-      <button type="button" class="live-btn primary" id="createGroupBtn" style="padding:0 12px;">+ গ্রুপ</button>
+
+      <div style="display:flex;gap:8px;">
+        <input
+          type="text"
+          id="newGroupInput"
+          placeholder="নতুন গ্রুপের নাম..."
+          style="flex:1;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;"
+        />
+        <button type="button" class="live-btn primary" id="createGroupBtn" style="padding:0 12px;">+ গ্রুপ</button>
+      </div>
+
+      <a href="https://t.me/EARNING_ZONE_0_1" target="_blank" rel="noopener noreferrer" class="tg-row" data-search="earning zone 0 1 telegram channel">
+        <div class="tg-avatar channel">EZ</div>
+        <div class="tg-meta">
+          <div class="tg-top">
+            <span class="tg-name">EARNING ZONE 0 1</span>
+            <span class="tg-badge">Channel</span>
+          </div>
+          <div class="tg-preview">Telegram চ্যানেল • Open ↗</div>
+        </div>
+      </a>
+
+      <a href="https://t.me/FB_IG_Account_Sale" target="_blank" rel="noopener noreferrer" class="tg-row" data-search="fb ig account sale telegram channel">
+        <div class="tg-avatar channel">FB</div>
+        <div class="tg-meta">
+          <div class="tg-top">
+            <span class="tg-name">FB IG Account Sale</span>
+            <span class="tg-badge">Channel</span>
+          </div>
+          <div class="tg-preview">Telegram চ্যানেল • Open ↗</div>
+        </div>
+      </a>
+
+      <div id="msgGroupList" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
 
-    <div class="msg-groups" id="msgGroupList"></div>
+    <!-- Active Room View -->
+    <div id="msgRoomView" style="display:none;flex-direction:column;flex:1;min-height:0;">
+      <div class="live-controls" style="margin-top:0;">
+        <button type="button" class="live-btn primary" id="agoraAudioBtn">📞 অডিও কল</button>
+        <button type="button" class="live-btn primary" id="agoraVideoBtn">🎥 ভিডিও কল</button>
+        <button type="button" class="live-btn" id="agoraMuteBtn">🔇 মিউট</button>
+        <button type="button" class="live-btn danger" id="agoraLeaveBtn">❌ কল কাটুন</button>
+      </div>
 
-    <div class="live-controls" style="margin-top:0;">
-      <button type="button" class="live-btn primary" id="agoraAudioBtn">📞 অডিও কল</button>
-      <button type="button" class="live-btn primary" id="agoraVideoBtn">🎥 ভিডিও কল</button>
-      <button type="button" class="live-btn" id="agoraMuteBtn">🔇 মিউট</button>
-      <button type="button" class="live-btn danger" id="agoraLeaveBtn">❌ কল কাটুন</button>
+      <div class="msg-videos" id="agoraVideos"></div>
+      <div class="msg-box" id="msgBox"></div>
+
+      <form id="msgForm" style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="live-btn" id="msgVoiceBtn" style="padding:0 10px;height:42px;">🎙️</button>
+        <input
+          type="text"
+          id="msgInput"
+          placeholder="মেসেজ লিখুন বা ভয়েস অন করুন..."
+          autocomplete="off"
+          style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:999px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:13px;outline:none;"
+        />
+        <button type="submit" class="live-btn primary" style="padding:0 14px;height:42px;border-radius:999px;">পাঠান</button>
+      </form>
     </div>
-
-    <div class="msg-videos" id="agoraVideos"></div>
-
-    <div class="msg-box" id="msgBox"></div>
-
-    <form id="msgForm" style="display:flex;gap:6px;align-items:center;">
-      <button type="button" class="live-btn" id="msgVoiceBtn" style="padding:0 10px;height:42px;">🎙️</button>
-      <input
-        type="text"
-        id="msgInput"
-        placeholder="মেসেজ লিখুন বা ভয়েস অন করুন..."
-        autocomplete="off"
-        style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:999px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:13px;outline:none;"
-      />
-      <button type="submit" class="live-btn primary" style="padding:0 14px;height:42px;border-radius:999px;">পাঠান</button>
-    </form>
   </div>
 
   <!-- Screen Share / Live Modal -->
@@ -1067,6 +1178,12 @@
     const chatAttachClear = document.getElementById("chatAttachClear");
 
     const messengerModal = document.getElementById("messengerModal");
+    const msgListView = document.getElementById("msgListView");
+    const msgRoomView = document.getElementById("msgRoomView");
+    const msgBackBtn = document.getElementById("msgBackBtn");
+    const msgHeaderTitle = document.getElementById("msgHeaderTitle");
+    const msgSearchInput = document.getElementById("msgSearchInput");
+
     const channelModal = document.getElementById("channelModal");
     const settingsModal = document.getElementById("settingsModal");
     const memoriesModal = document.getElementById("memoriesModal");
@@ -1110,7 +1227,9 @@
     const MSG_STORAGE_KEY = "ai_messenger_fallback_v1";
     let msgState = JSON.parse(localStorage.getItem(MSG_STORAGE_KEY) || "null") || {
       currentGroup: "General",
-      groups: { General: [{ sender: "System", text: "গ্রুপে স্বাগতম! Firebase যুক্ত করলে সবার ডিভাইসে লাইভ সিঙ্ক হবে।", time: "" }] }
+      groups: {
+        General: [{ sender: "System", text: "গ্রুপে স্বাগতম! Firebase যুক্ত করলে সবার ডিভাইসে লাইভ সিঙ্ক হবে।", time: "" }]
+      }
     };
     window.__msgCurrentGroup = msgState.currentGroup;
 
@@ -1133,6 +1252,33 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
+    function showMessengerListView() {
+      msgListView.style.display = "flex";
+      msgRoomView.style.display = "none";
+      msgBackBtn.style.display = "none";
+      msgHeaderTitle.textContent = "Messenger";
+    }
+
+    function showMessengerRoomView(groupName) {
+      window.__msgCurrentGroup = groupName;
+      msgListView.style.display = "none";
+      msgRoomView.style.display = "flex";
+      msgBackBtn.style.display = "flex";
+      msgHeaderTitle.textContent = `ম্যাসেঞ্জার — ${groupName}`;
+    }
+
+    window.__showMessengerRoomView = showMessengerRoomView;
+
+    function filterMessengerRows() {
+      const q = (msgSearchInput.value || "").trim().toLowerCase();
+      document.querySelectorAll("#msgListView .tg-row").forEach(row => {
+        const hay = (row.dataset.search || row.textContent || "").toLowerCase();
+        row.style.display = !q || hay.includes(q) ? "flex" : "none";
+      });
+    }
+    msgSearchInput.addEventListener("input", filterMessengerRows);
+    msgBackBtn.onclick = showMessengerListView;
 
     function updateMemoriesBadge() {
       if (!memoriesCountSub) return;
@@ -1462,6 +1608,7 @@
     };
 
     document.getElementById("dockMessenger").onclick = () => {
+      showMessengerListView();
       messengerModal.classList.add("open");
       if (typeof window.__msgRenderFallback === "function") window.__msgRenderFallback();
     };
@@ -1898,19 +2045,47 @@
     };
     document.getElementById("agoraLeaveBtn").onclick = leaveAgoraCall;
 
-    function renderFallbackMessenger() {
+    function renderGroupRows(groupsObj, previewsObj, activeGroup, onSelectGroup) {
       const gList = document.getElementById("msgGroupList");
-      document.getElementById("msgGroupTitle").textContent = msgState.currentGroup;
-      window.__msgCurrentGroup = msgState.currentGroup;
-      gList.innerHTML = "";
-      Object.keys(msgState.groups).forEach(g => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "chip-btn" + (g === msgState.currentGroup ? " active" : "");
-        b.textContent = g;
-        b.onclick = () => { msgState.currentGroup = g; renderFallbackMessenger(); };
-        gList.appendChild(b);
+      const names = Object.keys(groupsObj || { General: true });
+      gList.innerHTML = names.map(g => {
+        const last = previewsObj?.[g] || { text: "রুম খুলতে ট্যাপ করুন", time: "" };
+        const initials = g.slice(0, 2).toUpperCase();
+        return `
+          <div class="tg-row ${g === activeGroup ? "active" : ""}" data-group="${escapeHtml(g)}" data-search="${escapeHtml(g.toLowerCase())}">
+            <div class="tg-avatar">${escapeHtml(initials)}</div>
+            <div class="tg-meta">
+              <div class="tg-top">
+                <span class="tg-name">${escapeHtml(g)}</span>
+                <span class="tg-time">${escapeHtml(last.time || "")}</span>
+              </div>
+              <div class="tg-preview">${escapeHtml(last.text || "রুম খুলতে ট্যাপ করুন")}</div>
+            </div>
+            <span class="tg-badge">Group</span>
+          </div>
+        `;
+      }).join("");
+
+      gList.querySelectorAll(".tg-row").forEach(row => {
+        row.onclick = () => onSelectGroup(row.dataset.group);
       });
+      filterMessengerRows();
+    }
+    window.__renderGroupRows = renderGroupRows;
+
+    function renderFallbackMessenger() {
+      const previews = {};
+      Object.keys(msgState.groups).forEach(g => {
+        const arr = msgState.groups[g] || [];
+        const tail = arr[arr.length - 1];
+        if (tail) previews[g] = { text: `${tail.sender}: ${tail.text}`, time: tail.time || "" };
+      });
+      renderGroupRows(msgState.groups, previews, msgState.currentGroup, (g) => {
+        msgState.currentGroup = g;
+        renderFallbackMessenger();
+        showMessengerRoomView(g);
+      });
+
       const box = document.getElementById("msgBox");
       const msgs = msgState.groups[msgState.currentGroup] || [];
       box.innerHTML = msgs.map(m => `<div class="msg-item"><div class="msg-meta">${escapeHtml(m.sender)} • ${escapeHtml(m.time || "")}</div><div>${escapeHtml(m.text)}</div></div>`).join("");
@@ -1932,6 +2107,7 @@
       inp.value = "";
       localStorage.setItem(MSG_STORAGE_KEY, JSON.stringify(msgState));
       renderFallbackMessenger();
+      showMessengerRoomView(name);
     };
 
     document.getElementById("msgForm").onsubmit = (e) => {
@@ -1968,7 +2144,7 @@
   <!-- Firebase Realtime Database Live Group & Messaging -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue, get, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, set, push, onValue, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCFxoHsHcgg3342p1p0fYNoHCfX3jsiycA",
@@ -1987,23 +2163,41 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
 
-    if (!FIREBASE_CONFIG.apiKey.includes("...") && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_")) {
+    try {
       const app = initializeApp(FIREBASE_CONFIG);
       const db = getDatabase(app);
       const sender = localStorage.getItem("ai_msg_sender") || ("User_" + Math.floor(1000 + Math.random() * 9000));
       localStorage.setItem("ai_msg_sender", sender);
 
       let currentGroup = "General";
+      let latestGroups = { General: true };
+      const previews = {};
       let unsubMsgs = null;
+
+      function refreshGroupList() {
+        if (typeof window.__renderGroupRows === "function") {
+          window.__renderGroupRows(latestGroups, previews, currentGroup, (groupName) => {
+            selectFbGroup(groupName);
+            if (typeof window.__showMessengerRoomView === "function") {
+              window.__showMessengerRoomView(groupName);
+            }
+          });
+        }
+      }
 
       function selectFbGroup(groupName) {
         currentGroup = groupName;
         window.__msgCurrentGroup = groupName;
-        document.getElementById("msgGroupTitle").textContent = groupName;
         if (unsubMsgs) unsubMsgs();
         unsubMsgs = onValue(ref(db, `messages/${groupName}`), (snap) => {
           const box = document.getElementById("msgBox");
           const list = Object.values(snap.val() || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+          const tail = list[list.length - 1];
+          previews[groupName] = tail
+            ? { text: `${tail.sender || "User"}: ${tail.text || ""}`, time: tail.time || "" }
+            : { text: "রুম খুলতে ট্যাপ করুন", time: "" };
+          refreshGroupList();
+
           box.innerHTML = list.map(m => `<div class="msg-item"><div class="msg-meta">${escapeText(m.sender || "User")} • ${escapeText(m.time || "")}</div><div>${escapeText(m.text || "")}</div></div>`).join("");
           box.scrollTop = box.scrollHeight;
         });
@@ -2012,25 +2206,19 @@
       onValue(ref(db, "groups"), async (snap) => {
         const groups = snap.val();
         if (!groups) {
-          await set(ref(db, "groups/General"), { createdBy: "System", createdAt: serverTimestamp() });
+          await set(ref(db, "groups/General"), { createdBy: "System", createdAt: Date.now() });
           return;
         }
-        const gList = document.getElementById("msgGroupList");
-        gList.innerHTML = "";
-        Object.keys(groups).forEach(g => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "chip-btn" + (g === currentGroup ? " active" : "");
-          b.textContent = g;
-          b.onclick = () => selectFbGroup(g);
-          gList.appendChild(b);
-        });
-        if (!groups[currentGroup]) selectFbGroup(Object.keys(groups)[0] || "General");
+        latestGroups = groups;
+        if (!groups[currentGroup]) currentGroup = Object.keys(groups)[0] || "General";
+        refreshGroupList();
+      }, (err) => {
+        console.error("Firebase groups error:", err);
       });
 
       window.__fbCreateGroup = async (name) => {
         const clean = name.replace(/[.#$/\[\]]/g, "_");
-        await set(ref(db, `groups/${clean}`), { createdBy: sender, createdAt: serverTimestamp() });
+        await set(ref(db, `groups/${clean}`), { createdBy: sender, createdAt: Date.now() });
         await push(ref(db, `messages/${clean}`), {
           sender: "System",
           text: `"${clean}" গ্রুপ তৈরি হয়েছে।`,
@@ -2038,6 +2226,9 @@
           ts: Date.now()
         });
         selectFbGroup(clean);
+        if (typeof window.__showMessengerRoomView === "function") {
+          window.__showMessengerRoomView(clean);
+        }
       };
 
       window.__fbSendMsg = async (text) => {
@@ -2051,11 +2242,13 @@
 
       get(ref(db, "groups/General")).then((snap) => {
         if (!snap.exists()) {
-          set(ref(db, "groups/General"), { createdBy: "System", createdAt: serverTimestamp() });
+          set(ref(db, "groups/General"), { createdBy: "System", createdAt: Date.now() });
         }
-      }).catch(() => {});
+      }).catch((err) => console.error("Firebase init check error:", err));
 
       selectFbGroup("General");
+    } catch (err) {
+      console.error("Firebase setup failed:", err);
     }
   </script>
 </body>
