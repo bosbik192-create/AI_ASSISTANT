@@ -703,6 +703,24 @@
     </div>
   </div>
 
+  <!-- Screen Share Modal -->
+  <div class="modal" id="screenModal">
+    <div class="modal-header">
+      <span class="modal-title">SCREEN SHARE</span>
+      <button class="neon-circle" id="closeScreenBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+    </div>
+    <video id="screenPreview" autoplay playsinline muted style="width:100%;border-radius:12px;background:#020617;border:1px solid rgba(0,217,255,0.35);max-height:52vh;object-fit:contain;"></video>
+    <img id="screenImgPreview" alt="Screenshot preview" style="display:none;width:100%;border-radius:12px;border:1px solid rgba(0,217,255,0.35);max-height:52vh;object-fit:contain;margin-top:8px;" />
+    <div id="screenHelpMsg" style="margin-top:12px;font-size:13px;color:#94a3b8;line-height:1.5;"></div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button id="stopScreenBtn" style="flex:1;padding:12px;border-radius:12px;background:#ef4444;color:#fff;font-weight:700;border:none;cursor:pointer;">Stop Share</button>
+      <label style="flex:1;padding:12px;border-radius:12px;background:#00d9ff;color:#020617;font-weight:700;text-align:center;cursor:pointer;">
+        Upload Screenshot
+        <input type="file" id="screenFileInput" accept="image/*" hidden />
+      </label>
+    </div>
+  </div>
+
   <!-- Chat Overlay -->
   <div class="chat-overlay" id="chatOverlay">
     <div class="chat-top">
@@ -792,6 +810,12 @@
     const settingsModal = document.getElementById("settingsModal");
     const updatesModal = document.getElementById("updatesModal");
 
+    const screenModal = document.getElementById("screenModal");
+    const screenPreview = document.getElementById("screenPreview");
+    const screenImgPreview = document.getElementById("screenImgPreview");
+    const screenHelpMsg = document.getElementById("screenHelpMsg");
+    const screenStatusEl = document.getElementById("screenStatus");
+
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
     let shouldListen = true;
@@ -804,6 +828,7 @@
     let lastSentTranscript = "";
     let lastSentAt = 0;
     let screenStream = null;
+    let screenImgUrl = null;
 
     let langPreference = localStorage.getItem("ai_lang_pref") || "auto";
     let voicePreference = localStorage.getItem("ai_voice_pref") || "female";
@@ -1082,17 +1107,81 @@
       speak(sample, { resumeAfter: shouldListen, lang: sampleLang });
     };
 
-    document.getElementById("screenCard").onclick = async () => {
+    function stopScreenShare() {
       if (screenStream) {
         screenStream.getTracks().forEach(track => track.stop());
         screenStream = null;
-        document.getElementById("screenStatus").textContent = "Share screen";
-      } else {
-        try {
-          screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
-          document.getElementById("screenStatus").textContent = "Sharing...";
-        } catch (e) {
-          console.error(e);
+      }
+      if (screenImgUrl) {
+        URL.revokeObjectURL(screenImgUrl);
+        screenImgUrl = null;
+      }
+      screenPreview.srcObject = null;
+      screenPreview.style.display = "block";
+      screenImgPreview.style.display = "none";
+      screenImgPreview.src = "";
+      screenStatusEl.textContent = "Share screen";
+    }
+
+    document.getElementById("closeScreenBtn").onclick = () => screenModal.classList.remove("open");
+    document.getElementById("stopScreenBtn").onclick = () => {
+      stopScreenShare();
+      screenModal.classList.remove("open");
+    };
+
+    document.getElementById("screenFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      stopScreenShare();
+      screenImgUrl = URL.createObjectURL(file);
+      screenPreview.style.display = "none";
+      screenImgPreview.src = screenImgUrl;
+      screenImgPreview.style.display = "block";
+      screenHelpMsg.textContent = `স্ক্রিনশট লোড হয়েছে: ${file.name}`;
+      screenStatusEl.textContent = "Image ready";
+    });
+
+    document.getElementById("screenCard").onclick = async () => {
+      screenModal.classList.add("open");
+
+      if (screenStream) {
+        screenHelpMsg.textContent = "স্ক্রিন শেয়ার চালু আছে।";
+        return;
+      }
+
+      const canDisplayMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+      if (!canDisplayMedia) {
+        screenStatusEl.textContent = "Not supported";
+        screenHelpMsg.textContent =
+          "এই ব্রাউজার বা WebView-এ লাইভ Screen Share সাপোর্ট করে না। নিচের Upload Screenshot দিয়ে ছবি দিতে পারেন।";
+        return;
+      }
+
+      try {
+        screenStream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: 15 },
+          audio: false
+        });
+        screenPreview.style.display = "block";
+        screenImgPreview.style.display = "none";
+        screenPreview.srcObject = screenStream;
+        screenStatusEl.textContent = "Sharing...";
+        screenHelpMsg.textContent = "লাইভ স্ক্রিন প্রিভিউ চলছে।";
+
+        const [videoTrack] = screenStream.getVideoTracks();
+        if (videoTrack) {
+          videoTrack.onended = () => {
+            stopScreenShare();
+            screenHelpMsg.textContent = "স্ক্রিন শেয়ার বন্ধ হয়েছে।";
+          };
+        }
+      } catch (err) {
+        stopScreenShare();
+        if (err?.name === "NotAllowedError") {
+          screenHelpMsg.textContent = "পারমিশন দেওয়া হয়নি বা ক্যান্সেল করা হয়েছে।";
+        } else {
+          screenHelpMsg.textContent =
+            "স্ক্রিন শেয়ার শুরু করা যায়নি (HTTPS বা WebView সীমাবদ্ধতা হতে পারে)। Upload Screenshot ব্যবহার করুন।";
         }
       }
     };
