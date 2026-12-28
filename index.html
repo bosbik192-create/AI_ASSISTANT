@@ -190,11 +190,11 @@
 
     .orb-stage {
       position: relative;
-      height: 270px;
+      height: 255px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 6px 0 12px;
+      margin: 6px 0 10px;
     }
     .orb-ambient {
       position: absolute;
@@ -207,8 +207,8 @@
     }
     .orb-core {
       position: relative;
-      width: 214px;
-      height: 214px;
+      width: 210px;
+      height: 210px;
       border-radius: 50%;
       background:
         radial-gradient(circle at 32% 24%, rgba(255, 198, 185, 0.72) 0%, rgba(217, 83, 79, 0.78) 38%, rgba(92, 18, 24, 0.94) 76%, #240609 100%);
@@ -292,7 +292,7 @@
     }
     .orb-n {
       font-family: 'Orbitron', sans-serif;
-      font-size: 76px;
+      font-size: 74px;
       font-weight: 900;
       color: #5cf2ff;
       text-shadow: 0 0 22px rgba(0, 238, 255, 0.95);
@@ -330,7 +330,7 @@
 
     .speaking-wrap {
       text-align: center;
-      margin: 4px 0 16px;
+      margin: 4px 0 14px;
     }
     .speaking-pill {
       display: inline-flex;
@@ -413,7 +413,7 @@
 
     .actions-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
     .action-card {
@@ -573,7 +573,6 @@
       white-space: nowrap;
     }
 
-    /* Bottom Dock — বড় ও আকাশী রঙ */
     .dock {
       position: fixed;
       bottom: 0;
@@ -616,9 +615,7 @@
       font-size: 21px;
       line-height: 1;
     }
-    .dock-btn:active {
-      transform: scale(0.95);
-    }
+    .dock-btn:active { transform: scale(0.95); }
     .dock-btn.active {
       color: #031525;
       border-color: #e0f2fe;
@@ -626,7 +623,6 @@
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.65);
     }
 
-    /* Draggable Floating Mic */
     .dock-mic {
       position: fixed;
       left: calc(50% - 35px);
@@ -764,6 +760,11 @@
       font-size: 12px;
       cursor: pointer;
       text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
     .live-btn.primary {
       background: #00d9ff;
@@ -819,36 +820,19 @@
       box-shadow: 0 0 12px rgba(0, 217, 255, 0.35);
       overflow: hidden;
     }
-    .tg-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .tg-meta {
-      flex: 1;
-      min-width: 0;
-    }
-    .tg-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .tg-meta { flex: 1; min-width: 0; }
+    .tg-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .tg-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: #f8fafc;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .tg-time {
-      font-size: 10.5px;
-      color: #94a3b8;
-      white-space: nowrap;
-    }
+    .tg-time { font-size: 10.5px; color: #94a3b8; white-space: nowrap; }
     .tg-preview {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #94a3b8;
       white-space: nowrap;
       overflow: hidden;
@@ -889,11 +873,7 @@
       background: #0284c7;
       color: #ffffff;
     }
-    .msg-meta {
-      font-size: 10px;
-      opacity: 0.78;
-      margin-bottom: 2px;
-    }
+    .msg-meta { font-size: 10px; opacity: 0.78; margin-bottom: 2px; }
 
     body.light-mode {
       background: linear-gradient(180deg, #e8f3ff 0%, #f5f9ff 55%, #e6eef8 100%);
@@ -911,23 +891,18 @@
       box-shadow: 0 4px 14px rgba(2, 132, 199, 0.18);
     }
     body.light-mode .greeting,
-    body.light-mode .time-txt {
-      color: #0f172a;
-      text-shadow: none;
-    }
+    body.light-mode .time-txt { color: #0f172a; text-shadow: none; }
     body.light-mode .date-txt { color: #0284c7; }
     body.light-mode .speaking-pill {
       background: rgba(255, 255, 255, 0.94);
       border-color: #0284c7;
       color: #0369a1;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.14);
     }
     body.light-mode .interrupt-hint { color: #475569; }
     body.light-mode .weather-box,
     body.light-mode .action-card {
       background: rgba(255, 255, 255, 0.92);
       border-color: rgba(2, 132, 199, 0.35);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
     }
     body.light-mode .weather-place,
     body.light-mode .action-title { color: #0f172a; }
@@ -936,7 +911,6 @@
     body.light-mode .dock {
       background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
       border-top-color: #0284c7;
-      box-shadow: 0 -6px 20px rgba(2, 132, 199, 0.22);
     }
     body.light-mode .dock-btn {
       color: #0c4a6e;
@@ -1067,6 +1041,13 @@
           <div class="action-sub" id="screenStatus">Live screen</div>
         </div>
       </div>
+      <div class="action-card" id="mediaCard">
+        <div class="action-icon">▶️</div>
+        <div>
+          <div class="action-title">Media Hub</div>
+          <div class="action-sub">YT • TikTok • Archive</div>
+        </div>
+      </div>
       <div class="action-card" id="memoriesCard">
         <div class="action-icon">💎</div>
         <div>
@@ -1093,6 +1074,88 @@
   </div>
 
   <button type="button" class="dock-mic" id="micBtn" title="ড্র্যাগ করে সরান, ট্যাপ করে কথা বলুন">🎤</button>
+
+  <!-- Media Hub Modal (YouTube + TikTok + Archive/Direct) -->
+  <div class="modal" id="mediaModal">
+    <div class="modal-header">
+      <span class="modal-title">MEDIA HUB</span>
+      <button type="button" class="neon-circle" id="closeMediaBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+    </div>
+
+    <div class="chip-row" style="margin-bottom:12px;" id="mediaTabs">
+      <button type="button" class="chip-btn active" data-tab="yt">YouTube</button>
+      <button type="button" class="chip-btn" data-tab="tt">TikTok</button>
+      <button type="button" class="chip-btn" data-tab="archive">Archive / Link</button>
+    </div>
+
+    <!-- YouTube Tab -->
+    <div id="tabYt">
+      <form id="ytSearchForm" style="display:flex;gap:8px;margin-bottom:10px;">
+        <input
+          type="text"
+          id="ytSearchInput"
+          placeholder="YouTube ভিডিও সার্চ করুন..."
+          autocomplete="off"
+          style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;"
+        />
+        <button type="submit" class="live-btn primary" style="padding:0 14px;">খুঁজুন</button>
+      </form>
+      <div id="ytPlayerWrap" style="display:none;margin-bottom:10px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,217,255,0.35);">
+        <iframe
+          id="ytIframe"
+          width="100%"
+          height="210"
+          style="border:0;display:block;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div id="ytResults" style="display:flex;flex-direction:column;gap:8px;max-height:54vh;overflow-y:auto;"></div>
+    </div>
+
+    <!-- TikTok Tab -->
+    <div id="tabTt" style="display:none;">
+      <form id="ttSearchForm" style="display:flex;gap:8px;margin-bottom:10px;">
+        <input
+          type="text"
+          id="ttSearchInput"
+          placeholder="TikTok সার্চ (নতুন ট্যাবে খুলবে)..."
+          autocomplete="off"
+          style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;"
+        />
+        <button type="submit" class="live-btn primary" style="padding:0 14px;">সার্চ</button>
+      </form>
+      <form id="ttEmbedForm" style="display:flex;gap:8px;margin-bottom:10px;">
+        <input
+          type="text"
+          id="ttUrlInput"
+          placeholder="TikTok ভিডিও লিংক বা ID পেস্ট করুন..."
+          autocomplete="off"
+          style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;"
+        />
+        <button type="submit" class="live-btn" style="padding:0 14px;">প্লে</button>
+      </form>
+      <div id="ttPlayerWrap" style="display:none;max-height:56vh;overflow-y:auto;border-radius:12px;"></div>
+    </div>
+
+    <!-- Archive / Direct Link Tab -->
+    <div id="tabArchive" style="display:none;">
+      <form id="archiveSearchForm" style="display:flex;gap:8px;margin-bottom:10px;">
+        <input
+          type="text"
+          id="archiveInput"
+          placeholder="Archive ভিডিও খুঁজুন বা URL দিন..."
+          autocomplete="off"
+          style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;"
+        />
+        <button type="submit" class="live-btn primary" style="padding:0 14px;">খুঁজুন</button>
+      </form>
+      <div id="archivePlayerWrap" style="display:none;margin-bottom:10px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,217,255,0.35);">
+        <iframe id="archiveIframe" width="100%" height="210" style="border:0;display:block;" allowfullscreen></iframe>
+      </div>
+      <div id="archiveResults" style="display:flex;flex-direction:column;gap:8px;max-height:54vh;overflow-y:auto;"></div>
+    </div>
+  </div>
 
   <!-- Profile Modal -->
   <div class="modal" id="profileModal">
@@ -1148,7 +1211,7 @@
     </form>
   </div>
 
-  <!-- Telegram-style Direct Messenger Modal (No Calls, No Groups, No Channels) -->
+  <!-- Telegram-style Direct Messenger Modal -->
   <div class="modal" id="messengerModal">
     <div class="modal-header">
       <div>
@@ -1168,7 +1231,6 @@
         placeholder="কন্ট্যাক্ট বা ID খুঁজুন..."
         style="height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;"
       />
-
       <div style="display:flex;gap:8px;">
         <input
           type="text"
@@ -1178,13 +1240,11 @@
         />
         <button type="button" class="live-btn primary" id="addContactBtn" style="padding:0 12px;">+ অ্যাড</button>
       </div>
-
       <div id="msgContactList" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
 
     <div id="msgRoomView" style="display:none;flex-direction:column;flex:1;min-height:0;">
       <div class="msg-box" id="msgBox"></div>
-
       <form id="msgForm" style="display:flex;gap:6px;align-items:center;">
         <button type="button" class="live-btn" id="msgVoiceBtn" style="padding:0 10px;height:42px;">🎙️</button>
         <input
@@ -1205,19 +1265,15 @@
       <span class="modal-title">LIVE SCREEN & CAM</span>
       <button type="button" class="neon-circle" id="closeScreenBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
     </div>
-
     <video id="screenPreview" autoplay playsinline muted style="display:none;width:100%;border-radius:12px;background:#020617;border:1px solid rgba(0,217,255,0.35);max-height:46vh;object-fit:contain;"></video>
     <img id="screenImgPreview" alt="Screenshot preview" style="display:none;width:100%;border-radius:12px;border:1px solid rgba(0,217,255,0.35);max-height:46vh;object-fit:contain;" />
-
     <div id="screenHelpMsg" style="margin-top:10px;font-size:13px;color:#94a3b8;line-height:1.5;"></div>
-
     <div class="live-controls">
       <button type="button" class="live-btn primary" id="startScreenShareBtn">🖥️ Live Screen</button>
       <button type="button" class="live-btn" id="startCamShareBtn">📹 Live Camera</button>
       <button type="button" class="live-btn" id="sendFrameNowBtn">⚡ Send Frame</button>
       <button type="button" class="live-btn" id="toggleAutoLiveBtn">🟢 Auto Live: OFF</button>
     </div>
-
     <div style="display:flex;gap:10px;margin-top:10px;">
       <button type="button" class="live-btn danger" id="stopScreenBtn" style="flex:1;">Stop</button>
       <label class="live-btn primary" style="flex:1;">
@@ -1272,7 +1328,6 @@
       <span class="modal-title">SETTINGS</span>
       <button type="button" class="neon-circle" id="closeSettingsBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
     </div>
-
     <div class="setting-group">
       <span class="setting-label">Language Mode (Auto / Bangla / English)</span>
       <div class="chip-row" id="langChips">
@@ -1281,7 +1336,6 @@
         <button type="button" class="chip-btn" data-lang="en">English</button>
       </div>
     </div>
-
     <div class="setting-group">
       <span class="setting-label">Voice Gender Switch</span>
       <div class="chip-row" id="voiceChips">
@@ -1290,7 +1344,10 @@
         <button type="button" class="chip-btn" data-voice="auto">Auto</button>
       </div>
     </div>
-
+    <div class="setting-group">
+      <span class="setting-label">YouTube API Key (ঐচ্ছিক — Worker-এ না রাখলে)</span>
+      <input type="text" class="profile-input" id="ytKeyInput" placeholder="AIzaSy... (অথবা Worker /yt-search ব্যবহার করুন)" />
+    </div>
     <button type="button" id="testVoiceBtn" style="padding:12px;border-radius:12px;background:#00d9ff;color:#020617;font-weight:700;border:none;cursor:pointer;">Test Voice</button>
   </div>
 
@@ -1303,7 +1360,6 @@
         <button type="button" class="neon-circle" id="closeMemoriesBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
       </div>
     </div>
-
     <form id="memoryForm" style="display:flex;gap:8px;margin-bottom:14px;">
       <input
         type="text"
@@ -1312,18 +1368,15 @@
         autocomplete="off"
         style="flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(0,217,255,0.4);background:#0f172a;color:#fff;font-size:13px;outline:none;"
       />
-      <button
-        type="submit"
-        style="height:44px;padding:0 16px;border-radius:12px;border:none;background:#00d9ff;color:#020617;font-weight:700;cursor:pointer;white-space:nowrap;"
-      >সেভ</button>
+      <button type="submit" style="height:44px;padding:0 16px;border-radius:12px;border:none;background:#00d9ff;color:#020617;font-weight:700;cursor:pointer;white-space:nowrap;">সেভ</button>
     </form>
-
     <div id="memoriesList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
   </div>
 
   <script>
     const WORKER_URL = "https://ai-assistant.rakiblslim286.workers.dev";
     const BRAND_NAME = "AI_ASSISTANT";
+    const YT_KEY_STORAGE = "ai_yt_api_key_v1";
 
     const appFrame = document.getElementById("appFrame");
     const themeToggleBtn = document.getElementById("themeToggleBtn");
@@ -1340,15 +1393,11 @@
       const isLight = mode === "light";
       document.body.classList.toggle("light-mode", isLight);
       themeToggleBtn.textContent = isLight ? "☀️" : "🌙";
-      themeToggleBtn.title = isLight ? "লাইট মোড (চাপলে ডার্ক মোড)" : "ডার্ক মোড (চাপলে লাইট মোড)";
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute("content", isLight ? "#eef6ff" : "#00d9ff");
       localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
     }
-    themeToggleBtn.onclick = () => {
-      const next = document.body.classList.contains("light-mode") ? "dark" : "light";
-      applyTheme(next);
-    };
+    themeToggleBtn.onclick = () => applyTheme(document.body.classList.contains("light-mode") ? "dark" : "light");
     applyTheme(localStorage.getItem(THEME_KEY) || "dark");
 
     const chatOverlay = document.getElementById("chatOverlay");
@@ -1380,6 +1429,7 @@
     const msgSearchInput = document.getElementById("msgSearchInput");
     const msgMyIdLabel = document.getElementById("msgMyIdLabel");
 
+    const mediaModal = document.getElementById("mediaModal");
     const channelModal = document.getElementById("channelModal");
     const settingsModal = document.getElementById("settingsModal");
     const memoriesModal = document.getElementById("memoriesModal");
@@ -1433,12 +1483,19 @@
       photo: userProfile.photo || ""
     };
 
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function renderProfileUI() {
       profileUserIdInput.value = MY_USER_ID;
       profileNameInput.value = userProfile.name || "";
       profileDobInput.value = userProfile.dob || "";
       profileGenderInput.value = userProfile.gender || "";
-
       if (userProfile.photo) {
         profileAvatarPreview.innerHTML = `<img src="${userProfile.photo}" alt="Profile Photo" />`;
         topMascotAvatar.innerHTML = `<img src="${userProfile.photo}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
@@ -1486,9 +1543,7 @@
       userProfile.gender = profileGenderInput.value || "";
       localStorage.setItem(PROFILE_KEY, JSON.stringify(userProfile));
       renderProfileUI();
-      if (typeof window.__fbSaveProfile === "function") {
-        window.__fbSaveProfile(userProfile);
-      }
+      if (typeof window.__fbSaveProfile === "function") window.__fbSaveProfile(userProfile);
       profileSaveMsg.textContent = "প্রোফাইল সফলভাবে সেভ হয়েছে!";
       setTimeout(() => { profileSaveMsg.textContent = ""; }, 2500);
     });
@@ -1499,25 +1554,13 @@
     let dmFallback = JSON.parse(localStorage.getItem(DM_FALLBACK_KEY) || "{}");
     let activePeerId = "";
 
-    function makeDmRoomId(idA, idB) {
-      return [String(idA || ""), String(idB || "")].sort().join("__");
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
+    const makeDmRoomId = (idA, idB) => [String(idA || ""), String(idB || "")].sort().join("__");
     function showMessengerListView() {
       msgListView.style.display = "flex";
       msgRoomView.style.display = "none";
       msgBackBtn.style.display = "none";
       msgHeaderTitle.textContent = "ম্যাসেঞ্জার";
     }
-
     function showMessengerRoomView(peerId) {
       activePeerId = peerId;
       msgListView.style.display = "none";
@@ -1525,7 +1568,6 @@
       msgBackBtn.style.display = "flex";
       msgHeaderTitle.textContent = peerId;
     }
-
     window.__showMessengerRoomView = showMessengerRoomView;
 
     function filterContacts() {
@@ -1569,12 +1611,8 @@
       listEl.querySelectorAll(".tg-row").forEach(row => {
         row.onclick = () => {
           const peer = row.dataset.peer;
-          if (typeof window.__fbOpenDm === "function") {
-            window.__fbOpenDm(peer);
-          } else {
-            showMessengerRoomView(peer);
-            renderFallbackDm(peer);
-          }
+          if (typeof window.__fbOpenDm === "function") window.__fbOpenDm(peer);
+          else { showMessengerRoomView(peer); renderFallbackDm(peer); }
         };
       });
       filterContacts();
@@ -1599,16 +1637,10 @@
         dmContacts.unshift(clean);
         localStorage.setItem(DM_CONTACTS_KEY, JSON.stringify(dmContacts));
       }
-      if (typeof window.__fbRegisterContact === "function") {
-        window.__fbRegisterContact(clean);
-      }
+      if (typeof window.__fbRegisterContact === "function") window.__fbRegisterContact(clean);
       renderContactList();
-      if (typeof window.__fbOpenDm === "function") {
-        window.__fbOpenDm(clean);
-      } else {
-        showMessengerRoomView(clean);
-        renderFallbackDm(clean);
-      }
+      if (typeof window.__fbOpenDm === "function") window.__fbOpenDm(clean);
+      else { showMessengerRoomView(clean); renderFallbackDm(clean); }
     }
 
     document.getElementById("addContactBtn").onclick = () => {
@@ -1622,70 +1654,234 @@
       const inp = document.getElementById("msgInput");
       const text = inp.value.trim();
       if (!text || !activePeerId) return;
-      if (typeof window.__fbSendDm === "function") {
-        window.__fbSendDm(activePeerId, text);
-        inp.value = "";
-        return;
-      }
+      if (typeof window.__fbSendDm === "function") { window.__fbSendDm(activePeerId, text); inp.value = ""; return; }
       const roomId = makeDmRoomId(MY_USER_ID, activePeerId);
       if (!dmFallback[roomId]) dmFallback[roomId] = [];
-      dmFallback[roomId].push({
-        sender: MY_USER_ID,
-        text,
-        time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" })
-      });
+      dmFallback[roomId].push({ sender: MY_USER_ID, text, time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }) });
       localStorage.setItem(DM_FALLBACK_KEY, JSON.stringify(dmFallback));
       inp.value = "";
       renderFallbackDm(activePeerId);
       renderContactList();
     };
 
+    // Media Hub Tabs
+    const tabYt = document.getElementById("tabYt");
+    const tabTt = document.getElementById("tabTt");
+    const tabArchive = document.getElementById("tabArchive");
+    const ytIframe = document.getElementById("ytIframe");
+    const ytPlayerWrap = document.getElementById("ytPlayerWrap");
+    const ytResults = document.getElementById("ytResults");
+    const ttPlayerWrap = document.getElementById("ttPlayerWrap");
+    const archiveIframe = document.getElementById("archiveIframe");
+    const archivePlayerWrap = document.getElementById("archivePlayerWrap");
+    const archiveResults = document.getElementById("archiveResults");
+
+    function switchMediaTab(tab) {
+      document.querySelectorAll("#mediaTabs .chip-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      tabYt.style.display = tab === "yt" ? "block" : "none";
+      tabTt.style.display = tab === "tt" ? "block" : "none";
+      tabArchive.style.display = tab === "archive" ? "block" : "none";
+    }
+    document.querySelectorAll("#mediaTabs .chip-btn").forEach(btn => {
+      btn.onclick = () => switchMediaTab(btn.dataset.tab);
+    });
+
+    document.getElementById("mediaCard").onclick = () => mediaModal.classList.add("open");
+    document.getElementById("closeMediaBtn").onclick = () => {
+      ytIframe.src = "";
+      ytPlayerWrap.style.display = "none";
+      ttPlayerWrap.innerHTML = "";
+      ttPlayerWrap.style.display = "none";
+      archiveIframe.src = "";
+      archivePlayerWrap.style.display = "none";
+      mediaModal.classList.remove("open");
+    };
+
+    // YouTube Search & Embed
+    const ytKeyInput = document.getElementById("ytKeyInput");
+    ytKeyInput.value = localStorage.getItem(YT_KEY_STORAGE) || "";
+    ytKeyInput.addEventListener("input", () => localStorage.setItem(YT_KEY_STORAGE, ytKeyInput.value.trim()));
+
+    async function searchYouTube(q) {
+      const query = (q || "").trim();
+      if (!query) return;
+      const localKey = (localStorage.getItem(YT_KEY_STORAGE) || "").trim();
+      ytResults.innerHTML = '<div style="color:#94a3b8;font-size:13px;">খোঁজা হচ্ছে...</div>';
+
+      try {
+        let items = [];
+        if (localKey) {
+          const res = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=10&q=${encodeURIComponent(query)}&key=${encodeURIComponent(localKey)}`);
+          const data = await res.json();
+          if (data.error) throw new Error(data.error.message || "YouTube API error");
+          items = data.items || [];
+        } else {
+          const res = await fetch(`${WORKER_URL}/yt-search?q=${encodeURIComponent(query)}`);
+          if (!res.ok) {
+            ytResults.innerHTML = `
+              <div style="padding:12px;border-radius:12px;background:#0f172a;border:1px solid rgba(0,217,255,0.25);font-size:12.5px;color:#cbd5e1;">
+                Settings-এ YouTube API Key দিন অথবা Worker-এ <code>/yt-search</code> যুক্ত করুন।
+                <div style="margin-top:8px;"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(query)}" target="_blank" rel="noopener noreferrer" style="color:#5ce1ff;">YouTube-এ সার্চ খুলুন</a></div>
+              </div>`;
+            return;
+          }
+          const data = await res.json();
+          items = data.items || [];
+        }
+
+        if (!items.length) {
+          ytResults.innerHTML = '<div style="color:#94a3b8;font-size:13px;">কোনো ভিডিও পাওয়া যায়নি।</div>';
+          return;
+        }
+        ytResults.innerHTML = items.map(item => {
+          const vid = item.id?.videoId || "";
+          const title = item.snippet?.title || "Video";
+          const channel = item.snippet?.channelTitle || "";
+          const thumb = item.snippet?.thumbnails?.medium?.url || "";
+          return `
+            <div class="tg-row" data-vid="${escapeHtml(vid)}">
+              <img src="${escapeHtml(thumb)}" alt="" style="width:80px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0;" />
+              <div class="tg-meta">
+                <div class="tg-name">${escapeHtml(title)}</div>
+                <div class="tg-preview">${escapeHtml(channel)}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        ytResults.querySelectorAll(".tg-row").forEach(row => {
+          row.onclick = () => {
+            const vid = row.dataset.vid;
+            if (!vid) return;
+            ytIframe.src = `https://www.youtube.com/embed/${encodeURIComponent(vid)}?autoplay=1`;
+            ytPlayerWrap.style.display = "block";
+          };
+        });
+      } catch (err) {
+        ytResults.innerHTML = `<div style="color:#fca5a5;font-size:12.5px;">${escapeHtml(err.message || "YouTube লোড হয়নি।")}</div>`;
+      }
+    }
+
+    document.getElementById("ytSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchYouTube(document.getElementById("ytSearchInput").value);
+    });
+
+    // TikTok Search & Embed
+    document.getElementById("ttSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = document.getElementById("ttSearchInput").value.trim();
+      if (!q) return;
+      window.open(`https://www.tiktok.com/search?q=${encodeURIComponent(q)}`, "_blank", "noopener,noreferrer");
+    });
+
+    function extractTikTokId(raw) {
+      const s = (raw || "").trim();
+      if (/^\d{10,}$/.test(s)) return s;
+      const m = s.match(/\/video\/(\d+)/i);
+      return m ? m[1] : "";
+    }
+
+    document.getElementById("ttEmbedForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const vid = extractTikTokId(document.getElementById("ttUrlInput").value);
+      ttPlayerWrap.style.display = "block";
+      if (!vid) {
+        ttPlayerWrap.innerHTML = '<div style="padding:12px;border-radius:12px;background:#0f172a;color:#fca5a5;font-size:12.5px;">সঠিক TikTok ভিডিও লিংক বা ID দিন।</div>';
+        return;
+      }
+      ttPlayerWrap.innerHTML = `
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/video/${vid}" data-video-id="${vid}" style="max-width:100%;min-width:260px;">
+          <section><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/video/${vid}">TikTok-এ খুলুন</a></section>
+        </blockquote>
+      `;
+      const old = document.getElementById("ttEmbedScript");
+      if (old) old.remove();
+      const sc = document.createElement("script");
+      sc.id = "ttEmbedScript";
+      sc.src = "https://www.tiktok.com/embed.js";
+      sc.async = true;
+      document.body.appendChild(sc);
+    });
+
+    // Archive Search & Direct Link
+    document.getElementById("archiveSearchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const raw = document.getElementById("archiveInput").value.trim();
+      if (!raw) return;
+
+      if (/^https?:\/\//i.test(raw)) {
+        archiveIframe.src = raw;
+        archivePlayerWrap.style.display = "block";
+        archiveResults.innerHTML = `<a href="${escapeHtml(raw)}" target="_blank" rel="noopener noreferrer" class="live-btn">নতুন ট্যাবে খুলুন</a>`;
+        return;
+      }
+
+      archiveResults.innerHTML = '<div style="color:#94a3b8;font-size:13px;">Archive খোঁজা হচ্ছে...</div>';
+      try {
+        const url = `https://archive.org/advancedsearch.php?q=${encodeURIComponent(raw + " AND mediatype:movies")}&fl[]=identifier,title,creator&rows=10&page=1&output=json`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const docs = data?.response?.docs || [];
+        if (!docs.length) {
+          archiveResults.innerHTML = '<div style="color:#94a3b8;font-size:13px;">কিছু পাওয়া যায়নি।</div>';
+          return;
+        }
+        archiveResults.innerHTML = docs.map(d => {
+          const id = d.identifier || "";
+          const title = Array.isArray(d.title) ? d.title[0] : (d.title || id);
+          const creator = Array.isArray(d.creator) ? d.creator[0] : (d.creator || "Internet Archive");
+          return `
+            <div class="tg-row" data-id="${escapeHtml(id)}">
+              <div class="tg-avatar">▶</div>
+              <div class="tg-meta">
+                <div class="tg-name">${escapeHtml(title)}</div>
+                <div class="tg-preview">${escapeHtml(creator)}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        archiveResults.querySelectorAll(".tg-row").forEach(row => {
+          row.onclick = () => {
+            const id = row.dataset.id;
+            if (!id) return;
+            archiveIframe.src = `https://archive.org/embed/${encodeURIComponent(id)}`;
+            archivePlayerWrap.style.display = "block";
+          };
+        });
+      } catch (_) {
+        archiveResults.innerHTML = '<div style="color:#fca5a5;font-size:12.5px;">Archive সার্চ লোড হয়নি।</div>';
+      }
+    });
+
     function syncPreferenceUI() {
       const labelMap = { auto: "Auto", bn: "Bangla", en: "English" };
       langModeEl.textContent = labelMap[langPreference] || "Auto";
-
-      document.querySelectorAll("#langChips .chip-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === langPreference);
-      });
-      document.querySelectorAll("#voiceChips .chip-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.voice === voicePreference);
-      });
+      document.querySelectorAll("#langChips .chip-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === langPreference));
+      document.querySelectorAll("#voiceChips .chip-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.voice === voicePreference));
     }
 
     function updateMemoriesBadge() {
-      if (!memoriesCountSub) return;
-      memoriesCountSub.textContent = aiMemories.length ? `${aiMemories.length} saved` : "Recall Core";
+      if (memoriesCountSub) memoriesCountSub.textContent = aiMemories.length ? `${aiMemories.length} saved` : "Recall Core";
     }
-
     function saveMemories() {
       localStorage.setItem("ai_memories_v1", JSON.stringify(aiMemories));
       updateMemoriesBadge();
       renderMemories();
     }
-
     function renderMemories() {
       if (!memoriesList) return;
       if (!aiMemories.length) {
-        memoriesList.innerHTML = '<div style="color:#94a3b8;font-size:13px;padding:12px;border:1px dashed rgba(0,217,255,0.25);border-radius:12px;">এখনো কোনো মেমোরি সেভ করা হয়নি। উপরে কিছু লিখে সেভ করুন।</div>';
+        memoriesList.innerHTML = '<div style="color:#94a3b8;font-size:13px;padding:12px;border:1px dashed rgba(0,217,255,0.25);border-radius:12px;">এখনো কোনো মেমোরি সেভ করা হয়নি।</div>';
         return;
       }
-      memoriesList.innerHTML = aiMemories
-        .map(
-          (item, idx) => `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:12px;background:#0f172a;border:1px solid rgba(0,217,255,0.25);font-size:13px;color:#e2e8f0;">
-              <span style="word-break:break-word;">${escapeHtml(item)}</span>
-              <button type="button" data-del="${idx}" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.45);border-radius:8px;padding:4px 9px;cursor:pointer;font-size:12px;">✕</button>
-            </div>
-          `
-        )
-        .join("");
-
-      memoriesList.querySelectorAll("[data-del]").forEach((btn) => {
-        btn.onclick = () => {
-          const i = Number(btn.dataset.del);
-          aiMemories.splice(i, 1);
-          saveMemories();
-        };
+      memoriesList.innerHTML = aiMemories.map((item, idx) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:12px;background:#0f172a;border:1px solid rgba(0,217,255,0.25);font-size:13px;color:#e2e8f0;">
+          <span style="word-break:break-word;">${escapeHtml(item)}</span>
+          <button type="button" data-del="${idx}" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.45);border-radius:8px;padding:4px 9px;cursor:pointer;font-size:12px;">✕</button>
+        </div>
+      `).join("");
+      memoriesList.querySelectorAll("[data-del]").forEach(btn => {
+        btn.onclick = () => { aiMemories.splice(Number(btn.dataset.del), 1); saveMemories(); };
       });
     }
 
@@ -1697,19 +1893,13 @@
       if (latinChars > 0) return "en";
       return lastDetectedLang;
     }
-
     function getRecognitionLocale() {
       if (langPreference === "en") return "en-US";
       if (langPreference === "bn") return "bn-BD";
       return lastDetectedLang === "en" ? "en-US" : "bn-BD";
     }
-
-    function clearRestartTimer() {
-      if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
-    }
-    function clearSilenceTimer() {
-      if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
-    }
+    function clearRestartTimer() { if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; } }
+    function clearSilenceTimer() { if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; } }
 
     function setState(mode, statusText, hintText) {
       appFrame.classList.toggle("speaking", mode === "speaking");
@@ -1747,12 +1937,8 @@
     }
 
     function pauseRecognitionForSpeech() {
-      clearRestartTimer();
-      clearSilenceTimer();
-      pendingTranscript = "";
-      if (recognition && isRecognizing) {
-        try { recognition.abort(); } catch (_) {}
-      }
+      clearRestartTimer(); clearSilenceTimer(); pendingTranscript = "";
+      if (recognition && isRecognizing) { try { recognition.abort(); } catch (_) {} }
     }
 
     function speak(text, options = {}) {
@@ -1834,8 +2020,7 @@
               else { width = Math.round((width * maxSide) / height); height = maxSide; }
             }
             const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
+            canvas.width = width; canvas.height = height;
             canvas.getContext("2d").drawImage(img, 0, 0, width, height);
             const dataUrl = canvas.toDataURL("image/jpeg", quality);
             resolve({ name: file.name, mimeType: "image/jpeg", dataUrl, base64: dataUrl.split(",")[1] || "" });
@@ -1848,23 +2033,16 @@
 
     function captureLiveFrame(maxSide = 768, quality = 0.7) {
       if (!liveStream || !screenPreview.videoWidth || !screenPreview.videoHeight) return null;
-      let width = screenPreview.videoWidth;
-      let height = screenPreview.videoHeight;
+      let width = screenPreview.videoWidth, height = screenPreview.videoHeight;
       if (width > maxSide || height > maxSide) {
         if (width >= height) { height = Math.round((height * maxSide) / width); width = maxSide; }
         else { width = Math.round((width * maxSide) / height); height = maxSide; }
       }
       const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
+      canvas.width = width; canvas.height = height;
       canvas.getContext("2d").drawImage(screenPreview, 0, 0, width, height);
       const dataUrl = canvas.toDataURL("image/jpeg", quality);
-      return {
-        name: `${liveMode}-frame.jpg`,
-        mimeType: "image/jpeg",
-        dataUrl,
-        base64: dataUrl.split(",")[1] || ""
-      };
+      return { name: `${liveMode}-frame.jpg`, mimeType: "image/jpeg", dataUrl, base64: dataUrl.split(",")[1] || "" };
     }
 
     function isImageEditPrompt(text) {
@@ -1879,65 +2057,36 @@
         chatAttachThumb.src = attachedPhoto.dataUrl;
         chatAttachName.textContent = attachedPhoto.name;
         chatAttachBar.classList.add("has-photo");
-      } catch (_) {
-        alert("ছবি প্রসেস করা যায়নি।");
-      }
+      } catch (_) { alert("ছবি প্রসেস করা যায়নি।"); }
     });
-
     chatAttachClear.addEventListener("click", clearAttachedPhoto);
 
     async function sendMessage(prompt, photo = null, options = {}) {
       const silentFrame = Boolean(options.silentFrame);
       const cleanPrompt = (prompt || "").replace(/\s+/g, " ").trim();
       if (!cleanPrompt && !photo) return;
-
       const now = Date.now();
       if (!photo && cleanPrompt === lastSentTranscript && now - lastSentAt < 1800) return;
-      lastSentTranscript = cleanPrompt;
-      lastSentAt = now;
+      lastSentTranscript = cleanPrompt; lastSentAt = now;
 
       const detected = detectLanguage(cleanPrompt || "ছবি");
       lastDetectedLang = detected;
-
       const userText = cleanPrompt || (liveMode !== "none" ? `Live ${liveMode} frame` : "ছবি পাঠানো হয়েছে");
-      if (!silentFrame) {
-        addBubble(userText, "user", photo?.dataUrl || "");
-        chatHistory.push({ role: "user", text: userText });
-      }
+      if (!silentFrame) { addBubble(userText, "user", photo?.dataUrl || ""); chatHistory.push({ role: "user", text: userText }); }
 
-      isThinking = true;
-      pauseRecognitionForSpeech();
-      setState("idle", "THINKING...", "Processing response");
-
+      isThinking = true; pauseRecognitionForSpeech(); setState("idle", "THINKING...", "Processing response");
       const payload = {
         prompt: cleanPrompt || (detected === "en" ? "Describe what you see briefly." : "এই স্ক্রিন/ছবিতে কী দেখা যাচ্ছে সংক্ষেপে বলো।"),
-        lang: detected,
-        wantImageEdit: Boolean(photo && isImageEditPrompt(cleanPrompt)),
-        memories: aiMemories.slice(0, 20),
-        history: chatHistory.slice(-10)
+        lang: detected, wantImageEdit: Boolean(photo && isImageEditPrompt(cleanPrompt)),
+        memories: aiMemories.slice(0, 20), history: chatHistory.slice(-10)
       };
-      if (photo) {
-        payload.imageBase64 = photo.base64;
-        payload.imageMimeType = photo.mimeType;
-      }
+      if (photo) { payload.imageBase64 = photo.base64; payload.imageMimeType = photo.mimeType; }
 
       try {
-        const res = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         const data = await res.json();
-        const reply =
-          data?.output?.text ||
-          data?.error?.message ||
-          data?.error ||
-          "Worker থেকে কোনো উত্তর আসেনি।";
-
-        const outImg = data?.output?.imageBase64
-          ? `data:${data.output.imageMimeType || "image/png"};base64,${data.output.imageBase64}`
-          : "";
-
+        const reply = data?.output?.text || data?.error?.message || data?.error || "Worker থেকে কোনো উত্তর আসেনি।";
+        const outImg = data?.output?.imageBase64 ? `data:${data.output.imageMimeType || "image/png"};base64,${data.output.imageBase64}` : "";
         isThinking = false;
         addBubble(reply, "ai", outImg);
         chatHistory.push({ role: "model", text: reply });
@@ -1952,11 +2101,8 @@
 
     chatForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const text = chatInput.value.trim();
-      const photo = attachedPhoto;
-      chatInput.value = "";
-      clearAttachedPhoto();
-      sendMessage(text, photo);
+      const text = chatInput.value.trim(); const photo = attachedPhoto;
+      chatInput.value = ""; clearAttachedPhoto(); sendMessage(text, photo);
     });
 
     const openChat = () => chatOverlay.classList.add("open");
@@ -1967,31 +2113,14 @@
     document.getElementById("closeChatBtn").onclick = closeChat;
     document.getElementById("dockHome").onclick = () => {
       closeChat();
-      profileModal.classList.remove("open");
-      messengerModal.classList.remove("open");
-      channelModal.classList.remove("open");
-      settingsModal.classList.remove("open");
-      memoriesModal.classList.remove("open");
-      screenModal.classList.remove("open");
+      [profileModal, messengerModal, mediaModal, channelModal, settingsModal, memoriesModal, screenModal].forEach(m => m.classList.remove("open"));
     };
-    document.getElementById("newChatBtn").onclick = () => {
-      clearAttachedPhoto();
-      chatHistory.length = 0;
-      chatLog.innerHTML = '<div class="bubble ai">নতুন চ্যাট শুরু হয়েছে।</div>';
-    };
+    document.getElementById("newChatBtn").onclick = () => { clearAttachedPhoto(); chatHistory.length = 0; chatLog.innerHTML = '<div class="bubble ai">নতুন চ্যাট শুরু হয়েছে।</div>'; };
 
-    document.getElementById("dockProfile").onclick = () => {
-      profileSaveMsg.textContent = "";
-      renderProfileUI();
-      profileModal.classList.add("open");
-    };
+    document.getElementById("dockProfile").onclick = () => { profileSaveMsg.textContent = ""; renderProfileUI(); profileModal.classList.add("open"); };
     document.getElementById("closeProfileBtn").onclick = () => profileModal.classList.remove("open");
 
-    document.getElementById("dockMessenger").onclick = () => {
-      showMessengerListView();
-      messengerModal.classList.add("open");
-      renderContactList();
-    };
+    document.getElementById("dockMessenger").onclick = () => { showMessengerListView(); messengerModal.classList.add("open"); renderContactList(); };
     document.getElementById("closeMessengerBtn").onclick = () => messengerModal.classList.remove("open");
 
     document.getElementById("addChannelBtn").onclick = () => channelModal.classList.add("open");
@@ -2000,254 +2129,112 @@
     document.getElementById("settingsBtn").onclick = () => settingsModal.classList.add("open");
     document.getElementById("closeSettingsBtn").onclick = () => settingsModal.classList.remove("open");
 
-    document.getElementById("memoriesCard").onclick = () => {
-      renderMemories();
-      memoriesModal.classList.add("open");
-    };
+    document.getElementById("memoriesCard").onclick = () => { renderMemories(); memoriesModal.classList.add("open"); };
     document.getElementById("closeMemoriesBtn").onclick = () => memoriesModal.classList.remove("open");
-    document.getElementById("clearMemoriesBtn").onclick = () => {
-      aiMemories = [];
-      saveMemories();
-    };
-    memoryForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const val = memoryInput.value.trim();
-      if (!val) return;
-      aiMemories.unshift(val);
-      memoryInput.value = "";
-      saveMemories();
-    });
+    document.getElementById("clearMemoriesBtn").onclick = () => { aiMemories = []; saveMemories(); };
+    memoryForm.addEventListener("submit", (e) => { e.preventDefault(); const val = memoryInput.value.trim(); if (!val) return; aiMemories.unshift(val); memoryInput.value = ""; saveMemories(); });
 
     function applyLangPreference(nextLang) {
-      langPreference = nextLang;
-      localStorage.setItem("ai_lang_pref", nextLang);
+      langPreference = nextLang; localStorage.setItem("ai_lang_pref", nextLang);
       if (nextLang === "bn" || nextLang === "en") lastDetectedLang = nextLang;
       syncPreferenceUI();
-      if (recognition && isRecognizing) {
-        try { recognition.abort(); } catch (_) {}
-        scheduleRestart(150);
-      }
+      if (recognition && isRecognizing) { try { recognition.abort(); } catch (_) {} scheduleRestart(150); }
     }
-
-    document.querySelectorAll("#langChips .chip-btn").forEach(btn => {
-      btn.onclick = () => applyLangPreference(btn.dataset.lang);
-    });
-    document.querySelectorAll("#voiceChips .chip-btn").forEach(btn => {
-      btn.onclick = () => {
-        voicePreference = btn.dataset.voice;
-        localStorage.setItem("ai_voice_pref", voicePreference);
-        syncPreferenceUI();
-      };
-    });
-
+    document.querySelectorAll("#langChips .chip-btn").forEach(btn => { btn.onclick = () => applyLangPreference(btn.dataset.lang); });
+    document.querySelectorAll("#voiceChips .chip-btn").forEach(btn => { btn.onclick = () => { voicePreference = btn.dataset.voice; localStorage.setItem("ai_voice_pref", voicePreference); syncPreferenceUI(); }; });
     document.getElementById("langCard").onclick = () => {
       const order = ["auto", "bn", "en"];
       const next = order[(order.indexOf(langPreference) + 1) % order.length];
       applyLangPreference(next);
-      speak(
-        next === "en" ? "English voice mode enabled." : next === "bn" ? "বাংলা ভয়েস মোড চালু হয়েছে।" : "Auto language detection enabled.",
-        { resumeAfter: shouldListen, lang: next === "en" ? "en" : "bn" }
-      );
+      speak(next === "en" ? "English voice mode enabled." : next === "bn" ? "বাংলা ভয়েস মোড চালু হয়েছে।" : "Auto language detection enabled.", { resumeAfter: shouldListen, lang: next === "en" ? "en" : "bn" });
     };
-
     document.getElementById("testVoiceBtn").onclick = () => {
       const sampleLang = langPreference === "en" ? "en" : "bn";
-      const sample = sampleLang === "en" ? `Hello, ${voicePreference} voice is active.` : `হ্যালো, ${voicePreference} ভয়েস সক্রিয় আছে।`;
-      speak(sample, { resumeAfter: shouldListen, lang: sampleLang });
+      speak(sampleLang === "en" ? `Hello, ${voicePreference} voice is active.` : `হ্যালো, ${voicePreference} ভয়েস সক্রিয় আছে।`, { resumeAfter: shouldListen, lang: sampleLang });
     };
 
-    function stopAutoLive() {
-      if (autoLiveTimer) { clearInterval(autoLiveTimer); autoLiveTimer = null; }
-      toggleAutoLiveBtn.textContent = "🟢 Auto Live: OFF";
-      toggleAutoLiveBtn.classList.remove("active-live");
-    }
-
-    function stopLiveStream() {
-      stopAutoLive();
-      if (liveStream) {
-        liveStream.getTracks().forEach(t => t.stop());
-        liveStream = null;
-      }
-      liveMode = "none";
-      screenPreview.srcObject = null;
-      screenPreview.style.display = "none";
-      screenImgPreview.style.display = "none";
-      screenCard.classList.remove("live-active");
-      screenStatusEl.textContent = "Live screen";
-    }
+    function stopAutoLive() { if (autoLiveTimer) { clearInterval(autoLiveTimer); autoLiveTimer = null; } toggleAutoLiveBtn.textContent = "🟢 Auto Live: OFF"; toggleAutoLiveBtn.classList.remove("active-live"); }
+    function stopLiveStream() { stopAutoLive(); if (liveStream) { liveStream.getTracks().forEach(t => t.stop()); liveStream = null; } liveMode = "none"; screenPreview.srcObject = null; screenPreview.style.display = "none"; screenImgPreview.style.display = "none"; screenCard.classList.remove("live-active"); screenStatusEl.textContent = "Live screen"; }
 
     async function startScreenStream() {
-      const canDisplayMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
-      if (!canDisplayMedia) {
-        screenHelpMsg.textContent = "এই ডিভাইসে Live Screen API নেই। Live Camera বা আপলোড ফটো ব্যবহার করুন।";
-        return;
-      }
+      if (!navigator.mediaDevices?.getDisplayMedia) { screenHelpMsg.textContent = "এই ডিভাইসে Live Screen API নেই। Live Camera বা আপলোড ফটো ব্যবহার করুন।"; return; }
       try {
         stopLiveStream();
         liveStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: false });
-        liveMode = "screen";
-        screenPreview.srcObject = liveStream;
-        screenPreview.style.display = "block";
-        screenImgPreview.style.display = "none";
-        screenCard.classList.add("live-active");
-        screenStatusEl.textContent = "Live Screen";
-        screenHelpMsg.textContent = "লাইভ স্ক্রিন চলছে। Send Frame বা Auto Live চালু করতে পারেন।";
+        liveMode = "screen"; screenPreview.srcObject = liveStream; screenPreview.style.display = "block"; screenImgPreview.style.display = "none";
+        screenCard.classList.add("live-active"); screenStatusEl.textContent = "Live Screen"; screenHelpMsg.textContent = "লাইভ স্ক্রিন চলছে।";
         const [track] = liveStream.getVideoTracks();
         if (track) track.onended = () => { stopLiveStream(); screenHelpMsg.textContent = "লাইভ স্ক্রিন বন্ধ হয়েছে।"; };
-      } catch (_) {
-        stopLiveStream();
-        screenHelpMsg.textContent = "স্ক্রিন শেয়ার বাতিল হয়েছে বা অনুমোদন পায়নি। Live Camera চেষ্টা করুন।";
-      }
+      } catch (_) { stopLiveStream(); screenHelpMsg.textContent = "স্ক্রিন শেয়ার বাতিল হয়েছে।"; }
     }
-
     async function startCameraStream() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        screenHelpMsg.textContent = "ক্যামেরা সাপোর্ট পাওয়া যায়নি।";
-        return;
-      }
+      if (!navigator.mediaDevices?.getUserMedia) { screenHelpMsg.textContent = "ক্যামেরা সাপোর্ট পাওয়া যায়নি।"; return; }
       try {
         stopLiveStream();
-        liveStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } },
-          audio: false
-        });
-        liveMode = "camera";
-        screenPreview.srcObject = liveStream;
-        screenPreview.style.display = "block";
-        screenImgPreview.style.display = "none";
-        screenCard.classList.add("live-active");
-        screenStatusEl.textContent = "Live Cam";
-        screenHelpMsg.textContent = "লাইভ ক্যামেরা চলছে। Send Frame বা Auto Live চালু করতে পারেন।";
-      } catch (_) {
-        stopLiveStream();
-        screenHelpMsg.textContent = "ক্যামেরা পারমিশন দেওয়া হয়নি।";
-      }
+        liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+        liveMode = "camera"; screenPreview.srcObject = liveStream; screenPreview.style.display = "block"; screenImgPreview.style.display = "none";
+        screenCard.classList.add("live-active"); screenStatusEl.textContent = "Live Cam"; screenHelpMsg.textContent = "লাইভ ক্যামেরা চলছে।";
+      } catch (_) { stopLiveStream(); screenHelpMsg.textContent = "ক্যামেরা পারমিশন দেওয়া হয়নি।"; }
     }
 
-    screenCard.onclick = () => {
-      screenModal.classList.add("open");
-      if (liveMode === "none") {
-        screenHelpMsg.textContent = "Live Screen (ডেস্কটপ), Live Camera (মোবাইল/ডেস্কটপ) অথবা আপলোড ফটো বেছে নিন।";
-      }
-    };
-
+    screenCard.onclick = () => { screenModal.classList.add("open"); if (liveMode === "none") screenHelpMsg.textContent = "Live Screen, Live Camera অথবা আপলোড ফটো বেছে নিন।"; };
     document.getElementById("startScreenShareBtn").onclick = startScreenStream;
     document.getElementById("startCamShareBtn").onclick = startCameraStream;
     document.getElementById("closeScreenBtn").onclick = () => screenModal.classList.remove("open");
-    document.getElementById("stopScreenBtn").onclick = () => {
-      stopLiveStream();
-      screenModal.classList.remove("open");
-    };
-
+    document.getElementById("stopScreenBtn").onclick = () => { stopLiveStream(); screenModal.classList.remove("open"); };
     document.getElementById("sendFrameNowBtn").onclick = () => {
       const frame = captureLiveFrame();
-      if (!frame) {
-        screenHelpMsg.textContent = "আগে Live Screen বা Live Camera চালু করুন।";
-        return;
-      }
-      screenModal.classList.remove("open");
-      openChat();
-      sendMessage(
-        lastDetectedLang === "en" ? "What is happening on my live screen/camera?" : "আমার লাইভ স্ক্রিন বা ক্যামেরায় কী দেখা যাচ্ছে?",
-        frame
-      );
+      if (!frame) { screenHelpMsg.textContent = "আগে Live Screen বা Live Camera চালু করুন।"; return; }
+      screenModal.classList.remove("open"); openChat();
+      sendMessage(lastDetectedLang === "en" ? "What is happening on my live screen/camera?" : "আমার লাইভ স্ক্রিন বা ক্যামেরায় কী দেখা যাচ্ছে?", frame);
     };
-
     toggleAutoLiveBtn.onclick = () => {
-      if (autoLiveTimer) {
-        stopAutoLive();
-        screenHelpMsg.textContent = "Auto Live বন্ধ করা হয়েছে।";
-        return;
-      }
-      if (liveMode === "none") {
-        screenHelpMsg.textContent = "আগে Live Screen বা Live Camera চালু করুন।";
-        return;
-      }
-      toggleAutoLiveBtn.textContent = "🔴 Auto Live: ON";
-      toggleAutoLiveBtn.classList.add("active-live");
-      screenHelpMsg.textContent = "প্রতি ৫ সেকেন্ডে লাইভ ফ্রেম AI-কে পাঠানো হচ্ছে।";
+      if (autoLiveTimer) { stopAutoLive(); screenHelpMsg.textContent = "Auto Live বন্ধ করা হয়েছে।"; return; }
+      if (liveMode === "none") { screenHelpMsg.textContent = "আগে Live Screen বা Live Camera চালু করুন।"; return; }
+      toggleAutoLiveBtn.textContent = "🔴 Auto Live: ON"; toggleAutoLiveBtn.classList.add("active-live");
       autoLiveTimer = setInterval(() => {
         if (isThinking || isSpeaking) return;
         const frame = captureLiveFrame(640, 0.65);
-        if (frame) {
-          sendMessage(
-            lastDetectedLang === "en" ? "Briefly comment on this live frame." : "এই লাইভ ফ্রেম দেখে সংক্ষেপে বলো।",
-            frame,
-            { silentFrame: true }
-          );
-        }
+        if (frame) sendMessage(lastDetectedLang === "en" ? "Briefly comment on this live frame." : "এই লাইভ ফ্রেম দেখে সংক্ষেপে বলো।", frame, { silentFrame: true });
       }, 5000);
     };
-
     document.getElementById("screenFileInput").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+      const file = e.target.files?.[0]; if (!file) return;
       try {
-        stopLiveStream();
-        attachedPhoto = await compressImageFile(file);
-        screenImgPreview.src = attachedPhoto.dataUrl;
-        screenImgPreview.style.display = "block";
-        screenHelpMsg.textContent = `ছবি লোড হয়েছে: ${file.name}`;
-        screenStatusEl.textContent = "Photo ready";
-        chatAttachThumb.src = attachedPhoto.dataUrl;
-        chatAttachName.textContent = attachedPhoto.name;
-        chatAttachBar.classList.add("has-photo");
-      } catch (_) {
-        screenHelpMsg.textContent = "ছবি লোড করা যায়নি।";
-      }
+        stopLiveStream(); attachedPhoto = await compressImageFile(file);
+        screenImgPreview.src = attachedPhoto.dataUrl; screenImgPreview.style.display = "block";
+        screenHelpMsg.textContent = `ছবি লোড হয়েছে: ${file.name}`; screenStatusEl.textContent = "Photo ready";
+        chatAttachThumb.src = attachedPhoto.dataUrl; chatAttachName.textContent = attachedPhoto.name; chatAttachBar.classList.add("has-photo");
+      } catch (_) { screenHelpMsg.textContent = "ছবি লোড করা যায়নি।"; }
     });
 
-    const MIC_OFF_PHRASES = [
-      "mic off", "turn off mic", "stop listening", "mute mic", "mic band",
-      "মাইক অফ করো", "মাইক বন্ধ করো", "মাইক অফ কর", "মাইক বন্ধ কর",
-      "মাইক অফ", "মাইক বন্ধ", "শোনা বন্ধ করো", "বন্ধ করো"
-    ];
-    function isMicOffCommand(text) {
-      const normalized = text.toLowerCase().replace(/\s+/g, " ").trim();
-      return MIC_OFF_PHRASES.some(phrase => normalized.includes(phrase.toLowerCase()));
-    }
-    function scheduleRestart(delay = 250) {
-      clearRestartTimer();
-      if (!shouldListen || isSpeaking || isThinking || isRecognizing) return;
-      restartTimer = setTimeout(() => startListening(), delay);
-    }
+    const MIC_OFF_PHRASES = ["mic off", "turn off mic", "stop listening", "mute mic", "mic band", "মাইক অফ করো", "মাইক বন্ধ করো", "মাইক অফ কর", "মাইক বন্ধ কর", "মাইক অফ", "মাইক বন্ধ", "শোনা বন্ধ করো", "বন্ধ করো"];
+    const isMicOffCommand = (t) => MIC_OFF_PHRASES.some(p => t.toLowerCase().replace(/\s+/g, " ").trim().includes(p.toLowerCase()));
+    function scheduleRestart(delay = 250) { clearRestartTimer(); if (!shouldListen || isSpeaking || isThinking || isRecognizing) return; restartTimer = setTimeout(() => startListening(), delay); }
     function startListening() {
       clearRestartTimer();
       if (!SpeechRec) { setState("idle", "VOICE NOT SUPPORTED", "Use Chrome or type in chat"); return; }
       if (!recognition) initRecognition();
       if (isRecognizing || isSpeaking || isThinking) return;
-      shouldListen = true;
-      recognition.lang = getRecognitionLocale();
+      shouldListen = true; recognition.lang = getRecognitionLocale();
       try { recognition.start(); } catch (_) { scheduleRestart(450); }
     }
     function stopListening(announce = false) {
-      shouldListen = false;
-      clearRestartTimer();
-      clearSilenceTimer();
-      pendingTranscript = "";
+      shouldListen = false; clearRestartTimer(); clearSilenceTimer(); pendingTranscript = "";
       if (recognition) { try { recognition.abort(); } catch (_) {} }
-      isRecognizing = false;
-      setState("idle", "MIC OFF", "Tap mic to turn back on");
+      isRecognizing = false; setState("idle", "MIC OFF", "Tap mic to turn back on");
       if (announce) speak(lastDetectedLang === "en" ? "Microphone turned off." : "মাইক অফ করে দিয়েছি।", { resumeAfter: false, lang: lastDetectedLang });
     }
     function flushPendingTranscript() {
-      clearSilenceTimer();
-      const text = pendingTranscript.trim();
-      pendingTranscript = "";
+      clearSilenceTimer(); const text = pendingTranscript.trim(); pendingTranscript = "";
       if (!text || !shouldListen || isSpeaking || isThinking) return;
       if (isMicOffCommand(text)) { stopListening(true); return; }
       sendMessage(text);
     }
     function initRecognition() {
       if (!SpeechRec) return;
-      recognition = new SpeechRec();
-      recognition.continuous = true;
-      recognition.interimResults = true;
-      recognition.maxAlternatives = 1;
-      recognition.onstart = () => {
-        isRecognizing = true;
-        if (!isSpeaking && !isThinking) setState("listening", "LISTENING...", `Mode: ${langModeEl.textContent} — say 'মাইক অফ করো' to stop`);
-      };
+      recognition = new SpeechRec(); recognition.continuous = true; recognition.interimResults = true; recognition.maxAlternatives = 1;
+      recognition.onstart = () => { isRecognizing = true; if (!isSpeaking && !isThinking) setState("listening", "LISTENING...", `Mode: ${langModeEl.textContent} — say 'মাইক অফ করো' to stop`); };
       recognition.onresult = (e) => {
         if (!shouldListen || isSpeaking || isThinking) return;
         let interimText = "", finalText = "";
@@ -2257,25 +2244,12 @@
           if (e.results[i].isFinal) finalText += (finalText ? " " : "") + chunk;
           else interimText += (interimText ? " " : "") + chunk;
         }
-        if (interimText) {
-          setState("listening", "LISTENING...", `"${interimText}"`);
-          if (isMicOffCommand(interimText)) { stopListening(true); return; }
-        }
-        if (finalText) {
-          pendingTranscript = (pendingTranscript ? pendingTranscript + " " : "") + finalText;
-          if (isMicOffCommand(pendingTranscript)) { stopListening(true); return; }
-          clearSilenceTimer();
-          silenceTimer = setTimeout(flushPendingTranscript, 650);
-        }
+        if (interimText) { setState("listening", "LISTENING...", `"${interimText}"`); if (isMicOffCommand(interimText)) { stopListening(true); return; } }
+        if (finalText) { pendingTranscript = (pendingTranscript ? pendingTranscript + " " : "") + finalText; if (isMicOffCommand(pendingTranscript)) { stopListening(true); return; } clearSilenceTimer(); silenceTimer = setTimeout(flushPendingTranscript, 650); }
       };
       recognition.onerror = (e) => {
-        isRecognizing = false;
-        clearSilenceTimer();
-        if (e.error === "not-allowed" || e.error === "service-not-allowed") {
-          shouldListen = false;
-          setState("idle", "MIC BLOCKED", "Allow microphone permission in browser");
-          return;
-        }
+        isRecognizing = false; clearSilenceTimer();
+        if (e.error === "not-allowed" || e.error === "service-not-allowed") { shouldListen = false; setState("idle", "MIC BLOCKED", "Allow microphone permission in browser"); return; }
         if (e.error === "aborted" && !shouldListen) { setState("idle", "MIC OFF", "Tap mic to turn back on"); return; }
         if (shouldListen && !isSpeaking && !isThinking) scheduleRestart(500);
       };
@@ -2286,140 +2260,57 @@
         if (!isSpeaking && !isThinking) scheduleRestart(250);
       };
     }
-
     function toggleMicAction() {
-      if (isSpeaking || (window.speechSynthesis && window.speechSynthesis.speaking)) {
-        window.speechSynthesis.cancel();
-        isSpeaking = false;
-        shouldListen = true;
-        setState("listening", "LISTENING...", "Interrupted — speaking again");
-        scheduleRestart(150);
-        return;
-      }
+      if (isSpeaking || (window.speechSynthesis && window.speechSynthesis.speaking)) { window.speechSynthesis.cancel(); isSpeaking = false; shouldListen = true; setState("listening", "LISTENING...", "Interrupted — speaking again"); scheduleRestart(150); return; }
       if (!shouldListen || !isRecognizing) startListening();
       else stopListening(false);
     }
 
-    // হাত দিয়ে ড্র্যাগ করে মাইক যেকোনো জায়গায় রাখার ব্যবস্থা
     const MIC_POS_KEY = "ai_mic_pos_v1";
-    let dragActive = false;
-    let dragMoved = false;
-    let dragStartX = 0;
-    let dragStartY = 0;
-    let micStartLeft = 0;
-    let micStartTop = 0;
-
+    let dragActive = false, dragMoved = false, dragStartX = 0, dragStartY = 0, micStartLeft = 0, micStartTop = 0;
     function clampMicPos(left, top) {
-      const size = micBtn.offsetWidth || 70;
-      const pad = 8;
-      const maxLeft = Math.max(pad, window.innerWidth - size - pad);
-      const maxTop = Math.max(pad, window.innerHeight - size - pad);
-      return {
-        left: Math.min(Math.max(pad, left), maxLeft),
-        top: Math.min(Math.max(pad, top), maxTop)
-      };
+      const size = micBtn.offsetWidth || 70, pad = 8;
+      return { left: Math.min(Math.max(pad, left), Math.max(pad, window.innerWidth - size - pad)), top: Math.min(Math.max(pad, top), Math.max(pad, window.innerHeight - size - pad)) };
     }
-
-    function applyMicPos(left, top) {
-      const clamped = clampMicPos(left, top);
-      micBtn.style.left = `${clamped.left}px`;
-      micBtn.style.top = `${clamped.top}px`;
-      micBtn.style.bottom = "auto";
-    }
-
+    function applyMicPos(left, top) { const c = clampMicPos(left, top); micBtn.style.left = `${c.left}px`; micBtn.style.top = `${c.top}px`; micBtn.style.bottom = "auto"; }
     function loadSavedMicPos() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(MIC_POS_KEY) || "null");
-        if (saved && typeof saved.left === "number" && typeof saved.top === "number") {
-          applyMicPos(saved.left, saved.top);
-          return;
-        }
-      } catch (_) {}
-      const rect = micBtn.getBoundingClientRect();
-      applyMicPos(rect.left, rect.top);
+      try { const s = JSON.parse(localStorage.getItem(MIC_POS_KEY) || "null"); if (s && typeof s.left === "number" && typeof s.top === "number") { applyMicPos(s.left, s.top); return; } } catch (_) {}
+      const r = micBtn.getBoundingClientRect(); applyMicPos(r.left, r.top);
     }
-
     micBtn.addEventListener("pointerdown", (e) => {
       if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
-      const rect = micBtn.getBoundingClientRect();
-      dragActive = true;
-      dragMoved = false;
-      dragStartX = e.clientX;
-      dragStartY = e.clientY;
-      micStartLeft = rect.left;
-      micStartTop = rect.top;
-      micBtn.setPointerCapture(e.pointerId);
-      micBtn.classList.add("dragging");
+      const r = micBtn.getBoundingClientRect(); dragActive = true; dragMoved = false; dragStartX = e.clientX; dragStartY = e.clientY; micStartLeft = r.left; micStartTop = r.top;
+      micBtn.setPointerCapture(e.pointerId); micBtn.classList.add("dragging");
     });
-
     micBtn.addEventListener("pointermove", (e) => {
       if (!dragActive) return;
-      const dx = e.clientX - dragStartX;
-      const dy = e.clientY - dragStartY;
+      const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
       if (Math.hypot(dx, dy) > 6) dragMoved = true;
-      if (dragMoved) {
-        applyMicPos(micStartLeft + dx, micStartTop + dy);
-      }
+      if (dragMoved) applyMicPos(micStartLeft + dx, micStartTop + dy);
     });
-
     function finishMicDrag(e) {
-      if (!dragActive) return;
-      dragActive = false;
-      micBtn.classList.remove("dragging");
-      if (micBtn.hasPointerCapture(e.pointerId)) {
-        try { micBtn.releasePointerCapture(e.pointerId); } catch (_) {}
-      }
-      if (dragMoved) {
-        const rect = micBtn.getBoundingClientRect();
-        localStorage.setItem(MIC_POS_KEY, JSON.stringify({ left: rect.left, top: rect.top }));
-      } else {
-        toggleMicAction();
-      }
+      if (!dragActive) return; dragActive = false; micBtn.classList.remove("dragging");
+      if (micBtn.hasPointerCapture(e.pointerId)) { try { micBtn.releasePointerCapture(e.pointerId); } catch (_) {} }
+      if (dragMoved) { const r = micBtn.getBoundingClientRect(); localStorage.setItem(MIC_POS_KEY, JSON.stringify({ left: r.left, top: r.top })); }
+      else toggleMicAction();
     }
+    micBtn.addEventListener("pointerup", finishMicDrag); micBtn.addEventListener("pointercancel", finishMicDrag);
+    window.addEventListener("resize", () => { const r = micBtn.getBoundingClientRect(); applyMicPos(r.left, r.top); });
 
-    micBtn.addEventListener("pointerup", finishMicDrag);
-    micBtn.addEventListener("pointercancel", finishMicDrag);
-
-    window.addEventListener("resize", () => {
-      const rect = micBtn.getBoundingClientRect();
-      applyMicPos(rect.left, rect.top);
-    });
-
-    let msgRec = null;
-    let msgListening = false;
+    let msgRec = null, msgListening = false;
     document.getElementById("msgVoiceBtn").onclick = () => {
       const btn = document.getElementById("msgVoiceBtn");
       if (!SpeechRec) return alert("এই ব্রাউজারে ভয়েস টাইপিং নেই।");
-      if (msgListening) {
-        try { msgRec.stop(); } catch (_) {}
-        msgListening = false;
-        btn.textContent = "🎙️";
-        return;
-      }
-      stopListening(false);
-      msgRec = new SpeechRec();
-      msgRec.lang = getRecognitionLocale();
-      msgRec.interimResults = true;
-      msgRec.onresult = (e) => {
-        const text = Array.from(e.results).map(r => r[0].transcript).join("");
-        document.getElementById("msgInput").value = text;
-      };
+      if (msgListening) { try { msgRec.stop(); } catch (_) {} msgListening = false; btn.textContent = "🎙️"; return; }
+      stopListening(false); msgRec = new SpeechRec(); msgRec.lang = getRecognitionLocale(); msgRec.interimResults = true;
+      msgRec.onresult = (e) => { document.getElementById("msgInput").value = Array.from(e.results).map(r => r[0].transcript).join(""); };
       msgRec.onend = () => { msgListening = false; btn.textContent = "🎙️"; };
-      msgRec.start();
-      msgListening = true;
-      btn.textContent = "⏹️";
+      msgRec.start(); msgListening = true; btn.textContent = "⏹️";
     };
 
     window.addEventListener("load", () => {
-      loadSavedMicPos();
-      renderProfileUI();
-      syncPreferenceUI();
-      updateMemoriesBadge();
-      renderContactList();
-      initRecognition();
-      startListening();
-      const unlock = () => { if (shouldListen && !isRecognizing && !isSpeaking && !isThinking) startListening(); };
-      document.addEventListener("click", unlock, { once: true });
+      loadSavedMicPos(); renderProfileUI(); syncPreferenceUI(); updateMemoriesBadge(); renderContactList(); initRecognition(); startListening();
+      document.addEventListener("click", () => { if (shouldListen && !isRecognizing && !isSpeaking && !isThinking) startListening(); }, { once: true });
     });
   </script>
 
@@ -2443,84 +2334,41 @@
     const contactsKey = "ai_dm_contacts_v1";
     const previews = {};
     let unsubRoom = null;
-
     const makeRoomId = (a, b) => [String(a || ""), String(b || "")].sort().join("__");
-    const escapeText = (s) => String(s ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    const escapeText = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
     try {
       const app = initializeApp(FIREBASE_CONFIG);
       const db = getDatabase(app);
-
       const savedProfile = JSON.parse(localStorage.getItem("ai_user_profile_v1") || "{}");
-      update(ref(db, `users/${myId}`), {
-        id: myId,
-        name: savedProfile.name || "jann",
-        dob: savedProfile.dob || "",
-        gender: savedProfile.gender || "",
-        lastSeen: Date.now()
-      }).catch(() => {});
+      update(ref(db, `users/${myId}`), { id: myId, name: savedProfile.name || "jann", dob: savedProfile.dob || "", gender: savedProfile.gender || "", lastSeen: Date.now() }).catch(() => {});
 
-      window.__fbSaveProfile = (profile) => {
-        update(ref(db, `users/${myId}`), {
-          id: myId,
-          name: profile.name || "jann",
-          dob: profile.dob || "",
-          gender: profile.gender || "",
-          photo: profile.photo || "",
-          updatedAt: Date.now()
-        }).catch(() => {});
-      };
-
+      window.__fbSaveProfile = (profile) => update(ref(db, `users/${myId}`), { id: myId, name: profile.name || "jann", dob: profile.dob || "", gender: profile.gender || "", photo: profile.photo || "", updatedAt: Date.now() }).catch(() => {});
       onValue(ref(db, "users"), (snap) => {
         const usersObj = snap.val() || {};
         const saved = JSON.parse(localStorage.getItem(contactsKey) || "[]");
-        const allOthers = Object.keys(usersObj).filter(id => id && id !== myId);
-        const merged = Array.from(new Set([...saved, ...allOthers]));
+        const merged = Array.from(new Set([...saved, ...Object.keys(usersObj).filter(id => id && id !== myId)]));
         localStorage.setItem(contactsKey, JSON.stringify(merged));
-        if (typeof window.__renderDmContacts === "function") {
-          window.__renderDmContacts(previews);
-        }
+        if (typeof window.__renderDmContacts === "function") window.__renderDmContacts(previews);
       });
-
-      window.__fbRegisterContact = (peerId) => {
-        set(ref(db, `users/${peerId}`), { id: peerId, lastSeen: Date.now() }).catch(() => {});
-      };
-
+      window.__fbRegisterContact = (peerId) => set(ref(db, `users/${peerId}`), { id: peerId, lastSeen: Date.now() }).catch(() => {});
       window.__fbOpenDm = (peerId) => {
-        if (typeof window.__showMessengerRoomView === "function") {
-          window.__showMessengerRoomView(peerId);
-        }
+        if (typeof window.__showMessengerRoomView === "function") window.__showMessengerRoomView(peerId);
         const roomId = makeRoomId(myId, peerId);
         if (unsubRoom) unsubRoom();
         unsubRoom = onValue(ref(db, `dms/${roomId}`), (snap) => {
           const msgs = Object.values(snap.val() || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
           const tail = msgs[msgs.length - 1];
           previews[roomId] = tail ? { text: tail.text || "", time: tail.time || "" } : { text: "মেসেজ দিতে ট্যাপ করুন", time: "" };
-          if (typeof window.__renderDmContacts === "function") {
-            window.__renderDmContacts(previews);
-          }
+          if (typeof window.__renderDmContacts === "function") window.__renderDmContacts(previews);
           const box = document.getElementById("msgBox");
-          box.innerHTML = msgs.map(m => {
-            const cls = m.sender === myId ? "outgoing" : "incoming";
-            return `<div class="msg-item ${cls}"><div class="msg-meta">${escapeText(m.sender)} • ${escapeText(m.time || "")}</div><div>${escapeText(m.text || "")}</div></div>`;
-          }).join("");
+          box.innerHTML = msgs.map(m => `<div class="msg-item ${m.sender === myId ? "outgoing" : "incoming"}"><div class="msg-meta">${escapeText(m.sender)} • ${escapeText(m.time || "")}</div><div>${escapeText(m.text || "")}</div></div>`).join("");
           box.scrollTop = box.scrollHeight;
         });
       };
-
       window.__fbSendDm = async (peerId, text) => {
         const roomId = makeRoomId(myId, peerId);
-        await push(ref(db, `dms/${roomId}`), {
-          sender: myId,
-          to: peerId,
-          text,
-          time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }),
-          ts: Date.now()
-        });
+        await push(ref(db, `dms/${roomId}`), { sender: myId, to: peerId, text, time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }), ts: Date.now() });
       };
     } catch (err) {
       console.error("Firebase DM init failed:", err);
