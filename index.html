@@ -617,9 +617,9 @@
     <div class="speaking-wrap">
       <div class="speaking-pill">
         <span class="speaking-dot"></span>
-        <span id="statusLabel">AI_ASSISTANT SPEAKING...</span>
+        <span id="statusLabel">AI_ASSISTANT READY...</span>
       </div>
-      <div class="interrupt-hint" id="hintLabel">Tap mic to interrupt</div>
+      <div class="interrupt-hint" id="hintLabel">Tap mic to speak</div>
     </div>
 
     <div class="weather-box">
@@ -725,8 +725,8 @@
       const hints = ["female", "woman", "girl", "zira", "samantha", "victoria", "karen", "aria", "jenny", "priya", "lekha", "veena"];
       return (
         voices.find(v => v.lang.toLowerCase().startsWith("bn") && hints.some(h => v.name.toLowerCase().includes(h))) ||
-        voices.find(v => hints.some(h => v.name.toLowerCase().includes(h))) ||
         voices.find(v => v.lang.toLowerCase().startsWith("bn")) ||
+        voices.find(v => hints.some(h => v.name.toLowerCase().includes(h))) ||
         voices[0]
       );
     }
@@ -745,8 +745,8 @@
       } else {
         u.lang = "bn-BD";
       }
-      u.pitch = 1.22;
-      u.rate = 1.0;
+      u.pitch = 1.0;
+      u.rate = 0.95;
 
       u.onstart = () => {
         appFrame.classList.add("speaking");
