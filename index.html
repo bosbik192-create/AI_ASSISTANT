@@ -774,7 +774,7 @@
         <div class="action-icon">💎</div>
         <div>
           <div class="action-title">Memories</div>
-          <div class="action-sub">Recall Core</div>
+          <div class="action-sub" id="memoriesCountSub">Recall Core</div>
         </div>
       </div>
       <div class="action-card" id="langCard">
@@ -890,6 +890,33 @@
     <button id="testVoiceBtn" style="padding:12px;border-radius:12px;background:#00d9ff;color:#020617;font-weight:700;border:none;cursor:pointer;">Test Voice</button>
   </div>
 
+  <!-- Memories Modal -->
+  <div class="modal" id="memoriesModal">
+    <div class="modal-header">
+      <span class="modal-title">MEMORIES</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="neon-circle" id="clearMemoriesBtn" title="Clear All" style="width:34px;height:34px;font-size:13px;">🗑️</button>
+        <button class="neon-circle" id="closeMemoriesBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+      </div>
+    </div>
+
+    <form id="memoryForm" style="display:flex;gap:8px;margin-bottom:14px;">
+      <input
+        type="text"
+        id="memoryInput"
+        placeholder="যেমন: আমার নাম ফারুক, আমি কুষ্টিয়ায় থাকি..."
+        autocomplete="off"
+        style="flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(0,217,255,0.4);background:#0f172a;color:#fff;font-size:13px;outline:none;"
+      />
+      <button
+        type="submit"
+        style="height:44px;padding:0 16px;border-radius:12px;border:none;background:#00d9ff;color:#020617;font-weight:700;cursor:pointer;white-space:nowrap;"
+      >সেভ</button>
+    </form>
+
+    <div id="memoriesList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+
   <!-- Updates Modal -->
   <div class="modal" id="updatesModal">
     <div class="modal-header">
@@ -924,6 +951,11 @@
 
     const channelModal = document.getElementById("channelModal");
     const settingsModal = document.getElementById("settingsModal");
+    const memoriesModal = document.getElementById("memoriesModal");
+    const memoryForm = document.getElementById("memoryForm");
+    const memoryInput = document.getElementById("memoryInput");
+    const memoriesList = document.getElementById("memoriesList");
+    const memoriesCountSub = document.getElementById("memoriesCountSub");
     const updatesModal = document.getElementById("updatesModal");
 
     const screenCard = document.getElementById("screenCard");
@@ -947,10 +979,11 @@
     let lastSentAt = 0;
 
     let liveStream = null;
-    let liveMode = "none"; // "screen" | "camera" | "none"
+    let liveMode = "none";
     let autoLiveTimer = null;
     let attachedPhoto = null;
     const chatHistory = [];
+    let aiMemories = JSON.parse(localStorage.getItem("ai_memories_v1") || "[]");
 
     let langPreference = localStorage.getItem("ai_lang_pref") || "auto";
     let voicePreference = localStorage.getItem("ai_voice_pref") || "female";
@@ -965,6 +998,51 @@
       });
       document.querySelectorAll("#voiceChips .chip-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.voice === voicePreference);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateMemoriesBadge() {
+      if (!memoriesCountSub) return;
+      memoriesCountSub.textContent = aiMemories.length ? `${aiMemories.length} saved` : "Recall Core";
+    }
+
+    function saveMemories() {
+      localStorage.setItem("ai_memories_v1", JSON.stringify(aiMemories));
+      updateMemoriesBadge();
+      renderMemories();
+    }
+
+    function renderMemories() {
+      if (!memoriesList) return;
+      if (!aiMemories.length) {
+        memoriesList.innerHTML = '<div style="color:#94a3b8;font-size:13px;padding:12px;border:1px dashed rgba(0,217,255,0.25);border-radius:12px;">এখনো কোনো মেমোরি সেভ করা হয়নি। উপরে কিছু লিখে সেভ করুন।</div>';
+        return;
+      }
+      memoriesList.innerHTML = aiMemories
+        .map(
+          (item, idx) => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:12px;background:#0f172a;border:1px solid rgba(0,217,255,0.25);font-size:13px;color:#e2e8f0;">
+              <span style="word-break:break-word;">${escapeHtml(item)}</span>
+              <button type="button" data-del="${idx}" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.45);border-radius:8px;padding:4px 9px;cursor:pointer;font-size:12px;">✕</button>
+            </div>
+          `
+        )
+        .join("");
+
+      memoriesList.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.del);
+          aiMemories.splice(i, 1);
+          saveMemories();
+        };
       });
     }
 
@@ -1191,6 +1269,7 @@
         prompt: cleanPrompt || (detected === "en" ? "Describe what you see briefly." : "এই স্ক্রিন/ছবিতে কী দেখা যাচ্ছে সংক্ষেপে বলো।"),
         lang: detected,
         wantImageEdit: Boolean(photo && isImageEditPrompt(cleanPrompt)),
+        memories: aiMemories.slice(0, 20),
         history: chatHistory.slice(-10)
       };
       if (photo) {
@@ -1255,6 +1334,24 @@
     document.getElementById("settingsBtn").onclick = () => settingsModal.classList.add("open");
     document.getElementById("dockSettings").onclick = () => settingsModal.classList.add("open");
     document.getElementById("closeSettingsBtn").onclick = () => settingsModal.classList.remove("open");
+
+    document.getElementById("memoriesCard").onclick = () => {
+      renderMemories();
+      memoriesModal.classList.add("open");
+    };
+    document.getElementById("closeMemoriesBtn").onclick = () => memoriesModal.classList.remove("open");
+    document.getElementById("clearMemoriesBtn").onclick = () => {
+      aiMemories = [];
+      saveMemories();
+    };
+    memoryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = memoryInput.value.trim();
+      if (!val) return;
+      aiMemories.unshift(val);
+      memoryInput.value = "";
+      saveMemories();
+    });
 
     document.getElementById("dockUpdates").onclick = () => {
       document.getElementById("updatesLog").innerHTML = chatLog.innerHTML;
@@ -1546,6 +1643,7 @@
 
     window.addEventListener("load", () => {
       syncPreferenceUI();
+      updateMemoriesBadge();
       initRecognition();
       startListening();
       const unlock = () => { if (shouldListen && !isRecognizing && !isSpeaking && !isThinking) startListening(); };
