@@ -1,219 +1,443 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>এআই পার্সোনাল অ্যাসিস্ট্যান্ট</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI_ASSISTANT</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b0f19;
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px;
-      background-color: #f5f5f5;
-      margin: 0;
+      min-height: 100vh;
+      padding: 16px;
     }
-    #chat-box {
+
+    /* টপ বার: লাইভ সময় ও তারিখ */
+    .top-bar {
       width: 100%;
-      max-width: 500px;
-      height: 400px;
-      background: white;
-      border-radius: 10px;
-      padding: 15px;
-      overflow-y: auto;
-      border: 1px solid #ccc;
-      margin-bottom: 15px;
-      box-sizing: border-box;
+      max-width: 480px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .message {
-      margin-bottom: 10px;
-      line-height: 1.5;
-      word-wrap: break-word;
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #10b981;
+      font-weight: 600;
     }
-    .user {
-      color: #007bff;
-      text-align: right;
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
     }
-    .ai {
-      color: #333;
-      text-align: left;
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
     }
-    .controls {
+
+    /* ভয়েস সিলেক্ট বার */
+    .voice-bar {
+      width: 100%;
+      max-width: 480px;
       display: flex;
       gap: 8px;
+      margin-bottom: 14px;
+    }
+    select {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #111827;
+      color: #e2e8f0;
+      font-size: 13px;
+      outline: none;
+    }
+    #testVoiceBtn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: #1e293b;
+      color: #38bdf8;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* অবতার সেকশন */
+    .avatar-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .face {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #1e293b, #0f172a);
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      transition: box-shadow 0.3s ease;
+    }
+    .face.speaking {
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.8);
+    }
+    .eyes {
+      display: flex;
+      gap: 28px;
+    }
+    .eye {
+      width: 16px;
+      height: 16px;
+      background: #38bdf8;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #38bdf8;
+      animation: blink 4s infinite;
+    }
+    @keyframes blink {
+      0%, 95%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.1); }
+    }
+    .mouth {
+      width: 40px;
+      height: 8px;
+      background: #38bdf8;
+      border-radius: 10px;
+      transition: height 0.1s ease;
+    }
+    .face.speaking .mouth {
+      animation: talk 0.25s infinite alternate;
+    }
+    @keyframes talk {
+      0% { height: 6px; width: 34px; }
+      100% { height: 22px; width: 42px; }
+    }
+    .ai-name {
+      margin-top: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #38bdf8;
+    }
+
+    /* চ্যাট বক্স */
+    #chat {
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
+      flex: 1;
+      min-height: 260px;
+      max-height: 380px;
+      overflow-y: auto;
+      background: #111827;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 85%;
+      white-space: pre-wrap;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: #2563eb;
+      color: #fff;
+    }
+    .msg.ai {
+      align-self: flex-start;
+      background: #1f2937;
+      color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    /* ইনপুট বার */
+    .input-bar {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      gap: 8px;
     }
     input {
       flex: 1;
-      padding: 10px 12px;
-      font-size: 16px;
-      border-radius: 5px;
-      border: 1px solid #ccc;
-      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
     }
     button {
-      padding: 10px 14px;
-      font-size: 15px;
-      border-radius: 5px;
-      border: 1px solid #ccc;
-      cursor: pointer;
-      background-color: #007bff;
-      color: white;
+      padding: 12px 16px;
       border: none;
-      white-space: nowrap;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #38bdf8;
+      color: #0b0f19;
     }
-    button:hover {
-      background-color: #0056b3;
+    #micBtn {
+      background: #334155;
+      color: #fff;
+    }
+    #micBtn.listening {
+      background: #ef4444;
     }
   </style>
 </head>
 <body>
-  <div id="chat-box"></div>
 
-  <div class="controls">
-    <input type="text" id="user-io" placeholder="কিছু লিখুন...">
-    <button id="send-btn">পাঠান</button>
-    <button id="voice-btn">🎤 ভয়েস</button>
+  <!-- লাইভ সময় ও তারিখ -->
+  <div class="top-bar">
+    <div class="live-badge"><span class="live-dot"></span> LIVE</div>
+    <div id="liveDateTime">--</div>
+  </div>
+
+  <!-- মেয়েদের ভয়েস সিলেক্ট ও টেস্ট -->
+  <div class="voice-bar">
+    <select id="voiceSelect" aria-label="ভয়েস নির্বাচন"></select>
+    <button id="testVoiceBtn" type="button">টেস্ট</button>
+  </div>
+
+  <!-- অবতার ও নাম -->
+  <div class="avatar-container">
+    <div class="face" id="avatarFace">
+      <div class="eyes">
+        <div class="eye"></div>
+        <div class="eye"></div>
+      </div>
+      <div class="mouth"></div>
+    </div>
+    <div class="ai-name">AI_ASSISTANT</div>
+  </div>
+
+  <!-- চ্যাট এরিয়া -->
+  <div id="chat"></div>
+
+  <!-- ইনপুট ও ভয়েস বাটন -->
+  <div class="input-bar">
+    <button id="micBtn" type="button" title="ভয়েস বলুন">🎤</button>
+    <input id="prompt" type="text" placeholder="কিছু লিখুন বা বলুন..." />
+    <button id="sendBtn" type="button">পাঠান</button>
   </div>
 
   <script>
-    const chatBox = document.getElementById('chat-box');
-    const userIo = document.getElementById('user-io');
-    const sendBtn = document.getElementById('send-btn');
-    const voiceBtn = document.getElementById('voice-btn');
+    // এখানে আপনার Cloudflare Worker-এর আসল URL টি বসিয়ে দিন
+    const WORKER_URL = "https://your-worker-name.your-subdomain.workers.dev";
 
-    // আপনার Gemini API Key এখানে বসান
-    const API_KEY = 'AQ.Ab8RN6KN9H-ClZMEbzmpz4AjQmfrjtFQIuQVrvT2ouAh4hfN-g';
+    const chatEl = document.getElementById("chat");
+    const inputEl = document.getElementById("prompt");
+    const sendBtn = document.getElementById("sendBtn");
+    const micBtn = document.getElementById("micBtn");
+    const avatarFace = document.getElementById("avatarFace");
+    const liveDateTime = document.getElementById("liveDateTime");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const testVoiceBtn = document.getElementById("testVoiceBtn");
 
     let availableVoices = [];
 
-    function loadVoices() {
-      availableVoices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    // লাইভ সময় ও তারিখ আপডেট
+    function updateClock() {
+      const now = new Date();
+      liveDateTime.textContent = now.toLocaleString("bn-BD", {
+        weekday: "short",
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function appendMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = "msg " + sender;
+      div.textContent = text;
+      chatEl.appendChild(div);
+      chatEl.scrollTop = chatEl.scrollHeight;
     }
 
-    if ('speechSynthesis' in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
+    // শুধু মেয়েদের ভয়েস বেছে নেওয়ার ফাংশন
+    function getFemaleVoice(voices) {
+      if (!voices || !voices.length) return null;
 
-    function pickFemaleVoice() {
-      if (!availableVoices.length) loadVoices();
-      if (!availableVoices.length) return null;
+      const femaleHints = [
+        "female", "woman", "girl", "zira", "samantha", "victoria",
+        "karen", "moira", "tessa", "veena", "lekha", "priya",
+        "aria", "jenny", "google हिन्दी", "google uk english female"
+      ];
 
-      const femaleKeywords = ['female', 'woman', 'zira', 'samantha', 'victoria', 'google uk english female', 'google us english', 'heera', 'priya', 'lekha', 'bn-bd', 'bn-in'];
-
-      // ১. বাংলা নারী ভয়েস থাকলে আগে খুঁজবে
-      const banglaFemale = availableVoices.find(v =>
-        (v.lang.toLowerCase().startsWith('bn')) &&
-        femaleKeywords.some(k => v.name.toLowerCase().includes(k))
+      const bnFemale = voices.find(v =>
+        v.lang.toLowerCase().startsWith("bn") &&
+        femaleHints.some(h => v.name.toLowerCase().includes(h))
       );
-      if (banglaFemale) return banglaFemale;
+      if (bnFemale) return bnFemale;
 
-      // ২. যেকোনো ভাষার নারী ভয়েস
-      const anyFemale = availableVoices.find(v =>
-        femaleKeywords.some(k => v.name.toLowerCase().includes(k))
+      const anyFemale = voices.find(v =>
+        femaleHints.some(h => v.name.toLowerCase().includes(h))
       );
       if (anyFemale) return anyFemale;
 
-      // ৩. বাংলা ভয়েস থাকলে ফলব্যাক
-      const banglaAny = availableVoices.find(v => v.lang.toLowerCase().startsWith('bn'));
-      return banglaAny || availableVoices[0];
+      const bnAny = voices.find(v => v.lang.toLowerCase().startsWith("bn"));
+      return bnAny || voices[0];
     }
 
-    function speak(text) {
-      if (!('speechSynthesis' in window)) return;
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      if (!availableVoices.length) return;
+
+      const preferred = getFemaleVoice(availableVoices);
+      const currentValue = voiceSelect.value;
+
+      voiceSelect.innerHTML = "";
+      availableVoices.forEach((voice, index) => {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = `${voice.name} (${voice.lang})`;
+        if (currentValue) {
+          if (String(index) === currentValue) option.selected = true;
+        } else if (preferred && voice === preferred) {
+          option.selected = true;
+        }
+        voiceSelect.appendChild(option);
+      });
+    }
+
+    // কথা বলার সময় মুখ নড়াচড়া ও মেয়েদের ভয়েস আউটপুট
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
 
-      const utterance = new SpeechSynthesisUtterance(text);
-      const voice = pickFemaleVoice();
-      if (voice) {
-        utterance.voice = voice;
-        utterance.lang = voice.lang;
+      const cleanText = text.replace(/[*#_`]/g, "").trim();
+      if (!cleanText) return;
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      const selectedIndex = Number(voiceSelect.value);
+      const selectedVoice =
+        (!Number.isNaN(selectedIndex) && availableVoices[selectedIndex]) ||
+        getFemaleVoice(availableVoices);
+
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+        utterance.lang = selectedVoice.lang;
       } else {
-        utterance.lang = 'bn-BD';
+        utterance.lang = "bn-BD";
       }
-      utterance.pitch = 1.15;
+
+      const isExplicitFemale = selectedVoice &&
+        /female|woman|girl|zira|samantha|victoria|karen|aria|jenny|priya|lekha|veena/i.test(selectedVoice.name);
+      utterance.pitch = isExplicitFemale ? 1.05 : 1.25;
       utterance.rate = 1.0;
+
+      utterance.onstart = () => avatarFace.classList.add("speaking");
+      utterance.onend = () => avatarFace.classList.remove("speaking");
+      utterance.onerror = () => avatarFace.classList.remove("speaking");
 
       window.speechSynthesis.speak(utterance);
     }
 
-    function appendMessage(sender, text) {
-      const div = document.createElement('div');
-      div.className = `message ${sender === 'user' ? 'user' : 'ai'}`;
-      div.textContent = (sender === 'user' ? 'আপনি: ' : 'AI: ') + text;
-      chatBox.appendChild(div);
-      chatBox.scrollTop = chatBox.scrollHeight;
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
     }
 
-    async function sendMessage() {
-      const text = userIo.value.trim();
-      if (!text) return;
-
-      appendMessage('user', text);
-      userIo.value = '';
-
-      if (!API_KEY || API_KEY === 'YOUR_GEMINI_API_KEY') {
-        const msg = 'আগে কোডের ভেতরে API_KEY বসিয়ে নিন।';
-        appendMessage('ai', msg);
-        speak(msg);
-        return;
-      }
-
-      appendMessage('ai', 'ভাবছি...');
-      const loadingEl = chatBox.lastElementChild;
-
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(API_KEY)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text }] }]
-            })
-          }
-        );
-
-        const data = await res.json();
-        const reply =
-          data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-          data?.error?.message ||
-          'উত্তর পাওয়া যায়নি।';
-
-        loadingEl.textContent = 'AI: ' + reply;
-        speak(reply);
-      } catch (err) {
-        loadingEl.textContent = 'AI: নেটওয়ার্কে সমস্যা হয়েছে।';
-      }
-    }
-
-    sendBtn.addEventListener('click', sendMessage);
-    userIo.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') sendMessage();
+    testVoiceBtn.addEventListener("click", () => {
+      speakText("হ্যালো, আমি এআই অ্যাসিস্ট্যান্ট। কেমন আছেন?");
     });
 
+    async function sendMessage() {
+      const text = inputEl.value.trim();
+      if (!text) return;
+      inputEl.value = "";
+      appendMessage(text, "user");
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: text })
+        });
+
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          appendMessage("Error: " + (data?.error?.message || data?.error || "সমস্যা হয়েছে"), "ai");
+          return;
+        }
+
+        const reply =
+          data?.output?.text ||
+          data?.outputs?.map(o => o?.text).filter(Boolean).join("\n") ||
+          JSON.stringify(data);
+
+        appendMessage(reply, "ai");
+        speakText(reply);
+      } catch (err) {
+        appendMessage("Network Error: " + err.message, "ai");
+      }
+    }
+
+    // ভয়েস ইনপুট (মাইক্রোফোন)
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
-      recognition.lang = 'bn-BD';
-      recognition.interimResults = false;
+      recognition.lang = "bn-BD";
 
-      voiceBtn.addEventListener('click', () => {
+      micBtn.addEventListener("click", () => {
         recognition.start();
+        micBtn.classList.add("listening");
       });
 
       recognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript;
-        userIo.value = transcript;
+        inputEl.value = transcript;
         sendMessage();
       };
+
+      recognition.onend = () => micBtn.classList.remove("listening");
+      recognition.onerror = () => micBtn.classList.remove("listening");
     } else {
-      voiceBtn.disabled = true;
-      voiceBtn.title = 'এই ব্রাউজারে ভয়েস ইনপুট নেই';
+      micBtn.style.display = "none";
     }
+
+    sendBtn.addEventListener("click", sendMessage);
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
   </script>
 </body>
 </html>
