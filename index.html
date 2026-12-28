@@ -625,24 +625,39 @@
       background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, #00d9ff 100%);
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.65);
     }
+
+    /* Draggable Floating Mic */
     .dock-mic {
+      position: fixed;
+      left: calc(50% - 35px);
+      bottom: 58px;
       width: 70px;
       height: 70px;
       border-radius: 50%;
-      margin-top: -38px;
       border: 3px solid #e0f2fe;
       background: radial-gradient(circle at 35% 28%, #e0f2fe 0%, #38bdf8 58%, #0284c7 100%);
       box-shadow: 0 0 28px rgba(56, 189, 248, 0.85);
       font-size: 28px;
       color: #031525;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s ease, background 0.2s ease;
+      cursor: grab;
+      z-index: 85;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: box-shadow 0.15s ease, background 0.2s ease;
+    }
+    .dock-mic.dragging {
+      cursor: grabbing;
+      transform: scale(1.1);
+      box-shadow: 0 0 36px rgba(56, 242, 255, 1);
+      transition: none;
     }
     .dock-mic.listening {
       background: radial-gradient(circle, #fecaca 0%, #ef4444 100%);
       color: #fff;
-      transform: scale(1.08);
     }
 
     .modal {
@@ -1071,11 +1086,13 @@
     <div class="dock">
       <div class="dock-btn active" id="dockHome"><div>🏠</div><div>Home</div></div>
       <div class="dock-btn" id="dockChat"><div>💬</div><div>Chat</div></div>
-      <button type="button" class="dock-mic" id="micBtn" title="Speak">🎤</button>
+      <div style="width:70px;flex-shrink:0;"></div>
       <div class="dock-btn" id="dockMessenger"><div>📨</div><div>ম্যাসেঞ্জার</div></div>
       <div class="dock-btn" id="dockProfile"><div>👤</div><div>প্রোফাইল</div></div>
     </div>
   </div>
+
+  <button type="button" class="dock-mic" id="micBtn" title="ড্র্যাগ করে সরান, ট্যাপ করে কথা বলুন">🎤</button>
 
   <!-- Profile Modal -->
   <div class="modal" id="profileModal">
@@ -2270,7 +2287,7 @@
       };
     }
 
-    micBtn.onclick = () => {
+    function toggleMicAction() {
       if (isSpeaking || (window.speechSynthesis && window.speechSynthesis.speaking)) {
         window.speechSynthesis.cancel();
         isSpeaking = false;
@@ -2281,7 +2298,92 @@
       }
       if (!shouldListen || !isRecognizing) startListening();
       else stopListening(false);
-    };
+    }
+
+    // হাত দিয়ে ড্র্যাগ করে মাইক যেকোনো জায়গায় রাখার ব্যবস্থা
+    const MIC_POS_KEY = "ai_mic_pos_v1";
+    let dragActive = false;
+    let dragMoved = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let micStartLeft = 0;
+    let micStartTop = 0;
+
+    function clampMicPos(left, top) {
+      const size = micBtn.offsetWidth || 70;
+      const pad = 8;
+      const maxLeft = Math.max(pad, window.innerWidth - size - pad);
+      const maxTop = Math.max(pad, window.innerHeight - size - pad);
+      return {
+        left: Math.min(Math.max(pad, left), maxLeft),
+        top: Math.min(Math.max(pad, top), maxTop)
+      };
+    }
+
+    function applyMicPos(left, top) {
+      const clamped = clampMicPos(left, top);
+      micBtn.style.left = `${clamped.left}px`;
+      micBtn.style.top = `${clamped.top}px`;
+      micBtn.style.bottom = "auto";
+    }
+
+    function loadSavedMicPos() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(MIC_POS_KEY) || "null");
+        if (saved && typeof saved.left === "number" && typeof saved.top === "number") {
+          applyMicPos(saved.left, saved.top);
+          return;
+        }
+      } catch (_) {}
+      const rect = micBtn.getBoundingClientRect();
+      applyMicPos(rect.left, rect.top);
+    }
+
+    micBtn.addEventListener("pointerdown", (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+      const rect = micBtn.getBoundingClientRect();
+      dragActive = true;
+      dragMoved = false;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      micStartLeft = rect.left;
+      micStartTop = rect.top;
+      micBtn.setPointerCapture(e.pointerId);
+      micBtn.classList.add("dragging");
+    });
+
+    micBtn.addEventListener("pointermove", (e) => {
+      if (!dragActive) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (Math.hypot(dx, dy) > 6) dragMoved = true;
+      if (dragMoved) {
+        applyMicPos(micStartLeft + dx, micStartTop + dy);
+      }
+    });
+
+    function finishMicDrag(e) {
+      if (!dragActive) return;
+      dragActive = false;
+      micBtn.classList.remove("dragging");
+      if (micBtn.hasPointerCapture(e.pointerId)) {
+        try { micBtn.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      if (dragMoved) {
+        const rect = micBtn.getBoundingClientRect();
+        localStorage.setItem(MIC_POS_KEY, JSON.stringify({ left: rect.left, top: rect.top }));
+      } else {
+        toggleMicAction();
+      }
+    }
+
+    micBtn.addEventListener("pointerup", finishMicDrag);
+    micBtn.addEventListener("pointercancel", finishMicDrag);
+
+    window.addEventListener("resize", () => {
+      const rect = micBtn.getBoundingClientRect();
+      applyMicPos(rect.left, rect.top);
+    });
 
     let msgRec = null;
     let msgListening = false;
@@ -2309,6 +2411,7 @@
     };
 
     window.addEventListener("load", () => {
+      loadSavedMicPos();
       renderProfileUI();
       syncPreferenceUI();
       updateMemoriesBadge();
