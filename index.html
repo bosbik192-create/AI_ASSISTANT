@@ -646,8 +646,53 @@
     .setting-label {
       font-size: 12px;
       color: #94a3b8;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: block;
+    }
+    .profile-input,
+    .profile-select {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 217, 255, 0.35);
+      background: #06142a;
+      color: #f8fafc;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .profile-input[readonly] {
+      opacity: 0.85;
+      background: rgba(2, 10, 24, 0.95);
+      border-style: dashed;
+      color: #5ce1ff;
+      font-weight: 600;
+      cursor: not-allowed;
+    }
+    .profile-avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .profile-avatar-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2.5px solid #00d9ff;
+      box-shadow: 0 0 18px rgba(0, 217, 255, 0.45);
+      background: linear-gradient(135deg, #0b294f, #041124);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      overflow: hidden;
+    }
+    .profile-avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     .chip-row {
       display: flex;
@@ -709,7 +754,6 @@
       margin-top: 2px;
     }
 
-    /* Telegram-style DM List Rows */
     .tg-row {
       display: flex;
       align-items: center;
@@ -740,6 +784,12 @@
       color: #020617;
       background: linear-gradient(135deg, #38f2ff, #0284c7);
       box-shadow: 0 0 12px rgba(0, 217, 255, 0.35);
+      overflow: hidden;
+    }
+    .tg-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     .tg-meta {
       flex: 1;
@@ -812,7 +862,6 @@
       margin-bottom: 2px;
     }
 
-    /* Light Mode Theme */
     body.light-mode {
       background: linear-gradient(180deg, #e8f3ff 0%, #f5f9ff 55%, #e6eef8 100%);
       color: #0f172a;
@@ -893,10 +942,15 @@
       color: #0f172a;
       border-color: rgba(2, 132, 199, 0.35);
     }
-    body.light-mode input {
+    body.light-mode input,
+    body.light-mode select {
       background: #ffffff !important;
       color: #0f172a !important;
       border-color: rgba(2, 132, 199, 0.35) !important;
+    }
+    body.light-mode .profile-input[readonly] {
+      background: #e0f2fe !important;
+      color: #0369a1 !important;
     }
   </style>
 </head>
@@ -915,7 +969,7 @@
           <div class="pill-eyes"><i></i><i></i></div>
           <div class="pill-mouth"></div>
         </div>
-        <div class="pill-mascot">🐶</div>
+        <div class="pill-mascot" id="topMascotAvatar">🐶</div>
       </div>
 
       <div class="side-btns">
@@ -996,9 +1050,63 @@
       <div class="dock-btn" id="dockChat"><div>💬</div><div>Chat</div></div>
       <button type="button" class="dock-mic" id="micBtn" title="Speak">🎤</button>
       <div class="dock-btn" id="dockMessenger"><div>📨</div><div>ম্যাসেঞ্জার</div></div>
-      <div class="dock-btn" id="dockUpdates"><div>🕘</div><div>History</div></div>
+      <div class="dock-btn" id="dockProfile"><div>👤</div><div>প্রোফাইল</div></div>
       <div class="dock-btn" id="dockSettings"><div>⚙️</div><div>Settings</div></div>
     </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal" id="profileModal">
+    <div class="modal-header">
+      <span class="modal-title">প্রোফাইল</span>
+      <button type="button" class="neon-circle" id="closeProfileBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+    </div>
+
+    <div class="profile-avatar-wrap">
+      <div class="profile-avatar-circle" id="profileAvatarPreview">👤</div>
+      <div style="display:flex;gap:8px;">
+        <label class="live-btn primary" style="padding:8px 14px;">
+          📷 প্রোফাইল ছবি সেট করুন
+          <input type="file" id="profilePhotoInput" accept="image/*" hidden />
+        </label>
+        <button type="button" class="live-btn danger" id="removeProfilePhotoBtn" style="padding:8px 12px;">মুছুন</button>
+      </div>
+    </div>
+
+    <form id="profileForm">
+      <div class="setting-group">
+        <span class="setting-label">ইউজার আইডি (পরিবর্তনযোগ্য নয় 🔒)</span>
+        <div style="display:flex;gap:8px;">
+          <input type="text" class="profile-input" id="profileUserId" readonly />
+          <button type="button" class="live-btn" id="copyUserIdBtn" style="padding:0 12px;white-space:nowrap;">কপি</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">নাম</span>
+        <input type="text" class="profile-input" id="profileNameInput" placeholder="আপনার নাম লিখুন..." maxlength="50" />
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">জন্ম তারিখ</span>
+        <input type="date" class="profile-input" id="profileDobInput" />
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">লিঙ্গ</span>
+        <select class="profile-select" id="profileGenderInput">
+          <option value="">নির্বাচন করুন</option>
+          <option value="পুরুষ">পুরুষ</option>
+          <option value="মহিলা">মহিলা</option>
+          <option value="অন্যান্য">অন্যান্য</option>
+        </select>
+      </div>
+
+      <button type="submit" class="live-btn primary" style="width:100%;padding:13px;font-size:14px;">
+        প্রোফাইল সেভ করুন
+      </button>
+      <div id="profileSaveMsg" style="text-align:center;font-size:12px;color:#4ade80;margin-top:8px;min-height:18px;"></div>
+    </form>
   </div>
 
   <!-- Telegram-style Direct Messenger Modal (No Calls, No Groups, No Channels) -->
@@ -1014,7 +1122,6 @@
       </div>
     </div>
 
-    <!-- Contacts / Direct Chats List View -->
     <div id="msgListView" style="display:flex;flex-direction:column;gap:8px;flex:1;overflow-y:auto;">
       <input
         type="text"
@@ -1036,7 +1143,6 @@
       <div id="msgContactList" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
 
-    <!-- Direct Chat View -->
     <div id="msgRoomView" style="display:none;flex-direction:column;flex:1;min-height:0;">
       <div class="msg-box" id="msgBox"></div>
 
@@ -1176,15 +1282,6 @@
     <div id="memoriesList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
   </div>
 
-  <!-- Updates Modal -->
-  <div class="modal" id="updatesModal">
-    <div class="modal-header">
-      <span class="modal-title">UPDATES & HISTORY</span>
-      <button type="button" class="neon-circle" id="closeUpdatesBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
-    </div>
-    <div id="updatesLog" style="color:#94a3b8;font-size:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
-  </div>
-
   <script>
     const WORKER_URL = "https://ai-assistant.rakiblslim286.workers.dev";
     const BRAND_NAME = "AI_ASSISTANT";
@@ -1225,6 +1322,17 @@
     const chatAttachName = document.getElementById("chatAttachName");
     const chatAttachClear = document.getElementById("chatAttachClear");
 
+    const profileModal = document.getElementById("profileModal");
+    const profileForm = document.getElementById("profileForm");
+    const profileUserIdInput = document.getElementById("profileUserId");
+    const profileNameInput = document.getElementById("profileNameInput");
+    const profileDobInput = document.getElementById("profileDobInput");
+    const profileGenderInput = document.getElementById("profileGenderInput");
+    const profilePhotoInput = document.getElementById("profilePhotoInput");
+    const profileAvatarPreview = document.getElementById("profileAvatarPreview");
+    const topMascotAvatar = document.getElementById("topMascotAvatar");
+    const profileSaveMsg = document.getElementById("profileSaveMsg");
+
     const messengerModal = document.getElementById("messengerModal");
     const msgListView = document.getElementById("msgListView");
     const msgRoomView = document.getElementById("msgRoomView");
@@ -1240,7 +1348,6 @@
     const memoryInput = document.getElementById("memoryInput");
     const memoriesList = document.getElementById("memoriesList");
     const memoriesCountSub = document.getElementById("memoriesCountSub");
-    const updatesModal = document.getElementById("updatesModal");
 
     const screenCard = document.getElementById("screenCard");
     const screenModal = document.getElementById("screenModal");
@@ -1276,6 +1383,76 @@
     const MY_USER_ID = localStorage.getItem("ai_msg_sender") || ("User_" + Math.floor(1000 + Math.random() * 9000));
     localStorage.setItem("ai_msg_sender", MY_USER_ID);
     msgMyIdLabel.textContent = "আপনার ID: " + MY_USER_ID;
+
+    const PROFILE_KEY = "ai_user_profile_v1";
+    let userProfile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+    userProfile = {
+      userId: MY_USER_ID,
+      name: userProfile.name || "jann",
+      dob: userProfile.dob || "",
+      gender: userProfile.gender || "",
+      photo: userProfile.photo || ""
+    };
+
+    function renderProfileUI() {
+      profileUserIdInput.value = MY_USER_ID;
+      profileNameInput.value = userProfile.name || "";
+      profileDobInput.value = userProfile.dob || "";
+      profileGenderInput.value = userProfile.gender || "";
+
+      if (userProfile.photo) {
+        profileAvatarPreview.innerHTML = `<img src="${userProfile.photo}" alt="Profile Photo" />`;
+        topMascotAvatar.innerHTML = `<img src="${userProfile.photo}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+      } else {
+        profileAvatarPreview.textContent = "👤";
+        topMascotAvatar.textContent = "🐶";
+      }
+      updateClock();
+    }
+
+    profilePhotoInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 360, 0.75);
+        userProfile.photo = compressed.dataUrl;
+        profileAvatarPreview.innerHTML = `<img src="${userProfile.photo}" alt="Profile Photo" />`;
+        profileSaveMsg.textContent = "ছবি যুক্ত হয়েছে — নিচে 'প্রোফাইল সেভ করুন' চাপুন।";
+      } catch (_) {
+        profileSaveMsg.textContent = "ছবি লোড করা যায়নি।";
+      }
+    });
+
+    document.getElementById("removeProfilePhotoBtn").onclick = () => {
+      userProfile.photo = "";
+      profilePhotoInput.value = "";
+      profileAvatarPreview.textContent = "👤";
+      profileSaveMsg.textContent = "ছবি সরানো হয়েছে — সেভ করুন।";
+    };
+
+    document.getElementById("copyUserIdBtn").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(MY_USER_ID);
+        profileSaveMsg.textContent = "ইউজার আইডি কপি হয়েছে!";
+      } catch (_) {
+        profileSaveMsg.textContent = "ID: " + MY_USER_ID;
+      }
+    };
+
+    profileForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      userProfile.userId = MY_USER_ID; // locked
+      userProfile.name = (profileNameInput.value || "").trim() || "jann";
+      userProfile.dob = profileDobInput.value || "";
+      userProfile.gender = profileGenderInput.value || "";
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(userProfile));
+      renderProfileUI();
+      if (typeof window.__fbSaveProfile === "function") {
+        window.__fbSaveProfile(userProfile);
+      }
+      profileSaveMsg.textContent = "প্রোফাইল সফলভাবে সেভ হয়েছে!";
+      setTimeout(() => { profileSaveMsg.textContent = ""; }, 2500);
+    });
 
     const DM_CONTACTS_KEY = "ai_dm_contacts_v1";
     const DM_FALLBACK_KEY = "ai_dm_fallback_v1";
@@ -1507,9 +1684,10 @@
       clockTime.textContent = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
       clockDate.textContent = now.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" });
       const h = now.getHours();
-      if (h < 12) greeting.textContent = "Good morning, jann";
-      else if (h < 17) greeting.textContent = "Good afternoon, jann";
-      else greeting.textContent = "Good evening, jann";
+      const displayName = userProfile?.name || "jann";
+      if (h < 12) greeting.textContent = `Good morning, ${displayName}`;
+      else if (h < 17) greeting.textContent = `Good afternoon, ${displayName}`;
+      else greeting.textContent = `Good evening, ${displayName}`;
     }
     setInterval(updateClock, 1000);
     updateClock();
@@ -1750,11 +1928,11 @@
     document.getElementById("closeChatBtn").onclick = closeChat;
     document.getElementById("dockHome").onclick = () => {
       closeChat();
+      profileModal.classList.remove("open");
       messengerModal.classList.remove("open");
       channelModal.classList.remove("open");
       settingsModal.classList.remove("open");
       memoriesModal.classList.remove("open");
-      updatesModal.classList.remove("open");
       screenModal.classList.remove("open");
     };
     document.getElementById("newChatBtn").onclick = () => {
@@ -1762,6 +1940,13 @@
       chatHistory.length = 0;
       chatLog.innerHTML = '<div class="bubble ai">নতুন চ্যাট শুরু হয়েছে।</div>';
     };
+
+    document.getElementById("dockProfile").onclick = () => {
+      profileSaveMsg.textContent = "";
+      renderProfileUI();
+      profileModal.classList.add("open");
+    };
+    document.getElementById("closeProfileBtn").onclick = () => profileModal.classList.remove("open");
 
     document.getElementById("dockMessenger").onclick = () => {
       showMessengerListView();
@@ -1794,12 +1979,6 @@
       memoryInput.value = "";
       saveMemories();
     });
-
-    document.getElementById("dockUpdates").onclick = () => {
-      document.getElementById("updatesLog").innerHTML = chatLog.innerHTML;
-      updatesModal.classList.add("open");
-    };
-    document.getElementById("closeUpdatesBtn").onclick = () => updatesModal.classList.remove("open");
 
     function applyLangPreference(nextLang) {
       langPreference = nextLang;
@@ -2109,6 +2288,7 @@
     };
 
     window.addEventListener("load", () => {
+      renderProfileUI();
       syncPreferenceUI();
       updateMemoriesBadge();
       renderContactList();
@@ -2122,7 +2302,7 @@
   <!-- Firebase Realtime Database Direct Messages (1-to-1) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, set, update, push, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCFxoHsHcgg3342p1p0fYNoHCfX3jsiycA",
@@ -2151,7 +2331,25 @@
       const app = initializeApp(FIREBASE_CONFIG);
       const db = getDatabase(app);
 
-      set(ref(db, `users/${myId}`), { id: myId, lastSeen: Date.now() }).catch(() => {});
+      const savedProfile = JSON.parse(localStorage.getItem("ai_user_profile_v1") || "{}");
+      update(ref(db, `users/${myId}`), {
+        id: myId,
+        name: savedProfile.name || "jann",
+        dob: savedProfile.dob || "",
+        gender: savedProfile.gender || "",
+        lastSeen: Date.now()
+      }).catch(() => {});
+
+      window.__fbSaveProfile = (profile) => {
+        update(ref(db, `users/${myId}`), {
+          id: myId,
+          name: profile.name || "jann",
+          dob: profile.dob || "",
+          gender: profile.gender || "",
+          photo: profile.photo || "",
+          updatedAt: Date.now()
+        }).catch(() => {});
+      };
 
       onValue(ref(db, "users"), (snap) => {
         const usersObj = snap.val() || {};
