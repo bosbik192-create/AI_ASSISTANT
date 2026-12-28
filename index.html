@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://download.agora.io/sdk/release/AgoraRTC_N-4.22.0.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -702,12 +701,12 @@
     }
 
     .msg-status {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #7eeeff;
       margin-top: 2px;
     }
 
-    /* Telegram-style Chat List Rows */
+    /* Telegram-style DM List Rows */
     .tg-row {
       display: flex;
       align-items: center;
@@ -716,7 +715,6 @@
       border-radius: 14px;
       background: rgba(15, 23, 42, 0.92);
       border: 1px solid rgba(0, 217, 255, 0.22);
-      text-decoration: none;
       color: #e2e8f0;
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
@@ -739,10 +737,6 @@
       color: #020617;
       background: linear-gradient(135deg, #38f2ff, #0284c7);
       box-shadow: 0 0 12px rgba(0, 217, 255, 0.35);
-    }
-    .tg-avatar.channel {
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      color: #fff;
     }
     .tg-meta {
       flex: 1;
@@ -775,45 +769,11 @@
       text-overflow: ellipsis;
       margin-top: 2px;
     }
-    .tg-badge {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(0, 217, 255, 0.18);
-      color: #5ce1ff;
-      border: 1px solid rgba(0, 217, 255, 0.35);
-      white-space: nowrap;
-    }
 
-    .msg-videos {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
-    .msg-tile {
-      height: 120px;
-      border-radius: 12px;
-      background: #02060c;
-      border: 1px solid rgba(0, 217, 255, 0.35);
-      position: relative;
-      overflow: hidden;
-    }
-    .msg-tile span {
-      position: absolute;
-      left: 6px;
-      bottom: 6px;
-      font-size: 10px;
-      background: rgba(0, 0, 0, 0.65);
-      padding: 2px 6px;
-      border-radius: 6px;
-      z-index: 2;
-    }
     .msg-box {
       flex: 1;
-      min-height: 180px;
-      max-height: 300px;
+      min-height: 240px;
+      max-height: 62vh;
       overflow-y: auto;
       background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(0, 217, 255, 0.25);
@@ -825,15 +785,27 @@
       margin-bottom: 10px;
     }
     .msg-item {
+      max-width: 85%;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 13px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .msg-item.incoming {
+      align-self: flex-start;
       background: rgba(6, 20, 42, 0.95);
-      border: 1px solid rgba(0, 217, 255, 0.18);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12.5px;
+      border: 1px solid rgba(0, 217, 255, 0.22);
+      color: #e2e8f0;
+    }
+    .msg-item.outgoing {
+      align-self: flex-end;
+      background: #0284c7;
+      color: #ffffff;
     }
     .msg-meta {
-      font-size: 10.5px;
-      color: #94a3b8;
+      font-size: 10px;
+      opacity: 0.78;
       margin-bottom: 2px;
     }
   </style>
@@ -938,12 +910,12 @@
     </div>
   </div>
 
-  <!-- Telegram-style Messenger Modal -->
+  <!-- Telegram-style Direct Messenger Modal (No Calls, No Groups, No Channels) -->
   <div class="modal" id="messengerModal">
     <div class="modal-header">
       <div>
-        <span class="modal-title" id="msgHeaderTitle">Messenger</span>
-        <div class="msg-status" id="msgCallStatus">কল স্ট্যাটাস: অফলাইন</div>
+        <span class="modal-title" id="msgHeaderTitle">ম্যাসেঞ্জার</span>
+        <div class="msg-status" id="msgMyIdLabel">আপনার ID: লোড হচ্ছে...</div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <button type="button" class="neon-circle" id="msgBackBtn" title="Chats" style="display:none;width:34px;height:34px;font-size:14px;">←</button>
@@ -951,60 +923,30 @@
       </div>
     </div>
 
-    <!-- Chat List View -->
+    <!-- Contacts / Direct Chats List View -->
     <div id="msgListView" style="display:flex;flex-direction:column;gap:8px;flex:1;overflow-y:auto;">
       <input
         type="text"
         id="msgSearchInput"
-        placeholder="Search chats or groups..."
+        placeholder="কন্ট্যাক্ট বা ID খুঁজুন..."
         style="height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;"
       />
 
       <div style="display:flex;gap:8px;">
         <input
           type="text"
-          id="newGroupInput"
-          placeholder="নতুন গ্রুপের নাম..."
+          id="addContactInput"
+          placeholder="কারো User ID (যেমন: User_1234)..."
           style="flex:1;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;"
         />
-        <button type="button" class="live-btn primary" id="createGroupBtn" style="padding:0 12px;">+ গ্রুপ</button>
+        <button type="button" class="live-btn primary" id="addContactBtn" style="padding:0 12px;">+ অ্যাড</button>
       </div>
 
-      <a href="https://t.me/EARNING_ZONE_0_1" target="_blank" rel="noopener noreferrer" class="tg-row" data-search="earning zone 0 1 telegram channel">
-        <div class="tg-avatar channel">EZ</div>
-        <div class="tg-meta">
-          <div class="tg-top">
-            <span class="tg-name">EARNING ZONE 0 1</span>
-            <span class="tg-badge">Channel</span>
-          </div>
-          <div class="tg-preview">Telegram চ্যানেল • Open ↗</div>
-        </div>
-      </a>
-
-      <a href="https://t.me/FB_IG_Account_Sale" target="_blank" rel="noopener noreferrer" class="tg-row" data-search="fb ig account sale telegram channel">
-        <div class="tg-avatar channel">FB</div>
-        <div class="tg-meta">
-          <div class="tg-top">
-            <span class="tg-name">FB IG Account Sale</span>
-            <span class="tg-badge">Channel</span>
-          </div>
-          <div class="tg-preview">Telegram চ্যানেল • Open ↗</div>
-        </div>
-      </a>
-
-      <div id="msgGroupList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div id="msgContactList" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
 
-    <!-- Active Room View -->
+    <!-- Direct Chat View -->
     <div id="msgRoomView" style="display:none;flex-direction:column;flex:1;min-height:0;">
-      <div class="live-controls" style="margin-top:0;">
-        <button type="button" class="live-btn primary" id="agoraAudioBtn">📞 অডিও কল</button>
-        <button type="button" class="live-btn primary" id="agoraVideoBtn">🎥 ভিডিও কল</button>
-        <button type="button" class="live-btn" id="agoraMuteBtn">🔇 মিউট</button>
-        <button type="button" class="live-btn danger" id="agoraLeaveBtn">❌ কল কাটুন</button>
-      </div>
-
-      <div class="msg-videos" id="agoraVideos"></div>
       <div class="msg-box" id="msgBox"></div>
 
       <form id="msgForm" style="display:flex;gap:6px;align-items:center;">
@@ -1154,8 +1096,6 @@
 
   <script>
     const WORKER_URL = "https://ai-assistant.rakiblslim286.workers.dev";
-    const AGORA_APP_ID = "b2d0e3b525684f72a0519b64ece9ab8e";
-    const AGORA_TOKEN_WORKER_URL = "https://ai-assistant.rakiblslim286.workers.dev/token";
     const BRAND_NAME = "AI_ASSISTANT";
 
     const appFrame = document.getElementById("appFrame");
@@ -1183,6 +1123,7 @@
     const msgBackBtn = document.getElementById("msgBackBtn");
     const msgHeaderTitle = document.getElementById("msgHeaderTitle");
     const msgSearchInput = document.getElementById("msgSearchInput");
+    const msgMyIdLabel = document.getElementById("msgMyIdLabel");
 
     const channelModal = document.getElementById("channelModal");
     const settingsModal = document.getElementById("settingsModal");
@@ -1224,14 +1165,156 @@
     let voicePreference = localStorage.getItem("ai_voice_pref") || "female";
     let lastDetectedLang = "bn";
 
-    const MSG_STORAGE_KEY = "ai_messenger_fallback_v1";
-    let msgState = JSON.parse(localStorage.getItem(MSG_STORAGE_KEY) || "null") || {
-      currentGroup: "General",
-      groups: {
-        General: [{ sender: "System", text: "গ্রুপে স্বাগতম! Firebase যুক্ত করলে সবার ডিভাইসে লাইভ সিঙ্ক হবে।", time: "" }]
+    const MY_USER_ID = localStorage.getItem("ai_msg_sender") || ("User_" + Math.floor(1000 + Math.random() * 9000));
+    localStorage.setItem("ai_msg_sender", MY_USER_ID);
+    msgMyIdLabel.textContent = "আপনার ID: " + MY_USER_ID;
+
+    const DM_CONTACTS_KEY = "ai_dm_contacts_v1";
+    const DM_FALLBACK_KEY = "ai_dm_fallback_v1";
+    let dmContacts = JSON.parse(localStorage.getItem(DM_CONTACTS_KEY) || "[]");
+    let dmFallback = JSON.parse(localStorage.getItem(DM_FALLBACK_KEY) || "{}");
+    let activePeerId = "";
+
+    function makeDmRoomId(idA, idB) {
+      return [String(idA || ""), String(idB || "")].sort().join("__");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showMessengerListView() {
+      msgListView.style.display = "flex";
+      msgRoomView.style.display = "none";
+      msgBackBtn.style.display = "none";
+      msgHeaderTitle.textContent = "ম্যাসেঞ্জার";
+    }
+
+    function showMessengerRoomView(peerId) {
+      activePeerId = peerId;
+      msgListView.style.display = "none";
+      msgRoomView.style.display = "flex";
+      msgBackBtn.style.display = "flex";
+      msgHeaderTitle.textContent = peerId;
+    }
+
+    window.__showMessengerRoomView = showMessengerRoomView;
+
+    function filterContacts() {
+      const q = (msgSearchInput.value || "").trim().toLowerCase();
+      document.querySelectorAll("#msgContactList .tg-row").forEach(row => {
+        const hay = (row.dataset.search || row.textContent || "").toLowerCase();
+        row.style.display = !q || hay.includes(q) ? "flex" : "none";
+      });
+    }
+    msgSearchInput.addEventListener("input", filterContacts);
+    msgBackBtn.onclick = showMessengerListView;
+
+    function renderContactList(previews = {}) {
+      const listEl = document.getElementById("msgContactList");
+      if (!dmContacts.length) {
+        listEl.innerHTML = '<div style="color:#94a3b8;font-size:13px;padding:14px;border:1px dashed rgba(0,217,255,0.25);border-radius:12px;">এখনো কোনো কন্ট্যাক্ট অ্যাড করা হয়নি। উপরে কারো User ID লিখে <b>+ অ্যাড</b> চাপুন।</div>';
+        return;
       }
+      listEl.innerHTML = dmContacts.map(peerId => {
+        const roomId = makeDmRoomId(MY_USER_ID, peerId);
+        const last = previews[roomId] || (() => {
+          const arr = dmFallback[roomId] || [];
+          const tail = arr[arr.length - 1];
+          return tail ? { text: tail.text, time: tail.time || "" } : { text: "মেসেজ দিতে ট্যাপ করুন", time: "" };
+        })();
+        const initials = peerId.replace(/^User_/i, "").slice(0, 2).toUpperCase() || "U";
+        return `
+          <div class="tg-row ${peerId === activePeerId ? "active" : ""}" data-peer="${escapeHtml(peerId)}" data-search="${escapeHtml(peerId.toLowerCase())}">
+            <div class="tg-avatar">${escapeHtml(initials)}</div>
+            <div class="tg-meta">
+              <div class="tg-top">
+                <span class="tg-name">${escapeHtml(peerId)}</span>
+                <span class="tg-time">${escapeHtml(last.time || "")}</span>
+              </div>
+              <div class="tg-preview">${escapeHtml(last.text || "মেসেজ দিতে ট্যাপ করুন")}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".tg-row").forEach(row => {
+        row.onclick = () => {
+          const peer = row.dataset.peer;
+          if (typeof window.__fbOpenDm === "function") {
+            window.__fbOpenDm(peer);
+          } else {
+            showMessengerRoomView(peer);
+            renderFallbackDm(peer);
+          }
+        };
+      });
+      filterContacts();
+    }
+    window.__renderDmContacts = renderContactList;
+
+    function renderFallbackDm(peerId) {
+      const roomId = makeDmRoomId(MY_USER_ID, peerId);
+      const msgs = dmFallback[roomId] || [];
+      const box = document.getElementById("msgBox");
+      box.innerHTML = msgs.map(m => {
+        const cls = m.sender === MY_USER_ID ? "outgoing" : "incoming";
+        return `<div class="msg-item ${cls}"><div class="msg-meta">${escapeHtml(m.sender)} • ${escapeHtml(m.time || "")}</div><div>${escapeHtml(m.text)}</div></div>`;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function addContact(rawId) {
+      const clean = String(rawId || "").trim().replace(/[.#$/\[\]\s]/g, "_");
+      if (!clean || clean === MY_USER_ID) return;
+      if (!dmContacts.includes(clean)) {
+        dmContacts.unshift(clean);
+        localStorage.setItem(DM_CONTACTS_KEY, JSON.stringify(dmContacts));
+      }
+      if (typeof window.__fbRegisterContact === "function") {
+        window.__fbRegisterContact(clean);
+      }
+      renderContactList();
+      if (typeof window.__fbOpenDm === "function") {
+        window.__fbOpenDm(clean);
+      } else {
+        showMessengerRoomView(clean);
+        renderFallbackDm(clean);
+      }
+    }
+
+    document.getElementById("addContactBtn").onclick = () => {
+      const inp = document.getElementById("addContactInput");
+      addContact(inp.value);
+      inp.value = "";
     };
-    window.__msgCurrentGroup = msgState.currentGroup;
+
+    document.getElementById("msgForm").onsubmit = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("msgInput");
+      const text = inp.value.trim();
+      if (!text || !activePeerId) return;
+      if (typeof window.__fbSendDm === "function") {
+        window.__fbSendDm(activePeerId, text);
+        inp.value = "";
+        return;
+      }
+      const roomId = makeDmRoomId(MY_USER_ID, activePeerId);
+      if (!dmFallback[roomId]) dmFallback[roomId] = [];
+      dmFallback[roomId].push({
+        sender: MY_USER_ID,
+        text,
+        time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" })
+      });
+      localStorage.setItem(DM_FALLBACK_KEY, JSON.stringify(dmFallback));
+      inp.value = "";
+      renderFallbackDm(activePeerId);
+      renderContactList();
+    };
 
     function syncPreferenceUI() {
       const labelMap = { auto: "Auto", bn: "Bangla", en: "English" };
@@ -1244,41 +1327,6 @@
         btn.classList.toggle("active", btn.dataset.voice === voicePreference);
       });
     }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function showMessengerListView() {
-      msgListView.style.display = "flex";
-      msgRoomView.style.display = "none";
-      msgBackBtn.style.display = "none";
-      msgHeaderTitle.textContent = "Messenger";
-    }
-
-    function showMessengerRoomView(groupName) {
-      window.__msgCurrentGroup = groupName;
-      msgListView.style.display = "none";
-      msgRoomView.style.display = "flex";
-      msgBackBtn.style.display = "flex";
-      msgHeaderTitle.textContent = `ম্যাসেঞ্জার — ${groupName}`;
-    }
-
-    window.__showMessengerRoomView = showMessengerRoomView;
-
-    function filterMessengerRows() {
-      const q = (msgSearchInput.value || "").trim().toLowerCase();
-      document.querySelectorAll("#msgListView .tg-row").forEach(row => {
-        const hay = (row.dataset.search || row.textContent || "").toLowerCase();
-        row.style.display = !q || hay.includes(q) ? "flex" : "none";
-      });
-    }
-    msgSearchInput.addEventListener("input", filterMessengerRows);
-    msgBackBtn.onclick = showMessengerListView;
 
     function updateMemoriesBadge() {
       if (!memoriesCountSub) return;
@@ -1610,7 +1658,7 @@
     document.getElementById("dockMessenger").onclick = () => {
       showMessengerListView();
       messengerModal.classList.add("open");
-      if (typeof window.__msgRenderFallback === "function") window.__msgRenderFallback();
+      renderContactList();
     };
     document.getElementById("closeMessengerBtn").onclick = () => messengerModal.classList.remove("open");
 
@@ -1952,188 +2000,10 @@
       btn.textContent = "⏹️";
     };
 
-    const agoraClient = AgoraRTC.createClient({ mode: "rtc", codec: "vp8" });
-    let localAudioTrack = null;
-    let localVideoTrack = null;
-    let agoraMuted = false;
-    let agoraJoined = false;
-
-    function setMsgCallStatus(t) {
-      document.getElementById("msgCallStatus").textContent = "কল স্ট্যাটাস: " + t;
-    }
-
-    agoraClient.on("user-published", async (user, mediaType) => {
-      await agoraClient.subscribe(user, mediaType);
-      if (mediaType === "video") {
-        let tile = document.getElementById(`agora-tile-${user.uid}`);
-        if (!tile) {
-          tile = document.createElement("div");
-          tile.id = `agora-tile-${user.uid}`;
-          tile.className = "msg-tile";
-          tile.innerHTML = `<span>User ${user.uid}</span>`;
-          document.getElementById("agoraVideos").appendChild(tile);
-        }
-        user.videoTrack.play(tile);
-      }
-      if (mediaType === "audio") user.audioTrack.play();
-    });
-
-    agoraClient.on("user-unpublished", (user) => {
-      const tile = document.getElementById(`agora-tile-${user.uid}`);
-      if (tile) tile.remove();
-    });
-
-    async function joinAgoraCall(mode) {
-      try {
-        if (agoraJoined) await leaveAgoraCall();
-        stopListening(false);
-        const channel = window.__msgCurrentGroup || "General";
-        const uid = Math.floor(10000 + Math.random() * 900000);
-        setMsgCallStatus(`"${channel}" রুমে কানেক্ট হচ্ছে...`);
-
-        let token = null;
-        if (AGORA_TOKEN_WORKER_URL) {
-          const sep = AGORA_TOKEN_WORKER_URL.includes("?") ? "&" : "?";
-          const r = await fetch(`${AGORA_TOKEN_WORKER_URL}${sep}channel=${encodeURIComponent(channel)}&uid=${uid}`);
-          const j = await r.json().catch(() => ({}));
-          token = j.token || null;
-        }
-
-        await agoraClient.join(AGORA_APP_ID, channel, token, uid);
-        agoraJoined = true;
-
-        localAudioTrack = await AgoraRTC.createMicrophoneAudioTrack();
-        const tracks = [localAudioTrack];
-        const vBox = document.getElementById("agoraVideos");
-        vBox.innerHTML = "";
-
-        if (mode === "video") {
-          localVideoTrack = await AgoraRTC.createCameraVideoTrack();
-          tracks.push(localVideoTrack);
-          const localTile = document.createElement("div");
-          localTile.className = "msg-tile";
-          localTile.innerHTML = "<span>আপনি</span>";
-          vBox.appendChild(localTile);
-          localVideoTrack.play(localTile);
-        }
-
-        await agoraClient.publish(tracks);
-        setMsgCallStatus(`${mode === "video" ? "ভিডিও" : "অডিও"} কল চালু (${channel})`);
-      } catch (err) {
-        setMsgCallStatus("কল ব্যর্থ — টোকেন/পারমিশন চেক করুন");
-        alert("কল শুরু করা যায়নি: " + (err.message || err));
-      }
-    }
-
-    async function leaveAgoraCall() {
-      if (localAudioTrack) { localAudioTrack.stop(); localAudioTrack.close(); localAudioTrack = null; }
-      if (localVideoTrack) { localVideoTrack.stop(); localVideoTrack.close(); localVideoTrack = null; }
-      if (agoraJoined) { await agoraClient.leave(); agoraJoined = false; }
-      agoraMuted = false;
-      document.getElementById("agoraMuteBtn").textContent = "🔇 মিউট";
-      document.getElementById("agoraVideos").innerHTML = "";
-      setMsgCallStatus("অফলাইন");
-    }
-
-    document.getElementById("agoraAudioBtn").onclick = () => joinAgoraCall("audio");
-    document.getElementById("agoraVideoBtn").onclick = () => joinAgoraCall("video");
-    document.getElementById("agoraMuteBtn").onclick = async () => {
-      if (!localAudioTrack) return;
-      agoraMuted = !agoraMuted;
-      await localAudioTrack.setMuted(agoraMuted);
-      document.getElementById("agoraMuteBtn").textContent = agoraMuted ? "🔊 আনমিউট" : "🔇 মিউট";
-    };
-    document.getElementById("agoraLeaveBtn").onclick = leaveAgoraCall;
-
-    function renderGroupRows(groupsObj, previewsObj, activeGroup, onSelectGroup) {
-      const gList = document.getElementById("msgGroupList");
-      const names = Object.keys(groupsObj || { General: true });
-      gList.innerHTML = names.map(g => {
-        const last = previewsObj?.[g] || { text: "রুম খুলতে ট্যাপ করুন", time: "" };
-        const initials = g.slice(0, 2).toUpperCase();
-        return `
-          <div class="tg-row ${g === activeGroup ? "active" : ""}" data-group="${escapeHtml(g)}" data-search="${escapeHtml(g.toLowerCase())}">
-            <div class="tg-avatar">${escapeHtml(initials)}</div>
-            <div class="tg-meta">
-              <div class="tg-top">
-                <span class="tg-name">${escapeHtml(g)}</span>
-                <span class="tg-time">${escapeHtml(last.time || "")}</span>
-              </div>
-              <div class="tg-preview">${escapeHtml(last.text || "রুম খুলতে ট্যাপ করুন")}</div>
-            </div>
-            <span class="tg-badge">Group</span>
-          </div>
-        `;
-      }).join("");
-
-      gList.querySelectorAll(".tg-row").forEach(row => {
-        row.onclick = () => onSelectGroup(row.dataset.group);
-      });
-      filterMessengerRows();
-    }
-    window.__renderGroupRows = renderGroupRows;
-
-    function renderFallbackMessenger() {
-      const previews = {};
-      Object.keys(msgState.groups).forEach(g => {
-        const arr = msgState.groups[g] || [];
-        const tail = arr[arr.length - 1];
-        if (tail) previews[g] = { text: `${tail.sender}: ${tail.text}`, time: tail.time || "" };
-      });
-      renderGroupRows(msgState.groups, previews, msgState.currentGroup, (g) => {
-        msgState.currentGroup = g;
-        renderFallbackMessenger();
-        showMessengerRoomView(g);
-      });
-
-      const box = document.getElementById("msgBox");
-      const msgs = msgState.groups[msgState.currentGroup] || [];
-      box.innerHTML = msgs.map(m => `<div class="msg-item"><div class="msg-meta">${escapeHtml(m.sender)} • ${escapeHtml(m.time || "")}</div><div>${escapeHtml(m.text)}</div></div>`).join("");
-      box.scrollTop = box.scrollHeight;
-    }
-    window.__msgRenderFallback = renderFallbackMessenger;
-
-    document.getElementById("createGroupBtn").onclick = () => {
-      const inp = document.getElementById("newGroupInput");
-      const name = inp.value.trim();
-      if (!name) return;
-      if (typeof window.__fbCreateGroup === "function") {
-        window.__fbCreateGroup(name);
-        inp.value = "";
-        return;
-      }
-      if (!msgState.groups[name]) msgState.groups[name] = [];
-      msgState.currentGroup = name;
-      inp.value = "";
-      localStorage.setItem(MSG_STORAGE_KEY, JSON.stringify(msgState));
-      renderFallbackMessenger();
-      showMessengerRoomView(name);
-    };
-
-    document.getElementById("msgForm").onsubmit = (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("msgInput");
-      const text = inp.value.trim();
-      if (!text) return;
-      if (typeof window.__fbSendMsg === "function") {
-        window.__fbSendMsg(text);
-        inp.value = "";
-        return;
-      }
-      msgState.groups[msgState.currentGroup].push({
-        sender: "আপনি",
-        text,
-        time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" })
-      });
-      inp.value = "";
-      localStorage.setItem(MSG_STORAGE_KEY, JSON.stringify(msgState));
-      renderFallbackMessenger();
-    };
-
     window.addEventListener("load", () => {
       syncPreferenceUI();
       updateMemoriesBadge();
-      renderFallbackMessenger();
+      renderContactList();
       initRecognition();
       startListening();
       const unlock = () => { if (shouldListen && !isRecognizing && !isSpeaking && !isThinking) startListening(); };
@@ -2141,10 +2011,10 @@
     });
   </script>
 
-  <!-- Firebase Realtime Database Live Group & Messaging -->
+  <!-- Firebase Realtime Database Direct Messages (1-to-1) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCFxoHsHcgg3342p1p0fYNoHCfX3jsiycA",
@@ -2157,6 +2027,12 @@
       measurementId: "G-6GSW2Q7XLB"
     };
 
+    const myId = localStorage.getItem("ai_msg_sender");
+    const contactsKey = "ai_dm_contacts_v1";
+    const previews = {};
+    let unsubRoom = null;
+
+    const makeRoomId = (a, b) => [String(a || ""), String(b || "")].sort().join("__");
     const escapeText = (s) => String(s ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -2166,89 +2042,59 @@
     try {
       const app = initializeApp(FIREBASE_CONFIG);
       const db = getDatabase(app);
-      const sender = localStorage.getItem("ai_msg_sender") || ("User_" + Math.floor(1000 + Math.random() * 9000));
-      localStorage.setItem("ai_msg_sender", sender);
 
-      let currentGroup = "General";
-      let latestGroups = { General: true };
-      const previews = {};
-      let unsubMsgs = null;
+      // নিজের ইউজার ডিরেক্টরি রেজিস্টার (সবাই সবাইকে খুঁজে/অ্যাড করতে পারবে)
+      set(ref(db, `users/${myId}`), { id: myId, lastSeen: Date.now() }).catch(() => {});
 
-      function refreshGroupList() {
-        if (typeof window.__renderGroupRows === "function") {
-          window.__renderGroupRows(latestGroups, previews, currentGroup, (groupName) => {
-            selectFbGroup(groupName);
-            if (typeof window.__showMessengerRoomView === "function") {
-              window.__showMessengerRoomView(groupName);
-            }
-          });
+      onValue(ref(db, "users"), (snap) => {
+        const usersObj = snap.val() || {};
+        const saved = JSON.parse(localStorage.getItem(contactsKey) || "[]");
+        const allOthers = Object.keys(usersObj).filter(id => id && id !== myId);
+        const merged = Array.from(new Set([...saved, ...allOthers]));
+        localStorage.setItem(contactsKey, JSON.stringify(merged));
+        if (typeof window.__renderDmContacts === "function") {
+          window.__renderDmContacts(previews);
         }
-      }
-
-      function selectFbGroup(groupName) {
-        currentGroup = groupName;
-        window.__msgCurrentGroup = groupName;
-        if (unsubMsgs) unsubMsgs();
-        unsubMsgs = onValue(ref(db, `messages/${groupName}`), (snap) => {
-          const box = document.getElementById("msgBox");
-          const list = Object.values(snap.val() || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-          const tail = list[list.length - 1];
-          previews[groupName] = tail
-            ? { text: `${tail.sender || "User"}: ${tail.text || ""}`, time: tail.time || "" }
-            : { text: "রুম খুলতে ট্যাপ করুন", time: "" };
-          refreshGroupList();
-
-          box.innerHTML = list.map(m => `<div class="msg-item"><div class="msg-meta">${escapeText(m.sender || "User")} • ${escapeText(m.time || "")}</div><div>${escapeText(m.text || "")}</div></div>`).join("");
-          box.scrollTop = box.scrollHeight;
-        });
-      }
-
-      onValue(ref(db, "groups"), async (snap) => {
-        const groups = snap.val();
-        if (!groups) {
-          await set(ref(db, "groups/General"), { createdBy: "System", createdAt: Date.now() });
-          return;
-        }
-        latestGroups = groups;
-        if (!groups[currentGroup]) currentGroup = Object.keys(groups)[0] || "General";
-        refreshGroupList();
-      }, (err) => {
-        console.error("Firebase groups error:", err);
       });
 
-      window.__fbCreateGroup = async (name) => {
-        const clean = name.replace(/[.#$/\[\]]/g, "_");
-        await set(ref(db, `groups/${clean}`), { createdBy: sender, createdAt: Date.now() });
-        await push(ref(db, `messages/${clean}`), {
-          sender: "System",
-          text: `"${clean}" গ্রুপ তৈরি হয়েছে।`,
-          time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }),
-          ts: Date.now()
-        });
-        selectFbGroup(clean);
-        if (typeof window.__showMessengerRoomView === "function") {
-          window.__showMessengerRoomView(clean);
-        }
+      window.__fbRegisterContact = (peerId) => {
+        set(ref(db, `users/${peerId}`), { id: peerId, lastSeen: Date.now() }).catch(() => {});
       };
 
-      window.__fbSendMsg = async (text) => {
-        await push(ref(db, `messages/${currentGroup}`), {
-          sender,
+      window.__fbOpenDm = (peerId) => {
+        if (typeof window.__showMessengerRoomView === "function") {
+          window.__showMessengerRoomView(peerId);
+        }
+        const roomId = makeRoomId(myId, peerId);
+        if (unsubRoom) unsubRoom();
+        unsubRoom = onValue(ref(db, `dms/${roomId}`), (snap) => {
+          const msgs = Object.values(snap.val() || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+          const tail = msgs[msgs.length - 1];
+          previews[roomId] = tail ? { text: tail.text || "", time: tail.time || "" } : { text: "মেসেজ দিতে ট্যাপ করুন", time: "" };
+          if (typeof window.__renderDmContacts === "function") {
+            window.__renderDmContacts(previews);
+          }
+          const box = document.getElementById("msgBox");
+          box.innerHTML = msgs.map(m => {
+            const cls = m.sender === myId ? "outgoing" : "incoming";
+            return `<div class="msg-item ${cls}"><div class="msg-meta">${escapeText(m.sender)} • ${escapeText(m.time || "")}</div><div>${escapeText(m.text || "")}</div></div>`;
+          }).join("");
+          box.scrollTop = box.scrollHeight;
+        });
+      };
+
+      window.__fbSendDm = async (peerId, text) => {
+        const roomId = makeRoomId(myId, peerId);
+        await push(ref(db, `dms/${roomId}`), {
+          sender: myId,
+          to: peerId,
           text,
           time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }),
           ts: Date.now()
         });
       };
-
-      get(ref(db, "groups/General")).then((snap) => {
-        if (!snap.exists()) {
-          set(ref(db, "groups/General"), { createdBy: "System", createdAt: Date.now() });
-        }
-      }).catch((err) => console.error("Firebase init check error:", err));
-
-      selectFbGroup("General");
     } catch (err) {
-      console.error("Firebase setup failed:", err);
+      console.error("Firebase DM init failed:", err);
     }
   </script>
 </body>
