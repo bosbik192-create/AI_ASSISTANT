@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://download.agora.io/sdk/release/AgoraRTC_N-4.22.0.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -584,20 +585,21 @@
       display: flex;
       align-items: center;
       justify-content: space-around;
-      padding: 0 10px;
+      padding: 0 6px;
       z-index: 50;
     }
     .dock-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       color: #94a3b8;
-      font-size: 11px;
-      padding: 7px 14px;
-      border-radius: 18px;
+      font-size: 10px;
+      padding: 6px 8px;
+      border-radius: 16px;
       border: 1px solid transparent;
       cursor: pointer;
+      white-space: nowrap;
     }
     .dock-btn.active {
       color: #ffffff;
@@ -605,16 +607,17 @@
       background: rgba(0, 217, 255, 0.12);
     }
     .dock-mic {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       margin-top: -34px;
       border: 3px solid #ffffff;
       background: radial-gradient(circle at 35% 30%, #f1f5f9 0%, #c4b5fd 55%, #8b5cf6 100%);
       box-shadow: 0 0 24px rgba(196, 181, 253, 0.8);
-      font-size: 24px;
+      font-size: 22px;
       color: #3b0764;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .dock-mic.listening {
       background: radial-gradient(circle, #fecaca 0%, #ef4444 100%);
@@ -625,10 +628,11 @@
     .modal {
       position: fixed; inset: 0; max-width: 430px; margin: 0 auto;
       background: rgba(3, 8, 19, 0.96); z-index: 70; display: none; padding: 20px; flex-direction: column;
+      overflow-y: auto;
     }
     .modal.open { display: flex; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-title { font-family: 'Orbitron', sans-serif; color: #5ce1ff; font-size: 18px; }
+    .modal-title { font-family: 'Orbitron', sans-serif; color: #5ce1ff; font-size: 16px; }
 
     .setting-group {
       background: rgba(15, 23, 42, 0.9);
@@ -695,6 +699,69 @@
       background: #16a34a;
       color: #fff;
       border-color: #22c55e;
+    }
+
+    /* Messenger Modal Styles */
+    .msg-status {
+      font-size: 12px;
+      color: #7eeeff;
+      margin-bottom: 10px;
+    }
+    .msg-groups {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .msg-videos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .msg-tile {
+      height: 120px;
+      border-radius: 12px;
+      background: #02060c;
+      border: 1px solid rgba(0, 217, 255, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .msg-tile span {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      font-size: 10px;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 2px 6px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+    .msg-box {
+      flex: 1;
+      min-height: 180px;
+      max-height: 260px;
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(0, 217, 255, 0.25);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .msg-item {
+      background: rgba(6, 20, 42, 0.95);
+      border: 1px solid rgba(0, 217, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+    .msg-meta {
+      font-size: 10.5px;
+      color: #94a3b8;
+      margin-bottom: 2px;
     }
   </style>
 </head>
@@ -792,9 +859,55 @@
       <div class="dock-btn active" id="dockHome"><div>🏠</div><div>Home</div></div>
       <div class="dock-btn" id="dockChat"><div>💬</div><div>Chat</div></div>
       <button class="dock-mic" id="micBtn" title="Speak">🎤</button>
+      <div class="dock-btn" id="dockMessenger"><div>📨</div><div>ম্যাসেঞ্জার</div></div>
       <div class="dock-btn" id="dockSettings"><div>⚙️</div><div>Settings</div></div>
-      <div class="dock-btn" id="dockUpdates"><div>🔔</div><div>Updates</div></div>
     </div>
+  </div>
+
+  <!-- Messenger Modal (Group Chat + Voice Auto-Typing + Agora 1-to-1 & Group Call) -->
+  <div class="modal" id="messengerModal">
+    <div class="modal-header">
+      <div>
+        <span class="modal-title">ম্যাসেঞ্জার — <span id="msgGroupTitle">General</span></span>
+        <div class="msg-status" id="msgCallStatus">কল স্ট্যাটাস: অফলাইন</div>
+      </div>
+      <button class="neon-circle" id="closeMessengerBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <input
+        type="text"
+        id="newGroupInput"
+        placeholder="নতুন গ্রুপের নাম..."
+        style="flex:1;min-width:0;height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(0,217,255,0.4);background:#0f172a;color:#fff;font-size:13px;outline:none;"
+      />
+      <button type="button" class="live-btn primary" id="createGroupBtn" style="padding:0 12px;">+ গ্রুপ</button>
+    </div>
+
+    <div class="msg-groups" id="msgGroupList"></div>
+
+    <div class="live-controls" style="margin-top:0;">
+      <button type="button" class="live-btn primary" id="agoraAudioBtn">📞 অডিও কল</button>
+      <button type="button" class="live-btn primary" id="agoraVideoBtn">🎥 ভিডিও কল</button>
+      <button type="button" class="live-btn" id="agoraMuteBtn">🔇 মিউট</button>
+      <button type="button" class="live-btn danger" id="agoraLeaveBtn">❌ কল কাটুন</button>
+    </div>
+
+    <div class="msg-videos" id="agoraVideos"></div>
+
+    <div class="msg-box" id="msgBox"></div>
+
+    <form id="msgForm" style="display:flex;gap:6px;align-items:center;">
+      <button type="button" class="live-btn" id="msgVoiceBtn" style="padding:0 10px;height:42px;">🎙️</button>
+      <input
+        type="text"
+        id="msgInput"
+        placeholder="মেসেজ লিখুন বা ভয়েস অন করুন..."
+        autocomplete="off"
+        style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:999px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:13px;outline:none;"
+      />
+      <button type="submit" class="live-btn primary" style="padding:0 14px;height:42px;border-radius:999px;">পাঠান</button>
+    </form>
   </div>
 
   <!-- Screen Share / Live Modal -->
@@ -930,6 +1043,8 @@
 
   <script>
     const WORKER_URL = "https://ai-assistant.rakiblslim286.workers.dev";
+    const AGORA_APP_ID = "b2d0e3b525684f72a0519b64ece9ab8e";
+    const AGORA_TOKEN_WORKER_URL = "https://YOUR-AGORA-TOKEN-WORKER.workers.dev";
     const BRAND_NAME = "AI_ASSISTANT";
 
     const appFrame = document.getElementById("appFrame");
@@ -951,6 +1066,7 @@
     const chatAttachName = document.getElementById("chatAttachName");
     const chatAttachClear = document.getElementById("chatAttachClear");
 
+    const messengerModal = document.getElementById("messengerModal");
     const channelModal = document.getElementById("channelModal");
     const settingsModal = document.getElementById("settingsModal");
     const memoriesModal = document.getElementById("memoriesModal");
@@ -990,6 +1106,14 @@
     let langPreference = localStorage.getItem("ai_lang_pref") || "auto";
     let voicePreference = localStorage.getItem("ai_voice_pref") || "female";
     let lastDetectedLang = "bn";
+
+    // Messenger state (fallback to localStorage if Firebase not configured yet)
+    const MSG_STORAGE_KEY = "ai_messenger_fallback_v1";
+    let msgState = JSON.parse(localStorage.getItem(MSG_STORAGE_KEY) || "null") || {
+      currentGroup: "General",
+      groups: { General: [{ sender: "System", text: "গ্রুপে স্বাগতম! Firebase যুক্ত করলে সবার ডিভাইসে লাইভ সিঙ্ক হবে।", time: "" }] }
+    };
+    window.__msgCurrentGroup = msgState.currentGroup;
 
     function syncPreferenceUI() {
       const labelMap = { auto: "Auto", bn: "Bangla", en: "English" };
@@ -1323,12 +1447,21 @@
     document.getElementById("openChatBtn").onclick = openChat;
     document.getElementById("dockChat").onclick = openChat;
     document.getElementById("closeChatBtn").onclick = closeChat;
-    document.getElementById("dockHome").onclick = closeChat;
+    document.getElementById("dockHome").onclick = () => {
+      closeChat();
+      messengerModal.classList.remove("open");
+    };
     document.getElementById("newChatBtn").onclick = () => {
       clearAttachedPhoto();
       chatHistory.length = 0;
       chatLog.innerHTML = '<div class="bubble ai">নতুন চ্যাট শুরু হয়েছে।</div>';
     };
+
+    document.getElementById("dockMessenger").onclick = () => {
+      messengerModal.classList.add("open");
+      if (typeof window.__msgRenderFallback === "function") window.__msgRenderFallback();
+    };
+    document.getElementById("closeMessengerBtn").onclick = () => messengerModal.classList.remove("open");
 
     document.getElementById("addChannelBtn").onclick = () => channelModal.classList.add("open");
     document.getElementById("closeChannelBtn").onclick = () => channelModal.classList.remove("open");
@@ -1643,14 +1776,266 @@
       else stopListening(false);
     };
 
+    // Messenger Voice Auto-Typing
+    let msgRec = null;
+    let msgListening = false;
+    document.getElementById("msgVoiceBtn").onclick = () => {
+      const btn = document.getElementById("msgVoiceBtn");
+      if (!SpeechRec) return alert("এই ব্রাউজারে ভয়েস টাইপিং নেই।");
+      if (msgListening) {
+        try { msgRec.stop(); } catch (_) {}
+        msgListening = false;
+        btn.textContent = "🎙️";
+        return;
+      }
+      stopListening(false);
+      msgRec = new SpeechRec();
+      msgRec.lang = getRecognitionLocale();
+      msgRec.interimResults = true;
+      msgRec.onresult = (e) => {
+        const text = Array.from(e.results).map(r => r[0].transcript).join("");
+        document.getElementById("msgInput").value = text;
+      };
+      msgRec.onend = () => { msgListening = false; btn.textContent = "🎙️"; };
+      msgRec.start();
+      msgListening = true;
+      btn.textContent = "⏹️";
+    };
+
+    // Agora RTC (1-to-1 & Group Audio/Video Call)
+    const agoraClient = AgoraRTC.createClient({ mode: "rtc", codec: "vp8" });
+    let localAudioTrack = null;
+    let localVideoTrack = null;
+    let agoraMuted = false;
+    let agoraJoined = false;
+
+    function setMsgCallStatus(t) {
+      document.getElementById("msgCallStatus").textContent = "কল স্ট্যাটাস: " + t;
+    }
+
+    agoraClient.on("user-published", async (user, mediaType) => {
+      await agoraClient.subscribe(user, mediaType);
+      if (mediaType === "video") {
+        let tile = document.getElementById(`agora-tile-${user.uid}`);
+        if (!tile) {
+          tile = document.createElement("div");
+          tile.id = `agora-tile-${user.uid}`;
+          tile.className = "msg-tile";
+          tile.innerHTML = `<span>User ${user.uid}</span>`;
+          document.getElementById("agoraVideos").appendChild(tile);
+        }
+        user.videoTrack.play(tile);
+      }
+      if (mediaType === "audio") user.audioTrack.play();
+    });
+
+    agoraClient.on("user-unpublished", (user) => {
+      const tile = document.getElementById(`agora-tile-${user.uid}`);
+      if (tile) tile.remove();
+    });
+
+    async function joinAgoraCall(mode) {
+      try {
+        if (agoraJoined) await leaveAgoraCall();
+        stopListening(false);
+        const channel = window.__msgCurrentGroup || "General";
+        const uid = Math.floor(10000 + Math.random() * 900000);
+        setMsgCallStatus(`"${channel}" রুমে কানেক্ট হচ্ছে...`);
+
+        let token = null;
+        if (AGORA_TOKEN_WORKER_URL && !AGORA_TOKEN_WORKER_URL.includes("YOUR-AGORA-TOKEN-WORKER")) {
+          const r = await fetch(`${AGORA_TOKEN_WORKER_URL}?channel=${encodeURIComponent(channel)}&uid=${uid}`);
+          const j = await r.json();
+          token = j.token || null;
+        }
+
+        await agoraClient.join(AGORA_APP_ID, channel, token, uid);
+        agoraJoined = true;
+
+        localAudioTrack = await AgoraRTC.createMicrophoneAudioTrack();
+        const tracks = [localAudioTrack];
+        const vBox = document.getElementById("agoraVideos");
+        vBox.innerHTML = "";
+
+        if (mode === "video") {
+          localVideoTrack = await AgoraRTC.createCameraVideoTrack();
+          tracks.push(localVideoTrack);
+          const localTile = document.createElement("div");
+          localTile.className = "msg-tile";
+          localTile.innerHTML = "<span>আপনি</span>";
+          vBox.appendChild(localTile);
+          localVideoTrack.play(localTile);
+        }
+
+        await agoraClient.publish(tracks);
+        setMsgCallStatus(`${mode === "video" ? "ভিডিও" : "অডিও"} কল চালু (${channel})`);
+      } catch (err) {
+        setMsgCallStatus("কল ব্যর্থ — টোকেন/পারমিশন চেক করুন");
+        alert("কল শুরু করা যায়নি: " + (err.message || err));
+      }
+    }
+
+    async function leaveAgoraCall() {
+      if (localAudioTrack) { localAudioTrack.stop(); localAudioTrack.close(); localAudioTrack = null; }
+      if (localVideoTrack) { localVideoTrack.stop(); localVideoTrack.close(); localVideoTrack = null; }
+      if (agoraJoined) { await agoraClient.leave(); agoraJoined = false; }
+      agoraMuted = false;
+      document.getElementById("agoraMuteBtn").textContent = "🔇 মিউট";
+      document.getElementById("agoraVideos").innerHTML = "";
+      setMsgCallStatus("অফলাইন");
+    }
+
+    document.getElementById("agoraAudioBtn").onclick = () => joinAgoraCall("audio");
+    document.getElementById("agoraVideoBtn").onclick = () => joinAgoraCall("video");
+    document.getElementById("agoraMuteBtn").onclick = async () => {
+      if (!localAudioTrack) return;
+      agoraMuted = !agoraMuted;
+      await localAudioTrack.setMuted(agoraMuted);
+      document.getElementById("agoraMuteBtn").textContent = agoraMuted ? "🔊 আনমিউট" : "🔇 মিউট";
+    };
+    document.getElementById("agoraLeaveBtn").onclick = leaveAgoraCall;
+
+    // Local fallback handlers (overridden automatically once Firebase module loads)
+    function renderFallbackMessenger() {
+      const gList = document.getElementById("msgGroupList");
+      document.getElementById("msgGroupTitle").textContent = msgState.currentGroup;
+      window.__msgCurrentGroup = msgState.currentGroup;
+      gList.innerHTML = "";
+      Object.keys(msgState.groups).forEach(g => {
+        const b = document.createElement("button");
+        b.className = "chip-btn" + (g === msgState.currentGroup ? " active" : "");
+        b.textContent = g;
+        b.onclick = () => { msgState.currentGroup = g; renderFallbackMessenger(); };
+        gList.appendChild(b);
+      });
+      const box = document.getElementById("msgBox");
+      const msgs = msgState.groups[msgState.currentGroup] || [];
+      box.innerHTML = msgs.map(m => `<div class="msg-item"><div class="msg-meta">${escapeHtml(m.sender)} • ${escapeHtml(m.time || "")}</div><div>${escapeHtml(m.text)}</div></div>`).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+    window.__msgRenderFallback = renderFallbackMessenger;
+
+    document.getElementById("createGroupBtn").onclick = () => {
+      const inp = document.getElementById("newGroupInput");
+      const name = inp.value.trim();
+      if (!name) return;
+      if (typeof window.__fbCreateGroup === "function") {
+        window.__fbCreateGroup(name);
+        inp.value = "";
+        return;
+      }
+      if (!msgState.groups[name]) msgState.groups[name] = [];
+      msgState.currentGroup = name;
+      inp.value = "";
+      localStorage.setItem(MSG_STORAGE_KEY, JSON.stringify(msgState));
+      renderFallbackMessenger();
+    };
+
+    document.getElementById("msgForm").onsubmit = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("msgInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      if (typeof window.__fbSendMsg === "function") {
+        window.__fbSendMsg(text);
+        inp.value = "";
+        return;
+      }
+      msgState.groups[msgState.currentGroup].push({
+        sender: "আপনি",
+        text,
+        time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" })
+      });
+      inp.value = "";
+      localStorage.setItem(MSG_STORAGE_KEY, JSON.stringify(msgState));
+      renderFallbackMessenger();
+    };
+
     window.addEventListener("load", () => {
       syncPreferenceUI();
       updateMemoriesBadge();
+      renderFallbackMessenger();
       initRecognition();
       startListening();
       const unlock = () => { if (shouldListen && !isRecognizing && !isSpeaking && !isThinking) startListening(); };
       document.addEventListener("click", unlock, { once: true });
     });
+  </script>
+
+  <!-- Firebase Realtime Database Live Group & Messaging -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, set, push, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    if (!FIREBASE_CONFIG.apiKey.startsWith("YOUR_")) {
+      const app = initializeApp(FIREBASE_CONFIG);
+      const db = getDatabase(app);
+      const sender = localStorage.getItem("ai_msg_sender") || ("User_" + Math.floor(1000 + Math.random() * 9000));
+      localStorage.setItem("ai_msg_sender", sender);
+
+      let currentGroup = "General";
+      let unsubMsgs = null;
+
+      function selectFbGroup(groupName) {
+        currentGroup = groupName;
+        window.__msgCurrentGroup = groupName;
+        document.getElementById("msgGroupTitle").textContent = groupName;
+        if (unsubMsgs) unsubMsgs();
+        unsubMsgs = onValue(ref(db, `messages/${groupName}`), (snap) => {
+          const box = document.getElementById("msgBox");
+          const list = Object.values(snap.val() || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+          box.innerHTML = list.map(m => `<div class="msg-item"><div class="msg-meta">${m.sender || "User"} • ${m.time || ""}</div><div>${m.text || ""}</div></div>`).join("");
+          box.scrollTop = box.scrollHeight;
+        });
+      }
+
+      onValue(ref(db, "groups"), (snap) => {
+        const groups = snap.val() || { General: true };
+        const gList = document.getElementById("msgGroupList");
+        gList.innerHTML = "";
+        Object.keys(groups).forEach(g => {
+          const b = document.createElement("button");
+          b.className = "chip-btn" + (g === currentGroup ? " active" : "");
+          b.textContent = g;
+          b.onclick = () => selectFbGroup(g);
+          gList.appendChild(b);
+        });
+        if (!groups[currentGroup]) selectFbGroup(Object.keys(groups)[0] || "General");
+      });
+
+      window.__fbCreateGroup = async (name) => {
+        const clean = name.replace(/[.#$/\[\]]/g, "_");
+        await set(ref(db, `groups/${clean}`), { createdBy: sender, createdAt: serverTimestamp() });
+        await push(ref(db, `messages/${clean}`), {
+          sender: "System",
+          text: `"${clean}" গ্রুপ তৈরি হয়েছে।`,
+          time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }),
+          ts: Date.now()
+        });
+        selectFbGroup(clean);
+      };
+
+      window.__fbSendMsg = async (text) => {
+        await push(ref(db, `messages/${currentGroup}`), {
+          sender,
+          text,
+          time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }),
+          ts: Date.now()
+        });
+      };
+
+      selectFbGroup("General");
+    }
   </script>
 </body>
 </html>
