@@ -37,7 +37,6 @@
         linear-gradient(180deg, #040914 0%, #060d1c 45%, #030711 100%);
     }
 
-    /* টপ বার */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -66,7 +65,6 @@
     }
     .neon-circle:active { transform: scale(0.92); }
 
-    /* উপরের অ্যানিমেটেড অবতার পিল */
     .top-avatar-pill {
       display: flex;
       align-items: center;
@@ -153,7 +151,6 @@
       box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
     }
 
-    /* গ্রিটিং, সময় ও তারিখ */
     .clock-block {
       text-align: center;
       margin-top: -16px;
@@ -186,7 +183,6 @@
       box-shadow: 0 0 10px #00d9ff;
     }
 
-    /* মাঝখানের লালচে গ্লোব + অরবিট রিং */
     .orb-stage {
       position: relative;
       height: 270px;
@@ -327,7 +323,6 @@
       z-index: 4;
     }
 
-    /* স্পিকিং পিল */
     .speaking-wrap {
       text-align: center;
       margin: 4px 0 16px;
@@ -357,9 +352,11 @@
       font-size: 12px;
       color: #94a3b8;
       margin-top: 6px;
+      min-height: 18px;
+      padding: 0 8px;
+      word-break: break-word;
     }
 
-    /* আবহাওয়া কার্ড */
     .weather-box {
       display: flex;
       align-items: center;
@@ -409,7 +406,6 @@
       text-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
     }
 
-    /* ৩টি কুইক কার্ড */
     .actions-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -441,7 +437,6 @@
       color: #94a3b8;
     }
 
-    /* চ্যাট ওভারলে */
     .chat-overlay {
       position: fixed;
       inset: 0;
@@ -514,7 +509,6 @@
       cursor: pointer;
     }
 
-    /* নিচের নেভিগেশন বার */
     .dock {
       position: fixed;
       bottom: 0;
@@ -567,7 +561,6 @@
       transform: scale(1.08);
     }
 
-    /* modals/panels */
     .modal {
       position: fixed; inset: 0; max-width: 430px; margin: 0 auto;
       background: rgba(3, 8, 19, 0.95); z-index: 70; display: none; padding: 20px; flex-direction: column;
@@ -575,6 +568,40 @@
     .modal.open { display: flex; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
     .modal-title { font-family: 'Orbitron', sans-serif; color: #5ce1ff; font-size: 18px; }
+
+    .setting-group {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(0, 217, 255, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .setting-label {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 217, 255, 0.45);
+      background: rgba(6, 20, 42, 0.9);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: #00d9ff;
+      color: #020617;
+      border-color: #00d9ff;
+    }
   </style>
 </head>
 <body>
@@ -662,7 +689,7 @@
         <div class="action-icon">🌐</div>
         <div>
           <div class="action-title">Language</div>
-          <div class="action-sub" id="langMode">Bangla</div>
+          <div class="action-sub" id="langMode">Auto</div>
         </div>
       </div>
     </div>
@@ -680,10 +707,13 @@
   <div class="chat-overlay" id="chatOverlay">
     <div class="chat-top">
       <strong style="color:#5ce1ff;font-family:'Orbitron',sans-serif;">AI_ASSISTANT CHAT</strong>
-      <button class="neon-circle" id="closeChatBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="neon-circle" id="newChatBtn" title="New Chat" style="width:34px;height:34px;font-size:14px;">↻</button>
+        <button class="neon-circle" id="closeChatBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+      </div>
     </div>
     <div class="chat-log" id="chatLog">
-      <div class="bubble ai">হ্যালো! আমি AI_ASSISTANT। কথা বলুন বা নিচে লিখুন।</div>
+      <div class="bubble ai">হ্যালো! আমি AI_ASSISTANT। বাংলা বা ইংরেজিতে কথা বলুন বা লিখুন।</div>
     </div>
     <form class="chat-form" id="chatForm">
       <input type="text" id="chatInput" placeholder="কিছু লিখুন..." autocomplete="off" />
@@ -698,8 +728,8 @@
       <button class="neon-circle" id="closeChannelBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
     </div>
     <div style="display:flex; flex-direction:column; gap:10px;">
-      <a href="https://t.me/EARNING_ZONE_0_1" target="_blank" style="padding:12px; border-radius:10px; background:#0f172a; color:#5ce1ff; text-decoration:none; border:1px solid #1e293b;">📌 EARNING ZONE 0 1</a>
-      <a href="https://t.me/FB_IG_Account_Sale" target="_blank" style="padding:12px; border-radius:10px; background:#0f172a; color:#5ce1ff; text-decoration:none; border:1px solid #1e293b;">📌 FB IG Account Sale</a>
+      <a href="https://t.me/EARNING_ZONE_0_1" target="_blank" rel="noopener noreferrer" style="padding:12px; border-radius:10px; background:#0f172a; color:#5ce1ff; text-decoration:none; border:1px solid #1e293b;">📌 EARNING ZONE 0 1</a>
+      <a href="https://t.me/FB_IG_Account_Sale" target="_blank" rel="noopener noreferrer" style="padding:12px; border-radius:10px; background:#0f172a; color:#5ce1ff; text-decoration:none; border:1px solid #1e293b;">📌 FB IG Account Sale</a>
     </div>
   </div>
 
@@ -709,7 +739,26 @@
       <span class="modal-title">SETTINGS</span>
       <button class="neon-circle" id="closeSettingsBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
     </div>
-    <p style="color:#94a3b8;">সেটিংস অপশনগুলো এখানে নিয়ন্ত্রিত হবে।</p>
+
+    <div class="setting-group">
+      <span class="setting-label">Language Mode (Auto / Bangla / English)</span>
+      <div class="chip-row" id="langChips">
+        <button class="chip-btn active" data-lang="auto">Auto</button>
+        <button class="chip-btn" data-lang="bn">Bangla</button>
+        <button class="chip-btn" data-lang="en">English</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <span class="setting-label">Voice Gender Switch</span>
+      <div class="chip-row" id="voiceChips">
+        <button class="chip-btn active" data-voice="female">Female</button>
+        <button class="chip-btn" data-voice="male">Male</button>
+        <button class="chip-btn" data-voice="auto">Auto</button>
+      </div>
+    </div>
+
+    <button id="testVoiceBtn" style="padding:12px;border-radius:12px;background:#00d9ff;color:#020617;font-weight:700;border:none;cursor:pointer;">Test Voice</button>
   </div>
 
   <!-- Updates Modal -->
@@ -718,7 +767,7 @@
       <span class="modal-title">UPDATES & HISTORY</span>
       <button class="neon-circle" id="closeUpdatesBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
     </div>
-    <div id="updatesLog" style="color:#94a3b8;font-size:14px;"></div>
+    <div id="updatesLog" style="color:#94a3b8;font-size:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
   </div>
 
   <script>
@@ -732,6 +781,7 @@
     const statusLabel = document.getElementById("statusLabel");
     const hintLabel = document.getElementById("hintLabel");
     const micBtn = document.getElementById("micBtn");
+    const langModeEl = document.getElementById("langMode");
 
     const chatOverlay = document.getElementById("chatOverlay");
     const chatLog = document.getElementById("chatLog");
@@ -746,13 +796,65 @@
     let recognition = null;
     let shouldListen = true;
     let isRecognizing = false;
+    let isSpeaking = false;
+    let isThinking = false;
+    let restartTimer = null;
+    let silenceTimer = null;
+    let pendingTranscript = "";
+    let lastSentTranscript = "";
+    let lastSentAt = 0;
     let screenStream = null;
+
+    let langPreference = localStorage.getItem("ai_lang_pref") || "auto";
+    let voicePreference = localStorage.getItem("ai_voice_pref") || "female";
+    let lastDetectedLang = "bn";
+
+    function syncPreferenceUI() {
+      const labelMap = { auto: "Auto", bn: "Bangla", en: "English" };
+      langModeEl.textContent = labelMap[langPreference] || "Auto";
+
+      document.querySelectorAll("#langChips .chip-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === langPreference);
+      });
+      document.querySelectorAll("#voiceChips .chip-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.voice === voicePreference);
+      });
+    }
+
+    function detectLanguage(text) {
+      if (langPreference === "bn" || langPreference === "en") return langPreference;
+      const banglaChars = (text.match(/[\u0980-\u09FF]/g) || []).length;
+      const latinChars = (text.match(/[A-Za-z]/g) || []).length;
+      if (banglaChars > 0 && banglaChars >= latinChars) return "bn";
+      if (latinChars > 0) return "en";
+      return lastDetectedLang;
+    }
+
+    function getRecognitionLocale() {
+      if (langPreference === "en") return "en-US";
+      if (langPreference === "bn") return "bn-BD";
+      return lastDetectedLang === "en" ? "en-US" : "bn-BD";
+    }
+
+    function clearRestartTimer() {
+      if (restartTimer) {
+        clearTimeout(restartTimer);
+        restartTimer = null;
+      }
+    }
+
+    function clearSilenceTimer() {
+      if (silenceTimer) {
+        clearTimeout(silenceTimer);
+        silenceTimer = null;
+      }
+    }
 
     function setState(mode, statusText, hintText) {
       appFrame.classList.toggle("speaking", mode === "speaking");
       micBtn.classList.toggle("listening", mode === "listening");
       if (statusText) statusLabel.textContent = statusText;
-      if (hintText) hintLabel.textContent = hintText;
+      if (hintText !== undefined) hintLabel.textContent = hintText;
     }
 
     function updateClock() {
@@ -775,46 +877,82 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    function getFemaleVoice() {
+    function pickVoice(langCode) {
       const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
       if (!voices.length) return null;
-      const hints = ["female", "woman", "girl", "zira", "samantha", "victoria", "karen", "aria", "jenny", "priya", "lekha", "veena"];
-      return (
-        voices.find(v => v.lang.toLowerCase().startsWith("bn") && hints.some(h => v.name.toLowerCase().includes(h))) ||
-        voices.find(v => v.lang.toLowerCase().startsWith("bn")) ||
-        voices.find(v => hints.some(h => v.name.toLowerCase().includes(h))) ||
-        voices[0]
-      );
+
+      const femaleHints = ["female", "woman", "girl", "zira", "samantha", "victoria", "karen", "aria", "jenny", "priya", "lekha", "veena"];
+      const maleHints = ["male", "man", "david", "mark", "daniel", "rishi", "prabhat", "guy", "alex"];
+      const hints = voicePreference === "male" ? maleHints : femaleHints;
+
+      const prefix = langCode === "en" ? "en" : "bn";
+      const byLangAndHint = voices.find(v => v.lang.toLowerCase().startsWith(prefix) && hints.some(h => v.name.toLowerCase().includes(h)));
+      if (byLangAndHint) return byLangAndHint;
+
+      const byLang = voices.find(v => v.lang.toLowerCase().startsWith(prefix));
+      if (byLang) return byLang;
+
+      if (voicePreference !== "auto") {
+        const anyHint = voices.find(v => hints.some(h => v.name.toLowerCase().includes(h)));
+        if (anyHint) return anyHint;
+      }
+      return voices[0];
     }
 
-    function speak(text) {
+    function pauseRecognitionForSpeech() {
+      clearRestartTimer();
+      clearSilenceTimer();
+      pendingTranscript = "";
+      if (recognition && isRecognizing) {
+        try {
+          recognition.abort();
+        } catch (_) {}
+      }
+    }
+
+    function speak(text, options = {}) {
+      const resumeAfter = options.resumeAfter !== false;
       if (!("speechSynthesis" in window)) {
-        setState(shouldListen ? "listening" : "idle", shouldListen ? "LISTENING..." : "MIC OFF", "Tap mic to speak");
+        isSpeaking = false;
+        if (shouldListen && resumeAfter) scheduleRestart(160);
+        else setState("idle", "MIC OFF", "Tap mic to turn back on");
         return;
       }
-      window.speechSynthesis.cancel();
+
       const clean = text.replace(/[*#_`]/g, "").trim();
       if (!clean) return;
 
+      const targetLang = options.lang || detectLanguage(clean);
+      lastDetectedLang = targetLang;
+
+      isSpeaking = true;
+      pauseRecognitionForSpeech();
+      window.speechSynthesis.cancel();
+
       const utter = new SpeechSynthesisUtterance(clean);
-      const voice = getFemaleVoice();
+      const voice = pickVoice(targetLang);
       if (voice) {
         utter.voice = voice;
         utter.lang = voice.lang;
       } else {
-        utter.lang = "bn-BD";
+        utter.lang = targetLang === "en" ? "en-US" : "bn-BD";
       }
-      utter.pitch = 1.0;
+      utter.pitch = voicePreference === "male" ? 0.9 : 1.05;
       utter.rate = 1.2;
 
-      utter.onstart = () => setState("speaking", `${BRAND_NAME} SPEAKING...`, "Tap mic to interrupt");
-      utter.onend = utter.onerror = () => {
-        if (shouldListen) {
-          setState("listening", "LISTENING...", "Speak now or say 'মাইক অফ করো'...");
-        } else {
+      const finishSpeech = () => {
+        isSpeaking = false;
+        if (shouldListen && resumeAfter) {
+          scheduleRestart(260);
+        } else if (!shouldListen) {
           setState("idle", "MIC OFF", "Tap mic to turn back on");
         }
       };
+
+      utter.onstart = () => setState("speaking", `${BRAND_NAME} SPEAKING...`, "Tap mic to interrupt");
+      utter.onend = finishSpeech;
+      utter.onerror = finishSpeech;
+
       window.speechSynthesis.speak(utter);
     }
 
@@ -832,15 +970,27 @@
     }
 
     async function sendMessage(prompt) {
-      if (!prompt.trim()) return;
-      addBubble(prompt, "user");
+      const cleanPrompt = (prompt || "").replace(/\s+/g, " ").trim();
+      if (!cleanPrompt) return;
+
+      const now = Date.now();
+      if (cleanPrompt === lastSentTranscript && now - lastSentAt < 1800) return;
+      lastSentTranscript = cleanPrompt;
+      lastSentAt = now;
+
+      const detected = detectLanguage(cleanPrompt);
+      lastDetectedLang = detected;
+
+      addBubble(cleanPrompt, "user");
+      isThinking = true;
+      pauseRecognitionForSpeech();
       setState("idle", "THINKING...", "Processing response");
 
       try {
         const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt })
+          body: JSON.stringify({ prompt: cleanPrompt, lang: detected })
         });
         const data = await res.json();
         const reply =
@@ -849,11 +999,14 @@
           data?.error?.message ||
           data?.error ||
           "Worker থেকে কোনো উত্তর আসেনি।";
+        isThinking = false;
         addBubble(reply, "ai");
-        speak(reply);
+        speak(reply, { resumeAfter: shouldListen, lang: detectLanguage(reply) });
       } catch (err) {
+        isThinking = false;
         addBubble("Worker কানেক্ট হয়নি। CORS বা Worker কোড চেক করুন।", "ai");
-        setState(shouldListen ? "listening" : "idle", shouldListen ? "LISTENING..." : `${BRAND_NAME} READY...`, "Tap mic to speak");
+        if (shouldListen) scheduleRestart(350);
+        else setState("idle", "MIC OFF", "Tap mic to turn back on");
       }
     }
 
@@ -864,7 +1017,6 @@
       sendMessage(text);
     });
 
-    // Navigation and Modals
     const openChat = () => chatOverlay.classList.add("open");
     const closeChat = () => chatOverlay.classList.remove("open");
 
@@ -889,7 +1041,47 @@
     };
     document.getElementById("closeUpdatesBtn").onclick = () => updatesModal.classList.remove("open");
 
-    // Screen Share Toggle
+    function applyLangPreference(nextLang) {
+      langPreference = nextLang;
+      localStorage.setItem("ai_lang_pref", nextLang);
+      if (nextLang === "bn" || nextLang === "en") lastDetectedLang = nextLang;
+      syncPreferenceUI();
+      if (recognition && isRecognizing) {
+        try { recognition.abort(); } catch (_) {}
+        scheduleRestart(150);
+      }
+    }
+
+    document.querySelectorAll("#langChips .chip-btn").forEach(btn => {
+      btn.onclick = () => applyLangPreference(btn.dataset.lang);
+    });
+
+    document.querySelectorAll("#voiceChips .chip-btn").forEach(btn => {
+      btn.onclick = () => {
+        voicePreference = btn.dataset.voice;
+        localStorage.setItem("ai_voice_pref", voicePreference);
+        syncPreferenceUI();
+      };
+    });
+
+    document.getElementById("langCard").onclick = () => {
+      const order = ["auto", "bn", "en"];
+      const next = order[(order.indexOf(langPreference) + 1) % order.length];
+      applyLangPreference(next);
+      speak(
+        next === "en" ? "English voice mode enabled." : next === "bn" ? "বাংলা ভয়েস মোড চালু হয়েছে।" : "Auto language detection enabled.",
+        { resumeAfter: shouldListen, lang: next === "en" ? "en" : "bn" }
+      );
+    };
+
+    document.getElementById("testVoiceBtn").onclick = () => {
+      const sampleLang = langPreference === "en" ? "en" : "bn";
+      const sample = sampleLang === "en"
+        ? `Hello, ${voicePreference} voice is active.`
+        : `হ্যালো, ${voicePreference} ভয়েস সক্রিয় আছে।`;
+      speak(sample, { resumeAfter: shouldListen, lang: sampleLang });
+    };
+
     document.getElementById("screenCard").onclick = async () => {
       if (screenStream) {
         screenStream.getTracks().forEach(track => track.stop());
@@ -899,110 +1091,184 @@
         try {
           screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
           document.getElementById("screenStatus").textContent = "Sharing...";
-        } catch(e) {
+        } catch (e) {
           console.error(e);
         }
       }
     };
 
-    // Speech Recognition Setup
     const MIC_OFF_PHRASES = [
-      "mic off", "turn off mic", "stop listening",
-      "মাইক অফ করো", "মাইক বন্ধ করো", "মাইক অফ", "মাইক বন্ধ"
+      "mic off", "turn off mic", "stop listening", "mute mic", "mic band",
+      "মাইক অফ করো", "মাইক বন্ধ করো", "মাইক অফ কর", "মাইক বন্ধ কর",
+      "মাইক অফ", "মাইক বন্ধ", "শোনা বন্ধ করো", "বন্ধ করো"
     ];
 
     function isMicOffCommand(text) {
-      const normalized = text.toLowerCase().trim();
+      const normalized = text.toLowerCase().replace(/\s+/g, " ").trim();
       return MIC_OFF_PHRASES.some(phrase => normalized.includes(phrase.toLowerCase()));
     }
 
+    function scheduleRestart(delay = 250) {
+      clearRestartTimer();
+      if (!shouldListen || isSpeaking || isThinking || isRecognizing) return;
+      restartTimer = setTimeout(() => {
+        startListening();
+      }, delay);
+    }
+
     function startListening() {
-      if (!recognition || isRecognizing) return;
+      clearRestartTimer();
+      if (!SpeechRec) {
+        setState("idle", "VOICE NOT SUPPORTED", "Use Chrome or type in chat");
+        return;
+      }
+      if (!recognition) initRecognition();
+      if (isRecognizing || isSpeaking || isThinking) return;
+
       shouldListen = true;
-      recognition.lang = document.getElementById("langMode").textContent.includes("Bangla") ? "bn-BD" : "en-US";
+      recognition.lang = getRecognitionLocale();
       try {
         recognition.start();
-      } catch (_) {}
+      } catch (_) {
+        scheduleRestart(450);
+      }
     }
 
-    function stopListening() {
+    function stopListening(announce = false) {
       shouldListen = false;
-      if (recognition && isRecognizing) {
+      clearRestartTimer();
+      clearSilenceTimer();
+      pendingTranscript = "";
+      if (recognition) {
         try {
-          recognition.stop();
+          recognition.abort();
         } catch (_) {}
       }
+      isRecognizing = false;
       setState("idle", "MIC OFF", "Tap mic to turn back on");
+      if (announce) {
+        speak(lastDetectedLang === "en" ? "Microphone turned off." : "মাইক অফ করে দিয়েছি।", { resumeAfter: false, lang: lastDetectedLang });
+      }
     }
 
-    if (SpeechRec) {
+    function flushPendingTranscript() {
+      clearSilenceTimer();
+      const text = pendingTranscript.trim();
+      pendingTranscript = "";
+      if (!text || !shouldListen || isSpeaking || isThinking) return;
+      if (isMicOffCommand(text)) {
+        stopListening(true);
+        return;
+      }
+      sendMessage(text);
+    }
+
+    function initRecognition() {
+      if (!SpeechRec) return;
       recognition = new SpeechRec();
       recognition.continuous = true;
-      recognition.interimResults = false;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
 
       recognition.onstart = () => {
         isRecognizing = true;
-        setState("listening", "LISTENING...", "Speak now or say 'মাইক অফ করো'...");
+        if (!isSpeaking && !isThinking) {
+          setState("listening", "LISTENING...", `Mode: ${langModeEl.textContent} — say 'মাইক অফ করো' to stop`);
+        }
       };
 
       recognition.onresult = (e) => {
-        const result = e.results[e.resultIndex];
-        if (!result || !result.isFinal) return;
-        const transcript = result[0].transcript.trim();
-        if (!transcript) return;
+        if (!shouldListen || isSpeaking || isThinking) return;
 
-        if (isMicOffCommand(transcript)) {
-          stopListening();
-          speak("মাইক অফ করে দিয়েছি।");
-          return;
+        let interimText = "";
+        let finalText = "";
+
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const res = e.results[i];
+          const chunk = (res[0]?.transcript || "").trim();
+          if (!chunk) continue;
+          if (res.isFinal) finalText += (finalText ? " " : "") + chunk;
+          else interimText += (interimText ? " " : "") + chunk;
         }
 
-        sendMessage(transcript);
+        if (interimText) {
+          setState("listening", "LISTENING...", `"${interimText}"`);
+          if (isMicOffCommand(interimText)) {
+            stopListening(true);
+            return;
+          }
+        }
+
+        if (finalText) {
+          pendingTranscript = (pendingTranscript ? pendingTranscript + " " : "") + finalText;
+          if (isMicOffCommand(pendingTranscript)) {
+            stopListening(true);
+            return;
+          }
+          clearSilenceTimer();
+          silenceTimer = setTimeout(flushPendingTranscript, 650);
+        }
       };
 
       recognition.onerror = (e) => {
+        isRecognizing = false;
+        clearSilenceTimer();
         if (e.error === "not-allowed" || e.error === "service-not-allowed") {
           shouldListen = false;
           setState("idle", "MIC BLOCKED", "Allow microphone permission in browser");
+          return;
+        }
+        if (e.error === "aborted" && !shouldListen) {
+          setState("idle", "MIC OFF", "Tap mic to turn back on");
+          return;
+        }
+        if (shouldListen && !isSpeaking && !isThinking) {
+          scheduleRestart(500);
         }
       };
 
       recognition.onend = () => {
         isRecognizing = false;
-        if (shouldListen && !(window.speechSynthesis && window.speechSynthesis.speaking)) {
-          setTimeout(startListening, 250);
-        } else if (!shouldListen) {
+        if (pendingTranscript && shouldListen && !isSpeaking && !isThinking) {
+          flushPendingTranscript();
+          return;
+        }
+        if (!shouldListen) {
           setState("idle", "MIC OFF", "Tap mic to turn back on");
+          return;
+        }
+        if (!isSpeaking && !isThinking) {
+          scheduleRestart(250);
         }
       };
     }
 
     micBtn.onclick = () => {
-      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+      if (isSpeaking || (window.speechSynthesis && window.speechSynthesis.speaking)) {
         window.speechSynthesis.cancel();
-        setState(shouldListen ? "listening" : "idle", shouldListen ? "LISTENING..." : "MIC OFF", "Interrupted — tap mic to speak");
-        if (shouldListen && !isRecognizing) startListening();
+        isSpeaking = false;
+        shouldListen = true;
+        setState("listening", "LISTENING...", "Interrupted — speaking again");
+        scheduleRestart(150);
         return;
       }
 
       if (!shouldListen || !isRecognizing) {
         startListening();
       } else {
-        stopListening();
+        stopListening(false);
       }
     };
 
     window.addEventListener("load", () => {
+      syncPreferenceUI();
+      initRecognition();
       startListening();
       const unlock = () => {
-        if (shouldListen && !isRecognizing) startListening();
+        if (shouldListen && !isRecognizing && !isSpeaking && !isThinking) startListening();
       };
       document.addEventListener("click", unlock, { once: true });
     });
-
-    document.getElementById("langCard").onclick = () => {
-      speak("হ্যালো, আমি এআই অ্যাসিস্ট্যান্ট। কেমন আছেন?");
-    };
   </script>
 </body>
 </html>
