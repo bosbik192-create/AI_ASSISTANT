@@ -37,6 +37,7 @@
         linear-gradient(180deg, #040914 0%, #060d1c 45%, #030711 100%);
     }
 
+    /* টপ বার */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -65,6 +66,7 @@
     }
     .neon-circle:active { transform: scale(0.92); }
 
+    /* উপরের অ্যানিমেটেড অবতার পিল */
     .top-avatar-pill {
       display: flex;
       align-items: center;
@@ -151,6 +153,7 @@
       box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
     }
 
+    /* গ্রিটিং, সময় ও তারিখ */
     .clock-block {
       text-align: center;
       margin-top: -16px;
@@ -183,6 +186,7 @@
       box-shadow: 0 0 10px #00d9ff;
     }
 
+    /* মাঝখানের লালচে গ্লোব + অরবিট রিং */
     .orb-stage {
       position: relative;
       height: 270px;
@@ -323,6 +327,7 @@
       z-index: 4;
     }
 
+    /* স্পিকিং পিল */
     .speaking-wrap {
       text-align: center;
       margin: 4px 0 16px;
@@ -354,6 +359,7 @@
       margin-top: 6px;
     }
 
+    /* আবহাওয়া কার্ড */
     .weather-box {
       display: flex;
       align-items: center;
@@ -403,6 +409,7 @@
       text-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
     }
 
+    /* ৩টি কুইক কার্ড */
     .actions-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -434,6 +441,7 @@
       color: #94a3b8;
     }
 
+    /* চ্যাট ওভারলে */
     .chat-overlay {
       position: fixed;
       inset: 0;
@@ -506,6 +514,7 @@
       cursor: pointer;
     }
 
+    /* নিচের নেভিগেশন বার */
     .dock {
       position: fixed;
       bottom: 0;
@@ -557,6 +566,15 @@
       color: #fff;
       transform: scale(1.08);
     }
+
+    /* modals/panels */
+    .modal {
+      position: fixed; inset: 0; max-width: 430px; margin: 0 auto;
+      background: rgba(3, 8, 19, 0.95); z-index: 70; display: none; padding: 20px; flex-direction: column;
+    }
+    .modal.open { display: flex; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .modal-title { font-family: 'Orbitron', sans-serif; color: #5ce1ff; font-size: 18px; }
   </style>
 </head>
 <body>
@@ -579,7 +597,7 @@
 
       <div class="side-btns">
         <button class="neon-circle" id="settingsBtn" title="Settings">⚙️</button>
-        <button class="neon-circle" id="newChatBtn" title="New Chat">+</button>
+        <button class="neon-circle" id="addChannelBtn" title="Channel">+</button>
       </div>
     </div>
 
@@ -630,7 +648,7 @@
         <div class="action-icon">🖥️</div>
         <div>
           <div class="action-title">Screen</div>
-          <div class="action-sub">Share screen</div>
+          <div class="action-sub" id="screenStatus">Share screen</div>
         </div>
       </div>
       <div class="action-card" id="memoriesCard">
@@ -658,6 +676,7 @@
     </div>
   </div>
 
+  <!-- Chat Overlay -->
   <div class="chat-overlay" id="chatOverlay">
     <div class="chat-top">
       <strong style="color:#5ce1ff;font-family:'Orbitron',sans-serif;">AI_ASSISTANT CHAT</strong>
@@ -670,6 +689,36 @@
       <input type="text" id="chatInput" placeholder="কিছু লিখুন..." autocomplete="off" />
       <button type="submit">পাঠান</button>
     </form>
+  </div>
+
+  <!-- Channel Modal -->
+  <div class="modal" id="channelModal">
+    <div class="modal-header">
+      <span class="modal-title">CHANNELS</span>
+      <button class="neon-circle" id="closeChannelBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <a href="https://t.me/EARNING_ZONE_0_1" target="_blank" style="padding:12px; border-radius:10px; background:#0f172a; color:#5ce1ff; text-decoration:none; border:1px solid #1e293b;">📌 EARNING ZONE 0 1</a>
+      <a href="https://t.me/FB_IG_Account_Sale" target="_blank" style="padding:12px; border-radius:10px; background:#0f172a; color:#5ce1ff; text-decoration:none; border:1px solid #1e293b;">📌 FB IG Account Sale</a>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal" id="settingsModal">
+    <div class="modal-header">
+      <span class="modal-title">SETTINGS</span>
+      <button class="neon-circle" id="closeSettingsBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+    </div>
+    <p style="color:#94a3b8;">সেটিংস অপশনগুলো এখানে নিয়ন্ত্রিত হবে।</p>
+  </div>
+
+  <!-- Updates Modal -->
+  <div class="modal" id="updatesModal">
+    <div class="modal-header">
+      <span class="modal-title">UPDATES & HISTORY</span>
+      <button class="neon-circle" id="closeUpdatesBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
+    </div>
+    <div id="updatesLog" style="color:#94a3b8;font-size:14px;"></div>
   </div>
 
   <script>
@@ -689,10 +738,15 @@
     const chatForm = document.getElementById("chatForm");
     const chatInput = document.getElementById("chatInput");
 
+    const channelModal = document.getElementById("channelModal");
+    const settingsModal = document.getElementById("settingsModal");
+    const updatesModal = document.getElementById("updatesModal");
+
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
     let shouldListen = true;
     let isRecognizing = false;
+    let screenStream = null;
 
     function setState(mode, statusText, hintText) {
       appFrame.classList.toggle("speaking", mode === "speaking");
@@ -810,6 +864,7 @@
       sendMessage(text);
     });
 
+    // Navigation and Modals
     const openChat = () => chatOverlay.classList.add("open");
     const closeChat = () => chatOverlay.classList.remove("open");
 
@@ -821,6 +876,36 @@
       chatLog.innerHTML = '<div class="bubble ai">নতুন চ্যাট শুরু হয়েছে।</div>';
     };
 
+    document.getElementById("addChannelBtn").onclick = () => channelModal.classList.add("open");
+    document.getElementById("closeChannelBtn").onclick = () => channelModal.classList.remove("open");
+
+    document.getElementById("settingsBtn").onclick = () => settingsModal.classList.add("open");
+    document.getElementById("dockSettings").onclick = () => settingsModal.classList.add("open");
+    document.getElementById("closeSettingsBtn").onclick = () => settingsModal.classList.remove("open");
+
+    document.getElementById("dockUpdates").onclick = () => {
+      document.getElementById("updatesLog").innerHTML = chatLog.innerHTML;
+      updatesModal.classList.add("open");
+    };
+    document.getElementById("closeUpdatesBtn").onclick = () => updatesModal.classList.remove("open");
+
+    // Screen Share Toggle
+    document.getElementById("screenCard").onclick = async () => {
+      if (screenStream) {
+        screenStream.getTracks().forEach(track => track.stop());
+        screenStream = null;
+        document.getElementById("screenStatus").textContent = "Share screen";
+      } else {
+        try {
+          screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+          document.getElementById("screenStatus").textContent = "Sharing...";
+        } catch(e) {
+          console.error(e);
+        }
+      }
+    };
+
+    // Speech Recognition Setup
     const MIC_OFF_PHRASES = [
       "mic off", "turn off mic", "stop listening",
       "মাইক অফ করো", "মাইক বন্ধ করো", "মাইক অফ", "মাইক বন্ধ"
