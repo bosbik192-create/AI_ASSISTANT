@@ -473,6 +473,14 @@
       line-height: 1.5;
       white-space: pre-wrap;
     }
+    .bubble img {
+      display: block;
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      object-fit: contain;
+    }
     .bubble.user {
       align-self: flex-end;
       background: #0284c7;
@@ -484,14 +492,59 @@
       border: 1px solid rgba(0, 217, 255, 0.3);
       color: #e2e8f0;
     }
+    .chat-attach-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(0, 217, 255, 0.35);
+    }
+    .chat-attach-bar.has-photo { display: flex; }
+    .chat-attach-bar img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .chat-attach-clear {
+      margin-left: auto;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
     .chat-form {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       padding-top: 10px;
+      align-items: center;
+    }
+    .upload-photo-btn {
+      padding: 0 12px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 217, 255, 0.55);
+      background: rgba(6, 20, 42, 0.95);
+      color: #5ce1ff;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
     }
     .chat-form input {
       flex: 1;
-      padding: 12px 14px;
+      min-width: 0;
+      height: 44px;
+      padding: 0 14px;
       border-radius: 999px;
       border: 1px solid #334155;
       background: #0f172a;
@@ -499,14 +552,16 @@
       font-size: 14px;
       outline: none;
     }
-    .chat-form button {
-      padding: 0 18px;
+    .chat-form button[type="submit"] {
+      height: 44px;
+      padding: 0 16px;
       border-radius: 999px;
       border: none;
       background: #00d9ff;
       color: #020617;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .dock {
@@ -709,13 +764,13 @@
       <span class="modal-title">SCREEN SHARE</span>
       <button class="neon-circle" id="closeScreenBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
     </div>
-    <video id="screenPreview" autoplay playsinline muted style="width:100%;border-radius:12px;background:#020617;border:1px solid rgba(0,217,255,0.35);max-height:52vh;object-fit:contain;"></video>
+    <video id="screenPreview" autoplay playsinline muted style="display:none;width:100%;border-radius:12px;background:#020617;border:1px solid rgba(0,217,255,0.35);max-height:52vh;object-fit:contain;"></video>
     <img id="screenImgPreview" alt="Screenshot preview" style="display:none;width:100%;border-radius:12px;border:1px solid rgba(0,217,255,0.35);max-height:52vh;object-fit:contain;margin-top:8px;" />
     <div id="screenHelpMsg" style="margin-top:12px;font-size:13px;color:#94a3b8;line-height:1.5;"></div>
     <div style="display:flex;gap:10px;margin-top:14px;">
       <button id="stopScreenBtn" style="flex:1;padding:12px;border-radius:12px;background:#ef4444;color:#fff;font-weight:700;border:none;cursor:pointer;">Stop Share</button>
       <label style="flex:1;padding:12px;border-radius:12px;background:#00d9ff;color:#020617;font-weight:700;text-align:center;cursor:pointer;">
-        Upload Screenshot
+        আপলোড ফটো
         <input type="file" id="screenFileInput" accept="image/*" hidden />
       </label>
     </div>
@@ -733,7 +788,16 @@
     <div class="chat-log" id="chatLog">
       <div class="bubble ai">হ্যালো! আমি AI_ASSISTANT। বাংলা বা ইংরেজিতে কথা বলুন বা লিখুন।</div>
     </div>
+    <div class="chat-attach-bar" id="chatAttachBar">
+      <img id="chatAttachThumb" alt="Selected photo" />
+      <span id="chatAttachName" style="font-size:12px;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+      <button type="button" class="chat-attach-clear" id="chatAttachClear">বাদ দিন</button>
+    </div>
     <form class="chat-form" id="chatForm">
+      <label class="upload-photo-btn" title="আপলোড ফটো">
+        📷 ফটো
+        <input type="file" id="chatPhotoInput" accept="image/*" hidden />
+      </label>
       <input type="text" id="chatInput" placeholder="কিছু লিখুন..." autocomplete="off" />
       <button type="submit">পাঠান</button>
     </form>
@@ -805,6 +869,11 @@
     const chatLog = document.getElementById("chatLog");
     const chatForm = document.getElementById("chatForm");
     const chatInput = document.getElementById("chatInput");
+    const chatPhotoInput = document.getElementById("chatPhotoInput");
+    const chatAttachBar = document.getElementById("chatAttachBar");
+    const chatAttachThumb = document.getElementById("chatAttachThumb");
+    const chatAttachName = document.getElementById("chatAttachName");
+    const chatAttachClear = document.getElementById("chatAttachClear");
 
     const channelModal = document.getElementById("channelModal");
     const settingsModal = document.getElementById("settingsModal");
@@ -829,6 +898,7 @@
     let lastSentAt = 0;
     let screenStream = null;
     let screenImgUrl = null;
+    let attachedPhoto = null;
 
     let langPreference = localStorage.getItem("ai_lang_pref") || "auto";
     let voicePreference = localStorage.getItem("ai_voice_pref") || "female";
@@ -986,36 +1056,83 @@
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
-    function addBubble(text, who) {
+    function addBubble(text, who, photoDataUrl = "") {
       const el = document.createElement("div");
       el.className = "bubble " + who;
-      el.textContent = text;
+      if (photoDataUrl) {
+        const img = document.createElement("img");
+        img.src = photoDataUrl;
+        img.alt = "Uploaded photo";
+        el.appendChild(img);
+      }
+      if (text) {
+        const span = document.createElement("span");
+        span.textContent = text;
+        el.appendChild(span);
+      }
       chatLog.appendChild(el);
       chatLog.scrollTop = chatLog.scrollHeight;
     }
 
-    async function sendMessage(prompt) {
+    function clearAttachedPhoto() {
+      attachedPhoto = null;
+      chatPhotoInput.value = "";
+      chatAttachThumb.src = "";
+      chatAttachName.textContent = "";
+      chatAttachBar.classList.remove("has-photo");
+    }
+
+    chatPhotoInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        attachedPhoto = {
+          name: file.name,
+          mimeType: file.type || "image/jpeg",
+          dataUrl: reader.result,
+          base64: String(reader.result).split(",")[1] || ""
+        };
+        chatAttachThumb.src = attachedPhoto.dataUrl;
+        chatAttachName.textContent = attachedPhoto.name;
+        chatAttachBar.classList.add("has-photo");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    chatAttachClear.addEventListener("click", clearAttachedPhoto);
+
+    async function sendMessage(prompt, photo = null) {
       const cleanPrompt = (prompt || "").replace(/\s+/g, " ").trim();
-      if (!cleanPrompt) return;
+      if (!cleanPrompt && !photo) return;
 
       const now = Date.now();
-      if (cleanPrompt === lastSentTranscript && now - lastSentAt < 1800) return;
+      if (!photo && cleanPrompt === lastSentTranscript && now - lastSentAt < 1800) return;
       lastSentTranscript = cleanPrompt;
       lastSentAt = now;
 
-      const detected = detectLanguage(cleanPrompt);
+      const detected = detectLanguage(cleanPrompt || "ছবি");
       lastDetectedLang = detected;
 
-      addBubble(cleanPrompt, "user");
+      addBubble(cleanPrompt || "ছবি পাঠানো হয়েছে", "user", photo?.dataUrl || "");
       isThinking = true;
       pauseRecognitionForSpeech();
       setState("idle", "THINKING...", "Processing response");
+
+      const payload = {
+        prompt: cleanPrompt || (detected === "en" ? "Describe this image." : "এই ছবিটি বিশ্লেষণ করো।"),
+        lang: detected
+      };
+      if (photo) {
+        payload.imageBase64 = photo.base64;
+        payload.imageMimeType = photo.mimeType;
+      }
 
       try {
         const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: cleanPrompt, lang: detected })
+          body: JSON.stringify(payload)
         });
         const data = await res.json();
         const reply =
@@ -1038,8 +1155,10 @@
     chatForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const text = chatInput.value.trim();
+      const photo = attachedPhoto;
       chatInput.value = "";
-      sendMessage(text);
+      clearAttachedPhoto();
+      sendMessage(text, photo);
     });
 
     const openChat = () => chatOverlay.classList.add("open");
@@ -1050,6 +1169,7 @@
     document.getElementById("closeChatBtn").onclick = closeChat;
     document.getElementById("dockHome").onclick = closeChat;
     document.getElementById("newChatBtn").onclick = () => {
+      clearAttachedPhoto();
       chatLog.innerHTML = '<div class="bubble ai">নতুন চ্যাট শুরু হয়েছে।</div>';
     };
 
@@ -1117,7 +1237,7 @@
         screenImgUrl = null;
       }
       screenPreview.srcObject = null;
-      screenPreview.style.display = "block";
+      screenPreview.style.display = "none";
       screenImgPreview.style.display = "none";
       screenImgPreview.src = "";
       screenStatusEl.textContent = "Share screen";
@@ -1133,12 +1253,23 @@
       const file = e.target.files?.[0];
       if (!file) return;
       stopScreenShare();
-      screenImgUrl = URL.createObjectURL(file);
-      screenPreview.style.display = "none";
-      screenImgPreview.src = screenImgUrl;
-      screenImgPreview.style.display = "block";
-      screenHelpMsg.textContent = `স্ক্রিনশট লোড হয়েছে: ${file.name}`;
-      screenStatusEl.textContent = "Image ready";
+      const reader = new FileReader();
+      reader.onload = () => {
+        screenImgPreview.src = reader.result;
+        screenImgPreview.style.display = "block";
+        screenHelpMsg.textContent = `স্ক্রিনশট লোড হয়েছে: ${file.name}`;
+        screenStatusEl.textContent = "Image ready";
+        attachedPhoto = {
+          name: file.name,
+          mimeType: file.type || "image/jpeg",
+          dataUrl: reader.result,
+          base64: String(reader.result).split(",")[1] || ""
+        };
+        chatAttachThumb.src = attachedPhoto.dataUrl;
+        chatAttachName.textContent = attachedPhoto.name;
+        chatAttachBar.classList.add("has-photo");
+      };
+      reader.readAsDataURL(file);
     });
 
     document.getElementById("screenCard").onclick = async () => {
@@ -1149,11 +1280,12 @@
         return;
       }
 
-      const canDisplayMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const canDisplayMedia = !isMobile && !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
       if (!canDisplayMedia) {
-        screenStatusEl.textContent = "Not supported";
-        screenHelpMsg.textContent =
-          "এই ব্রাউজার বা WebView-এ লাইভ Screen Share সাপোর্ট করে না। নিচের Upload Screenshot দিয়ে ছবি দিতে পারেন।";
+        screenPreview.style.display = "none";
+        screenStatusEl.textContent = "Screenshot mode";
+        screenHelpMsg.textContent = "মোবাইল ব্রাউজারে লাইভ স্ক্রিন শেয়ার সীমিত। নিচের আপলোড ফটো দিয়ে স্ক্রিনশট দিন।";
         return;
       }
 
@@ -1177,12 +1309,8 @@
         }
       } catch (err) {
         stopScreenShare();
-        if (err?.name === "NotAllowedError") {
-          screenHelpMsg.textContent = "পারমিশন দেওয়া হয়নি বা ক্যান্সেল করা হয়েছে।";
-        } else {
-          screenHelpMsg.textContent =
-            "স্ক্রিন শেয়ার শুরু করা যায়নি (HTTPS বা WebView সীমাবদ্ধতা হতে পারে)। Upload Screenshot ব্যবহার করুন।";
-        }
+        screenPreview.style.display = "none";
+        screenHelpMsg.textContent = "স্ক্রিন শেয়ার শুরু করা যায়নি। নিচের আপলোড ফটো ব্যবহার করুন।";
       }
     };
 
