@@ -70,31 +70,34 @@
     }
     .neon-circle:active { transform: scale(0.92); }
 
+    /* বড় করা টপ ভয়েস পিল (চোখ ও মুখসহ) */
     .top-avatar-pill {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
+      gap: 12px;
+      padding: 10px 20px;
       border-radius: 999px;
       background: linear-gradient(90deg, rgba(0, 217, 255, 0.35), rgba(13, 33, 62, 0.92), rgba(0, 217, 255, 0.35));
-      border: 1.5px solid #38f2ff;
-      box-shadow: 0 0 18px rgba(56, 242, 255, 0.55);
+      border: 2px solid #38f2ff;
+      box-shadow: 0 0 24px rgba(56, 242, 255, 0.65);
+      transform: scale(1.06);
+      margin-top: 4px;
     }
     .eq-bars {
       display: flex;
       align-items: center;
-      gap: 2.5px;
-      height: 20px;
+      gap: 3px;
+      height: 28px;
     }
     .eq-bars span {
-      width: 3px;
-      height: 7px;
+      width: 4px;
+      height: 10px;
       border-radius: 3px;
       background: #67f8ff;
     }
-    .eq-bars span:nth-child(2) { height: 14px; }
-    .eq-bars span:nth-child(3) { height: 19px; }
-    .eq-bars span:nth-child(4) { height: 11px; }
+    .eq-bars span:nth-child(2) { height: 20px; }
+    .eq-bars span:nth-child(3) { height: 26px; }
+    .eq-bars span:nth-child(4) { height: 15px; }
     .speaking .eq-bars span {
       animation: eqAnim 0.35s infinite alternate ease-in-out;
     }
@@ -102,28 +105,28 @@
     .speaking .eq-bars span:nth-child(3) { animation-delay: 0.16s; }
     .speaking .eq-bars span:nth-child(4) { animation-delay: 0.24s; }
     @keyframes eqAnim {
-      from { height: 4px; }
-      to { height: 20px; }
+      from { height: 6px; }
+      to { height: 28px; }
     }
 
     .pill-face {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      padding: 0 4px;
+      gap: 6px;
+      padding: 0 6px;
     }
     .pill-eyes {
       display: flex;
-      gap: 8px;
+      gap: 12px;
     }
     .pill-eyes i {
       display: block;
-      width: 7px;
-      height: 7px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 0 7px #00f0ff;
+      box-shadow: 0 0 11px #00f0ff;
       animation: blinkEyes 4.2s infinite;
     }
     @keyframes blinkEyes {
@@ -131,8 +134,8 @@
       97% { transform: scaleY(0.12); }
     }
     .pill-mouth {
-      width: 14px;
-      height: 3px;
+      width: 22px;
+      height: 4px;
       border-radius: 4px;
       background: #67f8ff;
     }
@@ -140,26 +143,26 @@
       animation: mouthTalk 0.18s infinite alternate;
     }
     @keyframes mouthTalk {
-      from { height: 2px; width: 10px; }
-      to { height: 9px; width: 16px; }
+      from { height: 3px; width: 16px; }
+      to { height: 12px; width: 24px; }
     }
 
     .pill-mascot {
-      width: 26px;
-      height: 26px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #ffffff, #cdeeff);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+      font-size: 20px;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
       overflow: hidden;
     }
 
     .clock-block {
       text-align: center;
-      margin-top: -16px;
+      margin-top: -12px;
       margin-bottom: 10px;
     }
     .greeting {
@@ -272,12 +275,22 @@
     .orb-sub { font-size: 9px; font-weight: 600; letter-spacing: 1.6px; color: #f1f5f9; text-transform: uppercase; opacity: 0.92; z-index: 4; }
 
     .speaking-wrap { text-align: center; margin: 4px 0 14px; }
+    .speaking-row {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+    }
     .speaking-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 8px 22px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 999px;
       background: rgba(5, 19, 38, 0.9); border: 1.5px solid rgba(0, 217, 255, 0.55);
       color: #7eeeff; font-size: 13px; font-weight: 700; letter-spacing: 0.6px; box-shadow: 0 0 16px rgba(0, 217, 255, 0.22);
     }
     .speaking-dot { width: 8px; height: 8px; border-radius: 50%; background: #00f0ff; box-shadow: 0 0 8px #00f0ff; }
+    .voice-ctrl-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(0, 217, 255, 0.55);
+      background: rgba(6, 20, 42, 0.9); color: #7eeeff; font-size: 14px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 10px rgba(0, 217, 255, 0.25);
+    }
+    .voice-ctrl-btn:active { transform: scale(0.92); }
     .interrupt-hint { font-size: 12px; color: #94a3b8; margin-top: 6px; min-height: 18px; padding: 0 8px; word-break: break-word; }
 
     .weather-box {
@@ -310,14 +323,14 @@
       z-index: 60; display: none; flex-direction: column; padding: 16px;
     }
     .chat-overlay.open { display: flex; }
-    .chat-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(0, 217, 255, 0.25); }
+    .chat-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(0, 217, 255, 0.25); gap: 8px; }
     .chat-log { flex: 1; overflow-y: auto; padding: 14px 0; display: flex; flex-direction: column; gap: 10px; }
-    .bubble { max-width: 90%; padding: 10px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+    .bubble { max-width: 90%; padding: 10px 14px; border-radius: 14px; font-size: var(--chat-font-size, 13.5px); line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
     .bubble img { display: block; max-width: 100%; max-height: 240px; border-radius: 10px; margin-bottom: 6px; object-fit: contain; }
     .bubble.user { align-self: flex-end; background: #0284c7; color: #fff; }
     .bubble.ai { align-self: flex-start; background: #0f172a; border: 1px solid rgba(0, 217, 255, 0.3); color: #e2e8f0; }
 
-    /* AI Message Action Bar (Summarize, Copy, Share, Refresh/Regenerate, Translate) */
+    /* AI Message Action Bar */
     .ai-action-bar {
       display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; padding-top: 8px;
       border-top: 1px solid rgba(0, 217, 255, 0.18);
@@ -539,7 +552,7 @@
 
     body.light-mode { background: linear-gradient(180deg, #e8f3ff 0%, #f5f9ff 55%, #e6eef8 100%); color: #0f172a; }
     body.light-mode .phone-frame { background: radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.14) 0%, transparent 45%), linear-gradient(180deg, #eef6ff 0%, #f8fbff 55%, #eaf2fb 100%); }
-    body.light-mode .neon-circle { background: rgba(255, 255, 255, 0.92); border-color: #0284c7; color: #0369a1; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.18); }
+    body.light-mode .neon-circle, body.light-mode .voice-ctrl-btn { background: rgba(255, 255, 255, 0.92); border-color: #0284c7; color: #0369a1; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.18); }
     body.light-mode .greeting, body.light-mode .time-txt { color: #0f172a; text-shadow: none; }
     body.light-mode .date-txt { color: #0284c7; }
     body.light-mode .speaking-pill { background: rgba(255, 255, 255, 0.94); border-color: #0284c7; color: #0369a1; }
@@ -609,9 +622,13 @@
     </div>
 
     <div class="speaking-wrap">
-      <div class="speaking-pill">
-        <span class="speaking-dot"></span>
-        <span id="statusLabel">AI_ASSISTANT READY...</span>
+      <div class="speaking-row">
+        <div class="speaking-pill">
+          <span class="speaking-dot"></span>
+          <span id="statusLabel">AI_ASSISTANT READY...</span>
+        </div>
+        <button type="button" class="voice-ctrl-btn" id="voicePauseBtn" title="ভয়েস পজ/চালু">⏸️</button>
+        <button type="button" class="voice-ctrl-btn" id="voiceResetBtn" title="ভয়েস রিসেট">🔄</button>
       </div>
       <div class="interrupt-hint" id="hintLabel">Tap mic to speak</div>
     </div>
@@ -855,11 +872,14 @@
   <!-- Chat Overlay -->
   <div class="chat-overlay" id="chatOverlay">
     <div class="chat-top">
-      <strong style="color:#5ce1ff;font-family:'Orbitron',sans-serif;">AI_ASSISTANT CHAT</strong>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <button type="button" class="neon-circle" id="clearChatBtn" title="Clear Chat" style="width:34px;height:34px;font-size:14px;">🗑️</button>
-        <button type="button" class="neon-circle" id="newChatBtn" title="New Chat" style="width:34px;height:34px;font-size:14px;">↻</button>
-        <button type="button" class="neon-circle" id="closeChatBtn" title="Close" style="width:34px;height:34px;font-size:14px;">✕</button>
+      <strong style="color:#5ce1ff;font-family:'Orbitron',sans-serif;font-size:13px;">AI CHAT</strong>
+      <div style="display:flex;gap:5px;align-items:center;flex-wrap:nowrap;">
+        <button type="button" class="neon-circle" id="fontDecBtn" title="ফন্ট ছোট" style="width:30px;height:30px;font-size:11px;font-weight:700;">A-</button>
+        <button type="button" class="neon-circle" id="fontIncBtn" title="ফন্ট বড়" style="width:30px;height:30px;font-size:11px;font-weight:700;">A+</button>
+        <button type="button" class="neon-circle" id="exportChatBtn" title="চ্যাট এক্সপোর্ট" style="width:30px;height:30px;font-size:13px;">📥</button>
+        <button type="button" class="neon-circle" id="clearChatBtn" title="Clear Chat" style="width:30px;height:30px;font-size:13px;">🗑️</button>
+        <button type="button" class="neon-circle" id="newChatBtn" title="New Chat" style="width:30px;height:30px;font-size:13px;">↻</button>
+        <button type="button" class="neon-circle" id="closeChatBtn" title="Close" style="width:30px;height:30px;font-size:13px;">✕</button>
       </div>
     </div>
     <div class="chat-log" id="chatLog">
@@ -961,6 +981,8 @@
     const hintLabel = document.getElementById("hintLabel");
     const micBtn = document.getElementById("micBtn");
     const langModeEl = document.getElementById("langMode");
+    const voicePauseBtn = document.getElementById("voicePauseBtn");
+    const voiceResetBtn = document.getElementById("voiceResetBtn");
 
     const THEME_KEY = "ai_theme_mode";
     function applyTheme(mode) {
@@ -974,6 +996,18 @@
     themeToggleBtn.onclick = () => applyTheme(document.body.classList.contains("light-mode") ? "dark" : "light");
     applyTheme(localStorage.getItem(THEME_KEY) || "dark");
 
+    // Font Size Control (A- / A+)
+    const FONT_KEY = "ai_chat_font_size_v1";
+    let chatFontSize = Number(localStorage.getItem(FONT_KEY) || 13.5);
+    function applyChatFontSize(size) {
+      chatFontSize = Math.min(20, Math.max(11, size));
+      document.documentElement.style.setProperty("--chat-font-size", chatFontSize + "px");
+      localStorage.setItem(FONT_KEY, String(chatFontSize));
+    }
+    applyChatFontSize(chatFontSize);
+    document.getElementById("fontDecBtn").onclick = () => applyChatFontSize(chatFontSize - 1.5);
+    document.getElementById("fontIncBtn").onclick = () => applyChatFontSize(chatFontSize + 1.5);
+
     const chatOverlay = document.getElementById("chatOverlay");
     const chatLog = document.getElementById("chatLog");
     const chatForm = document.getElementById("chatForm");
@@ -984,6 +1018,24 @@
     const chatAttachName = document.getElementById("chatAttachName");
     const chatAttachClear = document.getElementById("chatAttachClear");
     const chatVoiceInputBtn = document.getElementById("chatVoiceInputBtn");
+
+    // Export Chat Button
+    document.getElementById("exportChatBtn").onclick = () => {
+      if (!chatHistory.length) {
+        alert("এক্সপোর্ট করার মতো কোনো চ্যাট নেই।");
+        return;
+      }
+      const lines = chatHistory.map(m => `${m.role === "user" ? "আপনি" : BRAND_NAME}: ${m.text}`).join("\n\n");
+      const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `AI_ASSISTANT_Chat_${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    };
 
     const profileModal = document.getElementById("profileModal");
     const profileForm = document.getElementById("profileForm");
@@ -1033,6 +1085,32 @@
     let langPreference = localStorage.getItem("ai_lang_pref") || "auto";
     let voicePreference = localStorage.getItem("ai_voice_pref") || "female";
     let lastDetectedLang = "bn";
+
+    // Voice Pause / Resume & Reset
+    voicePauseBtn.onclick = () => {
+      if (!("speechSynthesis" in window)) return;
+      if (window.speechSynthesis.speaking) {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+          voicePauseBtn.textContent = "⏸️";
+          setState("speaking", `${BRAND_NAME} SPEAKING...`, "Tap mic to interrupt");
+        } else {
+          window.speechSynthesis.pause();
+          voicePauseBtn.textContent = "▶️";
+          setState("idle", "PAUSED", "Tap play to resume");
+        }
+      }
+    };
+
+    voiceResetBtn.onclick = () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      isSpeaking = false;
+      isThinking = false;
+      voicePauseBtn.textContent = "⏸️";
+      shouldListen = true;
+      setState("listening", "LISTENING...", "Voice reset — ready to listen");
+      scheduleRestart(200);
+    };
 
     const MY_USER_ID = localStorage.getItem("ai_msg_sender") || ("User_" + Math.floor(1000 + Math.random() * 9000));
     localStorage.setItem("ai_msg_sender", MY_USER_ID);
@@ -1696,11 +1774,12 @@
       const clean = text.replace(/[*#_`]/g, "").trim(); if (!clean) return;
       const targetLang = options.lang || detectLanguage(clean); lastDetectedLang = targetLang;
       isSpeaking = true; pauseRecognitionForSpeech(); window.speechSynthesis.cancel();
+      voicePauseBtn.textContent = "⏸️";
       const utter = new SpeechSynthesisUtterance(clean);
       const voice = pickVoice(targetLang);
       if (voice) { utter.voice = voice; utter.lang = voice.lang; } else utter.lang = targetLang === "en" ? "en-US" : "bn-BD";
       utter.pitch = voicePreference === "male" ? 0.9 : 1.05; utter.rate = 1.2;
-      const finish = () => { isSpeaking = false; if (shouldListen && resumeAfter) scheduleRestart(260); else if (!shouldListen) setState("idle", "MIC OFF", "Tap mic to turn back on"); };
+      const finish = () => { isSpeaking = false; voicePauseBtn.textContent = "⏸️"; if (shouldListen && resumeAfter) scheduleRestart(260); else if (!shouldListen) setState("idle", "MIC OFF", "Tap mic to turn back on"); };
       utter.onstart = () => setState("speaking", `${BRAND_NAME} SPEAKING...`, "Tap mic to interrupt");
       utter.onend = finish; utter.onerror = finish;
       window.speechSynthesis.speak(utter);
@@ -1731,7 +1810,6 @@
       contentSpan.textContent = text || "";
       if (text) el.appendChild(contentSpan);
 
-      // AI মেসেজের নিচে সব অ্যাকশন বাটন (Summarize, Copy, Share, Refresh/Regenerate, Translate)
       if (who === "ai" && text) {
         const originalText = text;
         let currentDisplayedText = text;
@@ -1742,7 +1820,6 @@
         const actionBar = document.createElement("div");
         actionBar.className = "ai-action-bar";
 
-        // ২. Summarize বাটন
         const sumBtn = document.createElement("button");
         sumBtn.type = "button";
         sumBtn.className = "ai-action-btn";
@@ -1777,7 +1854,6 @@
         };
         actionBar.appendChild(sumBtn);
 
-        // ৩. Copy বাটন
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "ai-action-btn";
@@ -1794,7 +1870,6 @@
         };
         actionBar.appendChild(copyBtn);
 
-        // ৩. Share বাটন
         const shareBtn = document.createElement("button");
         shareBtn.type = "button";
         shareBtn.className = "ai-action-btn";
@@ -1814,7 +1889,6 @@
         };
         actionBar.appendChild(shareBtn);
 
-        // ৪ & ৫. Refresh / Regenerate বাটন
         if (meta && (meta.prompt || meta.photo)) {
           const regenBtn = document.createElement("button");
           regenBtn.type = "button";
@@ -1826,7 +1900,6 @@
           actionBar.appendChild(regenBtn);
         }
 
-        // ৭. Translate বাটন (বাংলা ↔ ইংরেজি টগল)
         const transBtn = document.createElement("button");
         transBtn.type = "button";
         transBtn.className = "ai-action-btn";
@@ -1944,7 +2017,6 @@
       }
     }
 
-    // ১. চ্যাট ইনপুট বারের Voice Input বাটন
     let chatVoiceRec = null, chatVoiceActive = false;
     chatVoiceInputBtn.onclick = () => {
       if (!SpeechRec) return alert("এই ব্রাউজারে ভয়েস ইনপুট সাপোর্ট নেই।");
@@ -1978,7 +2050,6 @@
       chatVoiceRec.start();
     };
 
-    // ৬. Clear Chat বাটন
     function clearChatHistory() {
       clearAttachedPhoto();
       chatHistory.length = 0;
@@ -2068,7 +2139,7 @@
       recognition.onend = () => { isRecognizing = false; if (pendingTranscript && shouldListen && !isSpeaking && !isThinking) { flushPendingTranscript(); return; } if (!shouldListen) { setState("idle", "MIC OFF", "Tap mic to turn back on"); return; } if (!isSpeaking && !isThinking) scheduleRestart(250); };
     }
     function toggleMicAction() {
-      if (isSpeaking || (window.speechSynthesis && window.speechSynthesis.speaking)) { window.speechSynthesis.cancel(); isSpeaking = false; shouldListen = true; setState("listening", "LISTENING...", "Interrupted — speaking again"); scheduleRestart(150); return; }
+      if (isSpeaking || (window.speechSynthesis && window.speechSynthesis.speaking)) { window.speechSynthesis.cancel(); isSpeaking = false; voicePauseBtn.textContent = "⏸️"; shouldListen = true; setState("listening", "LISTENING...", "Interrupted — speaking again"); scheduleRestart(150); return; }
       if (!shouldListen || !isRecognizing) startListening(); else stopListening(false);
     }
 
