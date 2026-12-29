@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://www.google.com/recaptcha/enterprise.js?render=6Led_FIuAAAAAA9RTtPOCtEU9B6Kw1fWs1McyovA"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
@@ -379,7 +380,6 @@
     </div>
   </div>
 
-  <!-- Ringing Alarm Overlay -->
   <div class="alarm-ring-overlay" id="alarmRingOverlay">
     <div class="alarm-bell">⏰</div>
     <div class="alarm-ring-title" id="alarmRingTitle">মাস্টার, সময় হয়েছে!</div>
@@ -392,7 +392,6 @@
 
   <button type="button" class="dock-mic" id="micBtn" title="ড্র্যাগ করে সরান, ট্যাপ করে কথা বলুন">🎤</button>
 
-  <!-- Media Hub Modal -->
   <div class="modal" id="mediaModal">
     <div class="modal-header"><span class="modal-title">MEDIA HUB</span><button type="button" class="neon-circle" id="closeMediaBtn" style="width:34px;height:34px;font-size:14px;">✕</button></div>
     <div class="chip-row" style="margin-bottom:12px;" id="mediaTabs">
@@ -420,7 +419,6 @@
     </div>
   </div>
 
-  <!-- Profile Modal -->
   <div class="modal" id="profileModal">
     <div class="modal-header"><span class="modal-title">প্রোফাইল</span><button type="button" class="neon-circle" id="closeProfileBtn" style="width:34px;height:34px;font-size:14px;">✕</button></div>
     <div class="profile-avatar-wrap">
@@ -440,7 +438,6 @@
     </form>
   </div>
 
-  <!-- Messenger Modal -->
   <div class="modal" id="messengerModal">
     <div class="modal-header">
       <div><span class="modal-title" id="msgHeaderTitle">ম্যাসেঞ্জার</span><div class="msg-status"><span id="msgMyIdLabel">আপনার ID: লোড হচ্ছে...</span><button type="button" class="msg-id-pill" id="msgCopyMyIdBtn">কপি</button></div></div>
@@ -470,7 +467,6 @@
     </div>
   </div>
 
-  <!-- WebRTC Call Overlay -->
   <div class="call-overlay" id="callOverlay">
     <div class="call-header">
       <div style="font-size:11px;letter-spacing:1.2px;color:#38bdf8;font-weight:700;">TELEGRAM / P2P CALL</div>
@@ -493,7 +489,6 @@
     </div>
   </div>
 
-  <!-- Screen Modal -->
   <div class="modal" id="screenModal">
     <div class="modal-header"><span class="modal-title">LIVE SCREEN & CAM</span><button type="button" class="neon-circle" id="closeScreenBtn" style="width:34px;height:34px;font-size:14px;">✕</button></div>
     <video id="screenPreview" autoplay playsinline muted style="display:none;width:100%;border-radius:12px;background:#020617;border:1px solid rgba(0,217,255,0.35);max-height:46vh;object-fit:contain;"></video>
@@ -511,7 +506,6 @@
     </div>
   </div>
 
-  <!-- Chat Overlay -->
   <div class="chat-overlay" id="chatOverlay">
     <div class="chat-top">
       <strong style="color:#5ce1ff;font-family:'Orbitron',sans-serif;font-size:13px;">AI CHAT</strong>
@@ -534,7 +528,6 @@
     </form>
   </div>
 
-  <!-- Channel Modal -->
   <div class="modal" id="channelModal">
     <div class="modal-header"><span class="modal-title">CHANNELS</span><button type="button" class="neon-circle" id="closeChannelBtn" style="width:34px;height:34px;font-size:14px;">✕</button></div>
     <div style="display:flex;flex-direction:column;gap:10px;">
@@ -543,7 +536,6 @@
     </div>
   </div>
 
-  <!-- Settings Modal -->
   <div class="modal" id="settingsModal">
     <div class="modal-header"><span class="modal-title">SETTINGS</span><button type="button" class="neon-circle" id="closeSettingsBtn" style="width:34px;height:34px;font-size:14px;">✕</button></div>
     <div class="setting-group"><span class="setting-label">Language Mode</span><div class="chip-row" id="langChips"><button type="button" class="chip-btn active" data-lang="auto">Auto</button><button type="button" class="chip-btn" data-lang="bn">Bangla</button><button type="button" class="chip-btn" data-lang="en">English</button></div></div>
@@ -561,7 +553,6 @@
     <button type="button" id="testVoiceBtn" style="padding:12px;border-radius:12px;background:#00d9ff;color:#020617;font-weight:700;border:none;cursor:pointer;">Test Voice</button>
   </div>
 
-  <!-- Memories Modal -->
   <div class="modal" id="memoriesModal">
     <div class="modal-header">
       <span class="modal-title">MEMORIES</span>
@@ -571,13 +562,27 @@
     <div id="memoriesList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
   </div>
 
-  <!-- Incoming DM Toast -->
   <div class="dm-toast" id="dmToast">
     <div class="tg-avatar" style="width:38px;height:38px;font-size:13px;" id="dmToastAvatar">💬</div>
     <div style="min-width:0;flex:1;"><div class="dm-toast-title" id="dmToastTitle">নতুন মেসেজ</div><div class="dm-toast-text" id="dmToastText"></div></div>
   </div>
 
   <script>
+    const RECAPTCHA_SITE_KEY = "6Led_FIuAAAAAA9RTtPOCtEU9B6Kw1fWs1McyovA";
+    async function getRecaptchaEnterpriseToken(action = "LOGIN") {
+      if (!window.grecaptcha || !window.grecaptcha.enterprise) return "";
+      return new Promise((resolve) => {
+        window.grecaptcha.enterprise.ready(async () => {
+          try {
+            const token = await window.grecaptcha.enterprise.execute(RECAPTCHA_SITE_KEY, { action });
+            resolve(token || "");
+          } catch (_) {
+            resolve("");
+          }
+        });
+      });
+    }
+
     const WORKER_URL = "https://ai-assistant.rakiblslim286.workers.dev";
     const BRAND_NAME = "AI_ASSISTANT";
     const YT_KEY_STORAGE = "ai_yt_api_key_v1";
@@ -595,7 +600,7 @@
     const voiceResetBtn = document.getElementById("voiceResetBtn");
 
     function normalizeUserId(rawId) {
-      return String(rawId || "").trim().replace(/[.#$/\[\]\s]/g, "_");
+      return String(rawId || "").trim().toLowerCase().replace(/[.#$/\[\]\s]/g, "_");
     }
 
     let lastUploadedPhoto = null;
@@ -910,8 +915,8 @@
     voicePauseBtn.onclick = () => { if (!("speechSynthesis" in window)) return; if (window.speechSynthesis.speaking) { if (window.speechSynthesis.paused) { window.speechSynthesis.resume(); voicePauseBtn.textContent = "⏸️"; } else { window.speechSynthesis.pause(); voicePauseBtn.textContent = "▶️"; } } };
     voiceResetBtn.onclick = () => { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); isSpeaking = false; isThinking = false; voicePauseBtn.textContent = "⏸️"; shouldListen = true; setState("listening", "LISTENING...", "Voice reset"); scheduleRestart(200); };
 
-    const rawSavedId = localStorage.getItem("ai_msg_sender") || ("User_" + Math.floor(1000 + Math.random() * 9000));
-    const MY_USER_ID = normalizeUserId(rawSavedId) || ("User_" + Math.floor(1000 + Math.random() * 9000));
+    const rawSavedId = localStorage.getItem("ai_msg_sender") || ("user_" + Math.floor(1000 + Math.random() * 9000));
+    const MY_USER_ID = normalizeUserId(rawSavedId) || ("user_" + Math.floor(1000 + Math.random() * 9000));
     localStorage.setItem("ai_msg_sender", MY_USER_ID);
     msgMyIdLabel.textContent = "আপনার ID: " + MY_USER_ID;
 
@@ -921,9 +926,9 @@
 
     let fbUsersMap = {};
     window.__setFbUsersMap = (map) => { fbUsersMap = map || {}; if (activePeerId) renderRoomBanner(activePeerId); renderContactList(window.__lastDmPreviews || {}); };
-    function getUserDisplayName(userId) { const u = fbUsersMap[userId]; const name = (u && u.name ? String(u.name).trim() : "") || (userId === MY_USER_ID ? (userProfile.name || "").trim() : ""); return name || userId; }
-    function getUserPhoto(userId) { const u = fbUsersMap[userId]; if (u && u.photo && isSafeDataUrl(u.photo, "data:image/")) return u.photo; if (userId === MY_USER_ID && userProfile.photo && isSafeDataUrl(userProfile.photo, "data:image/")) return userProfile.photo; return ""; }
-    function isUserOnline(userId) { return Date.now() - (fbUsersMap[userId]?.lastSeen || 0) < 120000; }
+    function getUserDisplayName(userId) { const k = normalizeUserId(userId); const u = fbUsersMap[k] || fbUsersMap[userId]; const name = (u && u.name ? String(u.name).trim() : "") || (k === MY_USER_ID ? (userProfile.name || "").trim() : ""); return name || userId; }
+    function getUserPhoto(userId) { const k = normalizeUserId(userId); const u = fbUsersMap[k] || fbUsersMap[userId]; if (u && u.photo && isSafeDataUrl(u.photo, "data:image/")) return u.photo; if (k === MY_USER_ID && userProfile.photo && isSafeDataUrl(userProfile.photo, "data:image/")) return userProfile.photo; return ""; }
+    function isUserOnline(userId) { const k = normalizeUserId(userId); const u = fbUsersMap[k] || fbUsersMap[userId]; return Date.now() - (u?.lastSeen || 0) < 120000; }
     function escapeHtml(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function isSafeDataUrl(url, prefix) { return typeof url === "string" && url.startsWith(prefix) && url.length < 650000; }
 
@@ -945,8 +950,8 @@
     document.getElementById("msgPhotoInput").addEventListener("change", async (e) => { const file = e.target.files?.[0]; if (!file) return; const c = await compressImageFile(file, 720, 0.72); dmDraftPhoto = c.dataUrl; dmDraftAudio = ""; updateDmDraftPreview(); });
     msgRecordAudioBtn.onclick = async () => { if (isRecordingAudio && mediaRecorder) { mediaRecorder.stop(); return; } const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); audioChunks = []; mediaRecorder = new MediaRecorder(stream); mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) audioChunks.push(ev.data); }; mediaRecorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); isRecordingAudio = false; msgRecordAudioBtn.classList.remove("recording"); msgRecordAudioBtn.textContent = "🎤 ভয়েস"; const blob = new Blob(audioChunks, { type: "audio/webm" }); const reader = new FileReader(); reader.onload = () => { dmDraftAudio = String(reader.result || ""); dmDraftPhoto = ""; updateDmDraftPreview(); }; reader.readAsDataURL(blob); }; mediaRecorder.start(); isRecordingAudio = true; msgRecordAudioBtn.classList.add("recording"); msgRecordAudioBtn.textContent = "⏹️ বন্ধ"; };
     document.getElementById("msgLocationBtn").onclick = () => { if (!activePeerId || !navigator.geolocation) return; navigator.geolocation.getCurrentPosition((pos) => { const payload = { type: "location", lat: Number(pos.coords.latitude.toFixed(6)), lng: Number(pos.coords.longitude.toFixed(6)), text: "📍 লোকেশন" }; if (typeof window.__fbSendDm === "function") window.__fbSendDm(activePeerId, payload); else pushFallbackDm(activePeerId, payload); }); };
-    function markRoomAsRead(roomId, ts = Date.now()) { dmLastRead[roomId] = Math.max(dmLastRead[roomId] || 0, ts); localStorage.setItem(DM_READ_KEY, JSON.stringify(dmLastRead)); dmUnreadCounts[roomId] = 0; updateDockUnreadBadge(); }
-    window.__markRoomAsRead = markRoomAsRead; window.__getRoomLastRead = (r) => dmLastRead[r] || 0; window.__setRoomUnread = (r, c) => { dmUnreadCounts[r] = c; updateDockUnreadBadge(); }; window.__getActivePeerId = () => activePeerId;
+    function markRoomAsRead(roomId, ts = Date.now()) { const k = String(roomId || "").toLowerCase(); dmLastRead[k] = Math.max(dmLastRead[k] || 0, ts); localStorage.setItem(DM_READ_KEY, JSON.stringify(dmLastRead)); dmUnreadCounts[k] = 0; updateDockUnreadBadge(); }
+    window.__markRoomAsRead = markRoomAsRead; window.__getRoomLastRead = (r) => dmLastRead[String(r || "").toLowerCase()] || 0; window.__setRoomUnread = (r, c) => { dmUnreadCounts[String(r || "").toLowerCase()] = c; updateDockUnreadBadge(); }; window.__getActivePeerId = () => activePeerId;
     function updateDockUnreadBadge() { const badge = document.getElementById("dockMsgBadge"); if (!badge) return; const total = Object.values(dmUnreadCounts).reduce((s, n) => s + (Number(n) || 0), 0); badge.textContent = total > 99 ? "99+" : String(total); badge.classList.toggle("show", total > 0); }
     window.__showDmNotification = (peerId, senderName, text) => { const toast = document.getElementById("dmToast"); document.getElementById("dmToastAvatar").textContent = (senderName || "U").slice(0, 2).toUpperCase(); document.getElementById("dmToastTitle").textContent = senderName || peerId; document.getElementById("dmToastText").textContent = text || "নতুন মেসেজ"; toast.classList.add("show"); toast.onclick = () => { toast.classList.remove("show"); messengerModal.classList.add("open"); if (typeof window.__fbOpenDm === "function") window.__fbOpenDm(peerId); }; clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 4200); };
     const makeDmRoomId = (a, b) => [normalizeUserId(a), normalizeUserId(b)].sort().join("__");
@@ -1044,7 +1049,8 @@
       const detected = detectLanguage(cleanPrompt || "ছবি"); lastDetectedLang = detected;
       if (!silentFrame) { addBubble(cleanPrompt || "ছবি", "user", photo?.dataUrl || ""); chatHistory.push({ role: "user", text: cleanPrompt || "ছবি" }); }
       isThinking = true; pauseRecognitionForSpeech(); setState("idle", "THINKING...", "Processing");
-      const payload = { prompt: cleanPrompt || "এই ছবিতে কী দেখা যাচ্ছে?", lang: detected, memories: aiMemories.slice(0, 20), history: chatHistory.slice(-10) };
+      const recaptchaToken = await getRecaptchaEnterpriseToken("CHAT");
+      const payload = { prompt: cleanPrompt || "এই ছবিতে কী দেখা যাচ্ছে?", lang: detected, memories: aiMemories.slice(0, 20), history: chatHistory.slice(-10), recaptchaToken };
       if (photo) { payload.imageBase64 = photo.base64; payload.imageMimeType = photo.mimeType; }
       try {
         const res = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
@@ -1123,7 +1129,6 @@
     });
   </script>
 
-  <!-- Firebase Realtime Database Direct Messages (1-to-1) + WebRTC Call Signaling -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, update, push, set, onValue, onChildAdded, remove, goOnline } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -1146,16 +1151,19 @@
       ]
     };
 
-    const norm = (u) => String(u || "").trim().replace(/[.#$/\[\]\s]/g, "_");
-    const myId = norm(localStorage.getItem("ai_msg_sender") || "");
+    const norm = (u) => String(u || "").trim().toLowerCase().replace(/[.#$/\[\]\s]/g, "_");
+    let myId = norm(localStorage.getItem("ai_msg_sender") || "");
     let usersMap = {};
     let unsubRoom = null;
     let lastSeenMsgTsByRoom = {};
     let previewsMap = {};
 
-    const makeRoomId = (a, b) => [norm(a), norm(b)].sort().join("__");
+    const makeRoomId = (a, b) => [norm(a), norm(b)].filter(Boolean).sort().join("__");
     const escapeText = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    const displayNameOf = (uid) => (usersMap[uid]?.name && String(usersMap[uid].name).trim()) || uid;
+    const displayNameOf = (uid) => {
+      const k = norm(uid);
+      return (usersMap[k]?.name && String(usersMap[k].name).trim()) || (usersMap[uid]?.name && String(usersMap[uid].name).trim()) || uid;
+    };
 
     const callOverlay = document.getElementById("callOverlay");
     const callPeerNameEl = document.getElementById("callPeerName");
@@ -1208,10 +1216,7 @@
 
     async function cleanupCall(db, notifyRemote = false) {
       const roomToClear = activeCallRoomId;
-      if (callCleanupTimer) {
-        clearTimeout(callCleanupTimer);
-        callCleanupTimer = null;
-      }
+      if (callCleanupTimer) { clearTimeout(callCleanupTimer); callCleanupTimer = null; }
       if (unsubCallRoom) { unsubCallRoom(); unsubCallRoom = null; }
       if (unsubCandidates) { unsubCandidates(); unsubCandidates = null; }
       if (pc) { try { pc.close(); } catch (_) {} pc = null; }
@@ -1241,9 +1246,7 @@
         }
       };
       pc.ontrack = (ev) => {
-        if (ev.streams && ev.streams[0]) {
-          remoteVideoEl.srcObject = ev.streams[0];
-        }
+        if (ev.streams && ev.streams[0]) remoteVideoEl.srcObject = ev.streams[0];
         remoteVideoEl.style.display = callType === "video" ? "block" : "none";
         if (callType === "video") callAvatarPlaceholder.style.display = "none";
         callStatusTxt.textContent = "কল সংযুক্ত হয়েছে";
@@ -1277,6 +1280,7 @@
       const db = getDatabase(app);
 
       const syncPresence = () => {
+        myId = norm(localStorage.getItem("ai_msg_sender") || myId);
         if (!myId) return;
         const savedProfile = JSON.parse(localStorage.getItem("ai_user_profile_v1") || "{}");
         update(ref(db, `users/${myId}`), {
@@ -1293,22 +1297,26 @@
         try { goOnline(db); } catch (_) {}
         syncPresence();
         const activePeer = typeof window.__getActivePeerId === "function" ? window.__getActivePeerId() : "";
-        if (activePeer && typeof window.__fbOpenDm === "function") {
-          window.__fbOpenDm(activePeer);
-        }
+        if (activePeer && typeof window.__fbOpenDm === "function") window.__fbOpenDm(activePeer);
       };
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) handleResumeSync();
-      });
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) handleResumeSync(); });
       window.addEventListener("online", handleResumeSync);
 
       window.__fbSaveProfile = (p) => {
+        myId = norm(p?.userId || localStorage.getItem("ai_msg_sender") || myId);
         if (!myId) return;
         update(ref(db, `users/${myId}`), { id: myId, name: p.name || "jann", lastSeen: Date.now() }).catch(() => {});
       };
 
       onValue(ref(db, "users"), (snap) => {
-        usersMap = snap.val() || {};
+        const raw = snap.val() || {};
+        const normalized = {};
+        Object.entries(raw).forEach(([k, v]) => {
+          const nk = norm(k);
+          normalized[k] = v;
+          if (nk) normalized[nk] = v;
+        });
+        usersMap = normalized;
         if (typeof window.__setFbUsersMap === "function") window.__setFbUsersMap(usersMap);
       });
 
@@ -1317,9 +1325,11 @@
       onValue(ref(db, "dms"), (snap) => {
         const allRooms = snap.val() || {};
         let contactsChanged = false;
+        const nextPreviews = {};
 
-        Object.entries(allRooms).forEach(([roomId, roomMsgs]) => {
-          const parts = roomId.split("__");
+        Object.entries(allRooms).forEach(([rawRoomId, roomMsgs]) => {
+          const roomId = String(rawRoomId || "").toLowerCase();
+          const parts = roomId.split("__").map(norm).filter(Boolean);
           if (!parts.includes(myId)) return;
           const peerId = parts.find(id => id !== myId);
           if (!peerId) return;
@@ -1328,39 +1338,37 @@
           if (!list.length) return;
 
           const last = list[list.length - 1];
+          const lastSender = norm(last.sender);
           const lastTs = Number(last.ts || 0);
           const previewText = typeof window.__getPreviewTextFromMsg === "function"
             ? window.__getPreviewTextFromMsg(last)
             : (last.text || "");
 
-          previewsMap[roomId] = { text: previewText, time: last.time || "", ts: lastTs };
+          nextPreviews[roomId] = { text: previewText, time: last.time || "", ts: lastTs };
 
           const lastRead = typeof window.__getRoomLastRead === "function" ? window.__getRoomLastRead(roomId) : 0;
-          const activePeer = typeof window.__getActivePeerId === "function" ? window.__getActivePeerId() : "";
+          const activePeer = typeof window.__getActivePeerId === "function" ? norm(window.__getActivePeerId()) : "";
           const isCurrentOpenRoom = activePeer && makeRoomId(myId, activePeer) === roomId;
-          const unread = isCurrentOpenRoom ? 0 : list.filter(m => m.sender !== myId && (m.ts || 0) > lastRead).length;
+          const unread = isCurrentOpenRoom ? 0 : list.filter(m => norm(m.sender) !== myId && (m.ts || 0) > lastRead).length;
           if (typeof window.__setRoomUnread === "function") window.__setRoomUnread(roomId, unread);
 
           const prevTs = lastSeenMsgTsByRoom[roomId] || 0;
-          if (initialDmsLoaded && last.sender !== myId && lastTs > prevTs) {
+          if (initialDmsLoaded && lastSender !== myId && lastTs > prevTs) {
             if (typeof window.__autoAddContactIfMissing === "function") {
               window.__autoAddContactIfMissing(peerId);
               contactsChanged = true;
             }
             if (!isCurrentOpenRoom && typeof window.__showDmNotification === "function") {
-              window.__showDmNotification(peerId, displayNameOf(last.sender), previewText);
+              window.__showDmNotification(peerId, displayNameOf(lastSender), previewText);
             }
           }
           lastSeenMsgTsByRoom[roomId] = Math.max(prevTs, lastTs);
         });
 
+        previewsMap = nextPreviews;
         initialDmsLoaded = true;
-        if (typeof window.__renderDmContacts === "function") {
-          window.__renderDmContacts(previewsMap);
-        }
-        if (contactsChanged && typeof window.__renderDmContacts === "function") {
-          window.__renderDmContacts(previewsMap);
-        }
+        if (typeof window.__renderDmContacts === "function") window.__renderDmContacts(previewsMap);
+        if (contactsChanged && typeof window.__renderDmContacts === "function") window.__renderDmContacts(previewsMap);
       }, (err) => {
         console.error("DM listener error:", err);
       });
@@ -1378,9 +1386,10 @@
           if (!msgs.length) {
             box.innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:12.5px;margin:auto;">এখনো কোনো মেসেজ নেই। প্রথম মেসেজ পাঠান!</div>';
           } else {
-            box.innerHTML = msgs.map(m =>
-              `<div class="msg-item ${m.sender === myId ? "outgoing" : "incoming"}"><div class="msg-meta">${escapeText(displayNameOf(m.sender))} • ${escapeText(m.time || "")}</div>${typeof window.__renderMessageBodyHtml === "function" ? window.__renderMessageBodyHtml(m) : escapeText(m.text || "")}</div>`
-            ).join("");
+            box.innerHTML = msgs.map(m => {
+              const isOut = norm(m.sender) === myId;
+              return `<div class="msg-item ${isOut ? "outgoing" : "incoming"}"><div class="msg-meta">${escapeText(displayNameOf(m.sender))} • ${escapeText(m.time || "")}</div>${typeof window.__renderMessageBodyHtml === "function" ? window.__renderMessageBodyHtml(m) : escapeText(m.text || "")}</div>`;
+            }).join("");
           }
           box.scrollTop = box.scrollHeight;
           const maxTs = msgs.length ? (msgs[msgs.length - 1].ts || Date.now()) : Date.now();
@@ -1424,7 +1433,8 @@
           .sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0))[0];
         if (!incoming) return;
 
-        const [roomId, data] = incoming;
+        const [rawRoomId, data] = incoming;
+        const roomId = String(rawRoomId || "").toLowerCase();
         activeCallRoomId = roomId;
         activeCallPeerId = norm(data.from);
         pendingOfferData = data;
@@ -1436,7 +1446,7 @@
         callOverlay.classList.add("show");
 
         if (unsubCallRoom) { unsubCallRoom(); unsubCallRoom = null; }
-        unsubCallRoom = onValue(ref(db, `calls/${roomId}`), async (cSnap) => {
+        unsubCallRoom = onValue(ref(db, `calls/${rawRoomId}`), async (cSnap) => {
           const val = cSnap.val();
           if (!val || val.status === "ended" || val.status === "cancelled") {
             await cleanupCall(db, false);
