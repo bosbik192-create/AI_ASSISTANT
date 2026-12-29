@@ -216,15 +216,64 @@
     .tg-time { font-size: 10.5px; color: #94a3b8; white-space: nowrap; }
     .unread-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: linear-gradient(135deg, #22c55e, #16a34a); color: #02120a; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
     .tg-preview { font-size: 12px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .msg-room-banner { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(11, 27, 54, 0.88); border: 1px solid rgba(0, 217, 255, 0.24); margin-bottom: 10px; }
-    .msg-box { flex: 1; min-height: 240px; max-height: 56vh; overflow-y: auto; background: radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.08), rgba(8, 17, 36, 0.94) 60%); border: 1px solid rgba(0, 217, 255, 0.24); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 8px; }
-    .msg-item { max-width: 84%; border-radius: 16px; padding: 9px 13px; font-size: 13px; line-height: 1.45; word-break: break-word; }
-    .msg-item.incoming { align-self: flex-start; background: rgba(18, 34, 62, 0.96); border: 1px solid rgba(0, 217, 255, 0.24); color: #e2e8f0; }
-    .msg-item.outgoing { align-self: flex-end; background: linear-gradient(135deg, #0ea5e9, #0284c7); color: #ffffff; }
-    .msg-meta { font-size: 10px; opacity: 0.8; margin-bottom: 3px; }
-    .msg-img { display: block; max-width: 220px; max-height: 220px; border-radius: 10px; object-fit: cover; margin-top: 4px; }
+
+    /* ================= TELEGRAM / MESSENGER PREMIUM WHITE CHAT BOX ================= */
+    .msg-room-banner {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px;
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.14);
+      margin-bottom: 10px; color: #0f172a;
+    }
+    .msg-room-banner .tg-name { color: #0f172a; }
+    .msg-room-banner .tg-preview { color: #64748b; }
+    .msg-call-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .msg-call-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
+      background: linear-gradient(135deg, #0088cc, #0284c7); color: #fff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.32); transition: transform 0.15s ease;
+    }
+    .msg-call-btn:active { transform: scale(0.92); }
+    .msg-call-btn.video { background: linear-gradient(135deg, #2563eb, #4f46e5); }
+    .msg-box {
+      flex: 1; min-height: 250px; max-height: 55vh; overflow-y: auto;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(14, 165, 233, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(99, 102, 241, 0.08), transparent 45%),
+        #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(2, 6, 23, 0.16);
+      border-radius: 20px; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px;
+    }
+    .msg-item { max-width: 82%; border-radius: 18px; padding: 9px 13px; font-size: 13.5px; line-height: 1.48; word-break: break-word; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07); }
+    .msg-item.incoming { align-self: flex-start; background: #f1f5f9; border: 1px solid #e2e8f0; color: #0f172a; border-bottom-left-radius: 5px; }
+    .msg-item.outgoing { align-self: flex-end; background: linear-gradient(135deg, #0088cc 0%, #0ea5e9 100%); color: #ffffff; border-bottom-right-radius: 5px; }
+    .msg-meta { font-size: 10px; opacity: 0.78; margin-bottom: 3px; }
+    .msg-img { display: block; max-width: 220px; max-height: 220px; border-radius: 12px; object-fit: cover; margin-top: 4px; }
     .msg-audio { width: 220px; max-width: 100%; height: 34px; margin-top: 4px; }
-    .msg-loc-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 5px; padding: 6px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.25); color: #7eeeff; text-decoration: none; font-size: 12px; font-weight: 600; border: 1px solid rgba(126, 238, 255, 0.35); }
+    .msg-loc-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 5px; padding: 6px 10px; border-radius: 10px; background: rgba(15, 23, 42, 0.14); color: inherit; text-decoration: none; font-size: 12px; font-weight: 600; }
+
+    /* ================= CALL OVERLAY ================= */
+    .call-overlay {
+      position: fixed; inset: 0; max-width: 430px; margin: 0 auto; z-index: 260;
+      background: radial-gradient(circle at 50% 25%, rgba(14, 165, 233, 0.28), rgba(2, 6, 23, 0.98) 65%);
+      backdrop-filter: blur(16px); display: none; flex-direction: column; justify-content: space-between; padding: 24px 18px 34px; color: #fff;
+    }
+    .call-overlay.show { display: flex; }
+    .call-header { text-align: center; }
+    .call-peer-name { font-size: 22px; font-weight: 700; margin-top: 10px; }
+    .call-status-txt { font-size: 13px; color: #7dd3fc; margin-top: 4px; }
+    .call-video-stage { position: relative; flex: 1; margin: 16px 0; border-radius: 22px; overflow: hidden; background: #091224; border: 1px solid rgba(125, 211, 252, 0.3); display: flex; align-items: center; justify-content: center; }
+    .call-video-stage video#remoteVideo { width: 100%; height: 100%; object-fit: cover; }
+    .call-video-stage video#localVideo { position: absolute; right: 12px; bottom: 12px; width: 104px; height: 142px; border-radius: 14px; object-fit: cover; border: 2px solid #38bdf8; background: #020617; }
+    .call-avatar-placeholder { width: 112px; height: 112px; border-radius: 50%; background: linear-gradient(135deg, #0088cc, #0284c7); display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 800; color: #fff; box-shadow: 0 0 32px rgba(14, 165, 233, 0.55); }
+    .call-controls { display: flex; justify-content: center; gap: 16px; }
+    .call-action-btn { width: 58px; height: 58px; border-radius: 50%; border: none; font-size: 22px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #fff; background: rgba(30, 41, 59, 0.92); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+    .call-action-btn.accept { background: #16a34a; }
+    .call-action-btn.hangup { background: #ef4444; }
+    .call-action-btn.muted { background: #f59e0b; color: #0f172a; }
+
     .msg-media-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
     .msg-tool-btn { height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(0, 217, 255, 0.38); background: rgba(15, 23, 42, 0.92); color: #7eeeff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
     .msg-tool-btn.recording { background: #ef4444; color: #fff; border-color: #fca5a5; animation: pulseRec 1s infinite; }
@@ -255,10 +304,10 @@
     body.light-mode .dock-btn.active { color: #ffffff; border-color: #0369a1; background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); }
     body.light-mode .modal, body.light-mode .chat-overlay { background: rgba(244, 249, 255, 0.98); color: #0f172a; }
     body.light-mode .modal-title, body.light-mode .msg-status { color: #0369a1; }
-    body.light-mode .setting-group, body.light-mode .msg-box, body.light-mode .tg-row, body.light-mode .chat-attach-bar, body.light-mode .msg-toolbar, body.light-mode .msg-room-banner, body.light-mode .msg-draft-preview { background: #ffffff; border-color: rgba(2, 132, 199, 0.25); color: #0f172a; }
+    body.light-mode .setting-group, body.light-mode .tg-row, body.light-mode .chat-attach-bar, body.light-mode .msg-toolbar, body.light-mode .msg-draft-preview { background: #ffffff; border-color: rgba(2, 132, 199, 0.25); color: #0f172a; }
     body.light-mode .tg-name { color: #0f172a; }
     body.light-mode .tg-preview, body.light-mode .tg-time, body.light-mode .setting-label { color: #475569; }
-    body.light-mode .msg-item.incoming, body.light-mode .bubble.ai { background: #e2e8f0; border-color: rgba(2, 132, 199, 0.22); color: #0f172a; }
+    body.light-mode .bubble.ai { background: #e2e8f0; border-color: rgba(2, 132, 199, 0.22); color: #0f172a; }
     body.light-mode .chip-btn, body.light-mode .live-btn:not(.primary):not(.danger):not(.active-live), body.light-mode .upload-photo-btn, body.light-mode .chat-voice-btn:not(.recording), body.light-mode .msg-tool-btn:not(.recording) { background: #ffffff; color: #0f172a; border-color: rgba(2, 132, 199, 0.35); }
     body.light-mode input, body.light-mode select { background: #ffffff !important; color: #0f172a !important; border-color: rgba(2, 132, 199, 0.35) !important; }
     body.light-mode .profile-input[readonly] { background: #e0f2fe !important; color: #0369a1 !important; }
@@ -423,6 +472,29 @@
     </div>
   </div>
 
+  <!-- WebRTC Call Overlay -->
+  <div class="call-overlay" id="callOverlay">
+    <div class="call-header">
+      <div style="font-size:11px;letter-spacing:1.2px;color:#38bdf8;font-weight:700;">TELEGRAM / P2P CALL</div>
+      <div class="call-peer-name" id="callPeerName">User</div>
+      <div class="call-status-txt" id="callStatusTxt">সংযোগ হচ্ছে...</div>
+    </div>
+    <div class="call-video-stage" id="callVideoStage">
+      <div class="call-avatar-placeholder" id="callAvatarPlaceholder">U</div>
+      <video id="remoteVideo" autoplay playsinline style="display:none;"></video>
+      <video id="localVideo" autoplay playsinline muted style="display:none;"></video>
+    </div>
+    <div class="call-controls" id="callIncomingControls" style="display:none;">
+      <button type="button" class="call-action-btn accept" id="acceptCallBtn" title="রিসিভ">📞</button>
+      <button type="button" class="call-action-btn hangup" id="rejectCallBtn" title="বাতিল">📵</button>
+    </div>
+    <div class="call-controls" id="callActiveControls">
+      <button type="button" class="call-action-btn" id="toggleMuteCallBtn" title="মিউট">🎙️</button>
+      <button type="button" class="call-action-btn" id="toggleCamCallBtn" title="ক্যামেরা">📹</button>
+      <button type="button" class="call-action-btn hangup" id="hangupCallBtn" title="কল কাটুন">📵</button>
+    </div>
+  </div>
+
   <!-- Screen Modal -->
   <div class="modal" id="screenModal">
     <div class="modal-header"><span class="modal-title">LIVE SCREEN & CAM</span><button type="button" class="neon-circle" id="closeScreenBtn" style="width:34px;height:34px;font-size:14px;">✕</button></div>
@@ -523,6 +595,10 @@
     const langModeEl = document.getElementById("langMode");
     const voicePauseBtn = document.getElementById("voicePauseBtn");
     const voiceResetBtn = document.getElementById("voiceResetBtn");
+
+    function normalizeUserId(rawId) {
+      return String(rawId || "").trim().replace(/[.#$/\[\]\s]/g, "_");
+    }
 
     // ================= IMAGE EDIT ENGINE (CANVAS + AI) =================
     let lastUploadedPhoto = null;
@@ -678,12 +754,7 @@
         .replace(/^(?:আমাকে|আমারে|মাস্টার)?\s*(?:একটু|দয়া করে)?\s*(?:মনে\s*(?:কইরা|করে|করিয়ে)?\s*(?:দিও|দিবেন|দিবা|দাও|রাখো)|রিমাইন্ডার\s*(?:দাও|সেট\s*করো)|অ্যালার্ম\s*(?:দাও|সেট\s*করো)|এলার্ম\s*(?:দাও|সেট\s*করো)|remind\s*me|set\s*(?:an?\s*)?(?:alarm|reminder))\s*/i, "")
         .replace(/\b(?:পরে|পর|এর\s*পর|later|in)\b/gi, " ")
         .replace(/\b(?:মনে\s*(?:কইরা|করে|করিয়ে)?\s*(?:দিও|দিবেন|দিবা|দাও|রাখো)|কইরা\s*দিও|করে\s*দিও|বলবা|বলিও|ডাইকো|ডাকবা|অ্যালার্ম\s*দিও|এলার্ম\s*দিও|remind\s*me)\b/gi, " ")
-        .replace(/\s+/g, " ")
-        .replace(/^[,.\-–:\s]+|[,.\-–:\s]+$/g, "")
-        .trim();
-
-      if (!task) return "";
-      if (/^(?:যামু|যাব|যাবো|করমু|করবো|খামু|খাবো)$/i.test(task)) return task;
+        .replace(/\s+/g, " ").replace(/^[,.\-–:\s]+|[,.\-–:\s]+$/g, "").trim();
       return task;
     }
 
@@ -702,10 +773,8 @@
       const text = bnDigitsToEn(original).toLowerCase().trim();
       if (!text) return null;
       if (/(সব এলার্ম|এলার্ম বন্ধ|অ্যালার্ম বন্ধ|রিমাইন্ডার বন্ধ|cancel alarm|stop alarm|clear alarm)/i.test(text)) return { action: "clear" };
-
       const hasTriggerWord = /(এলার্ম|অ্যালার্ম|alarm|রিমাইন্ডার|reminder|ঘুম|উঠ|ভাঙ্গা|ভাঙা|ডাক|wake|remind|মনে\s*(?:কইরা|করে|করিয়ে)|কইরা\s*দিও|করে\s*দিও)/i.test(text);
       const relMatch = original.match(/(?:([০-৯\d]+(?:\.\d+)?|এক|দুই|তিন|চার|পাঁচ|ছয়|সাত|আট|নয়|দশ|আধা|one|two|three|four|five|six|seven|eight|nine|ten|half))\s*(সেকেন্ড|sec|seconds?|মিনিট|min|mins|minutes?|ঘণ্টা|ঘন্টা|hour|hours|hr|hrs)/i);
-
       if (relMatch && (hasTriggerWord || /(পরে|পর|later|in\s)/i.test(text))) {
         const num = wordToNumber(relMatch[1]);
         const unit = relMatch[2].toLowerCase();
@@ -737,16 +806,12 @@
     }
 
     function requestNotificationPermissionIfNeeded() {
-      if ("Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission().catch(() => {});
-      }
+      if ("Notification" in window && Notification.permission === "default") { Notification.requestPermission().catch(() => {}); }
     }
-
     function showSystemReminderNotification(alarm) {
       if (!("Notification" in window) || Notification.permission !== "granted") return;
       try { new Notification("AI_ASSISTANT রিমাইন্ডার", { body: buildReminderSpokenMessage(alarm.task) }); } catch (_) {}
     }
-
     function stopRingingAlarm() {
       ringingAlarm = null;
       if (alarmLoopTimer) { clearInterval(alarmLoopTimer); alarmLoopTimer = null; }
@@ -763,7 +828,6 @@
       saveAlarms();
       speak("৫ মিনিট পর আবার মনে করিয়ে দেবো মাস্টার।", { resumeAfter: shouldListen, lang: "bn" });
     };
-
     function triggerAlarm(alarm) {
       ringingAlarm = alarm;
       const spoken = buildReminderSpokenMessage(alarm.task);
@@ -776,7 +840,6 @@
       if (alarmLoopTimer) clearInterval(alarmLoopTimer);
       alarmLoopTimer = setInterval(fireOnce, 5200);
     }
-
     function renderAlarmStrip() {
       if (!activeAlarms.length) { alarmStrip.classList.remove("show"); alarmStrip.innerHTML = ""; return; }
       const now = Date.now();
@@ -790,14 +853,12 @@
       }).join("");
       alarmStrip.querySelectorAll("[data-aid]").forEach(btn => { btn.onclick = () => { activeAlarms = activeAlarms.filter(x => x.id !== btn.dataset.aid); saveAlarms(); }; });
     }
-
     setInterval(() => {
       const now = Date.now(); let changed = false; const due = [];
       activeAlarms = activeAlarms.filter(a => { if (now >= a.targetTs) { due.push(a); changed = true; return false; } return true; });
       if (changed) saveAlarms(); else renderAlarmStrip();
       if (due.length && !ringingAlarm) triggerAlarm(due[0]);
     }, 1000);
-
     function tryHandleAlarmCommand(text, showInChat = false) {
       const parsed = parseAlarmCommand(text);
       if (!parsed) return false;
@@ -812,9 +873,7 @@
         requestNotificationPermissionIfNeeded();
         activeAlarms.push({ id: "alm_" + Date.now(), targetTs: parsed.targetTs, label: parsed.label, task: parsed.task });
         saveAlarms();
-        const reply = parsed.task
-          ? `ঠিক আছে মাস্টার, ${parsed.label} পর "${parsed.task}"-এর কথা মনে করিয়ে দেবো।`
-          : `ঠিক আছে মাস্টার, ${parsed.label} পর অ্যালার্ম সেট করেছি।`;
+        const reply = parsed.task ? `ঠিক আছে মাস্টার, ${parsed.label} পর "${parsed.task}"-এর কথা মনে করিয়ে দেবো।` : `ঠিক আছে মাস্টার, ${parsed.label} পর অ্যালার্ম সেট করেছি।`;
         if (showInChat) { addBubble(text, "user"); chatHistory.push({ role: "user", text }); addBubble(reply, "ai"); chatHistory.push({ role: "model", text: reply }); }
         speak(reply, { resumeAfter: shouldListen, lang: "bn" });
         return true;
@@ -857,7 +916,8 @@
     voicePauseBtn.onclick = () => { if (!("speechSynthesis" in window)) return; if (window.speechSynthesis.speaking) { if (window.speechSynthesis.paused) { window.speechSynthesis.resume(); voicePauseBtn.textContent = "⏸️"; } else { window.speechSynthesis.pause(); voicePauseBtn.textContent = "▶️"; } } };
     voiceResetBtn.onclick = () => { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); isSpeaking = false; isThinking = false; voicePauseBtn.textContent = "⏸️"; shouldListen = true; setState("listening", "LISTENING...", "Voice reset"); scheduleRestart(200); };
 
-    const MY_USER_ID = localStorage.getItem("ai_msg_sender") || ("User_" + Math.floor(1000 + Math.random() * 9000));
+    const rawSavedId = localStorage.getItem("ai_msg_sender") || ("User_" + Math.floor(1000 + Math.random() * 9000));
+    const MY_USER_ID = normalizeUserId(rawSavedId) || ("User_" + Math.floor(1000 + Math.random() * 9000));
     localStorage.setItem("ai_msg_sender", MY_USER_ID);
     msgMyIdLabel.textContent = "আপনার ID: " + MY_USER_ID;
 
@@ -868,10 +928,10 @@
     let fbUsersMap = {};
     window.__setFbUsersMap = (map) => { fbUsersMap = map || {}; if (activePeerId) renderRoomBanner(activePeerId); renderContactList(window.__lastDmPreviews || {}); };
     function getUserDisplayName(userId) { const u = fbUsersMap[userId]; const name = (u && u.name ? String(u.name).trim() : "") || (userId === MY_USER_ID ? (userProfile.name || "").trim() : ""); return name || userId; }
-    function getUserPhoto(userId) { const u = fbUsersMap[userId]; if (u && u.photo) return u.photo; if (userId === MY_USER_ID && userProfile.photo) return userProfile.photo; return ""; }
+    function getUserPhoto(userId) { const u = fbUsersMap[userId]; if (u && u.photo && isSafeDataUrl(u.photo, "data:image/")) return u.photo; if (userId === MY_USER_ID && userProfile.photo && isSafeDataUrl(userProfile.photo, "data:image/")) return userProfile.photo; return ""; }
     function isUserOnline(userId) { return Date.now() - (fbUsersMap[userId]?.lastSeen || 0) < 120000; }
     function escapeHtml(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-    function isSafeDataUrl(url, prefix) { return typeof url === "string" && url.startsWith(prefix) && url.length < 450000; }
+    function isSafeDataUrl(url, prefix) { return typeof url === "string" && url.startsWith(prefix) && url.length < 650000; }
 
     function renderProfileUI() { profileUserIdInput.value = MY_USER_ID; profileNameInput.value = userProfile.name || ""; profileDobInput.value = userProfile.dob || ""; profileGenderInput.value = userProfile.gender || ""; if (userProfile.photo) { profileAvatarPreview.innerHTML = `<img src="${userProfile.photo}" alt="" />`; topMascotAvatar.innerHTML = `<img src="${userProfile.photo}" alt="" style="width:100%;height:100%;object-fit:cover;" />`; } else { profileAvatarPreview.textContent = "👤"; topMascotAvatar.textContent = "🐶"; } updateClock(); }
     profilePhotoInput.addEventListener("change", async (e) => { const file = e.target.files?.[0]; if (!file) return; const c = await compressImageFile(file, 160, 0.72); userProfile.photo = c.dataUrl; profileAvatarPreview.innerHTML = `<img src="${userProfile.photo}" alt="" />`; });
@@ -882,7 +942,7 @@
     profileForm.addEventListener("submit", (e) => { e.preventDefault(); userProfile.userId = MY_USER_ID; userProfile.name = (profileNameInput.value || "").trim() || "jann"; userProfile.dob = profileDobInput.value || ""; userProfile.gender = profileGenderInput.value || ""; localStorage.setItem(PROFILE_KEY, JSON.stringify(userProfile)); renderProfileUI(); if (typeof window.__fbSaveProfile === "function") window.__fbSaveProfile(userProfile); profileSaveMsg.textContent = "প্রোফাইল সেভ হয়েছে!"; });
 
     const DM_CONTACTS_KEY = "ai_dm_contacts_v1", DM_FALLBACK_KEY = "ai_dm_fallback_v1", DM_READ_KEY = "ai_dm_last_read_v1";
-    let dmContacts = JSON.parse(localStorage.getItem(DM_CONTACTS_KEY) || "[]"), dmFallback = JSON.parse(localStorage.getItem(DM_FALLBACK_KEY) || "{}"), dmLastRead = JSON.parse(localStorage.getItem(DM_READ_KEY) || "{}"), dmUnreadCounts = {}, toastTimer = null, activePeerId = "";
+    let dmContacts = JSON.parse(localStorage.getItem(DM_CONTACTS_KEY) || "[]").map(normalizeUserId).filter(Boolean), dmFallback = JSON.parse(localStorage.getItem(DM_FALLBACK_KEY) || "{}"), dmLastRead = JSON.parse(localStorage.getItem(DM_READ_KEY) || "{}"), dmUnreadCounts = {}, toastTimer = null, activePeerId = "";
     let dmDraftPhoto = "", dmDraftAudio = "", mediaRecorder = null, audioChunks = [], isRecordingAudio = false;
     const msgDraftPreview = document.getElementById("msgDraftPreview"), msgDraftThumb = document.getElementById("msgDraftThumb"), msgDraftLabel = document.getElementById("msgDraftLabel"), msgRecordAudioBtn = document.getElementById("msgRecordAudioBtn");
     function updateDmDraftPreview() { if (dmDraftPhoto) { msgDraftThumb.src = dmDraftPhoto; msgDraftThumb.style.display = "block"; msgDraftLabel.textContent = "📷 ছবি সংযুক্ত"; msgDraftPreview.classList.add("show"); } else if (dmDraftAudio) { msgDraftThumb.style.display = "none"; msgDraftLabel.textContent = "🎤 ভয়েস প্রস্তুত"; msgDraftPreview.classList.add("show"); } else { msgDraftPreview.classList.remove("show"); } }
@@ -895,19 +955,57 @@
     window.__markRoomAsRead = markRoomAsRead; window.__getRoomLastRead = (r) => dmLastRead[r] || 0; window.__setRoomUnread = (r, c) => { dmUnreadCounts[r] = c; updateDockUnreadBadge(); }; window.__getActivePeerId = () => activePeerId;
     function updateDockUnreadBadge() { const badge = document.getElementById("dockMsgBadge"); if (!badge) return; const total = Object.values(dmUnreadCounts).reduce((s, n) => s + (Number(n) || 0), 0); badge.textContent = total > 99 ? "99+" : String(total); badge.classList.toggle("show", total > 0); }
     window.__showDmNotification = (peerId, senderName, text) => { const toast = document.getElementById("dmToast"); document.getElementById("dmToastAvatar").textContent = (senderName || "U").slice(0, 2).toUpperCase(); document.getElementById("dmToastTitle").textContent = senderName || peerId; document.getElementById("dmToastText").textContent = text || "নতুন মেসেজ"; toast.classList.add("show"); toast.onclick = () => { toast.classList.remove("show"); messengerModal.classList.add("open"); if (typeof window.__fbOpenDm === "function") window.__fbOpenDm(peerId); }; clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 4200); };
-    const makeDmRoomId = (a, b) => [String(a || ""), String(b || "")].sort().join("__");
+    const makeDmRoomId = (a, b) => [normalizeUserId(a), normalizeUserId(b)].sort().join("__");
     function renderMessageBodyHtml(m) { let html = ""; if (m.text) html += `<div>${escapeHtml(m.text)}</div>`; if (m.image && isSafeDataUrl(m.image, "data:image/")) html += `<img class="msg-img" src="${m.image}" alt="" />`; if (m.audio && isSafeDataUrl(m.audio, "data:audio/")) html += `<audio class="msg-audio" controls preload="none" src="${m.audio}"></audio>`; if (m.type === "location") html += `<a class="msg-loc-link" href="https://www.google.com/maps?q=${m.lat},${m.lng}" target="_blank" rel="noopener noreferrer">🗺️ ম্যাপে দেখুন</a>`; return html; }
     function getPreviewTextFromMsg(m) { if (!m) return "মেসেজ দিতে ট্যাপ করুন"; if (m.audio) return "🎤 ভয়েস"; if (m.image) return "📷 ছবি"; if (m.type === "location") return "📍 লোকেশন"; return m.text || ""; }
-    function renderRoomBanner(peerId) { const displayName = getUserDisplayName(peerId), photo = getUserPhoto(peerId), online = isUserOnline(peerId); msgHeaderTitle.textContent = displayName; msgRoomBanner.innerHTML = `<div class="tg-avatar-wrap"><div class="tg-avatar">${photo ? `<img src="${escapeHtml(photo)}" alt="" />` : escapeHtml(displayName.slice(0, 2).toUpperCase())}</div>${online ? '<span class="online-dot"></span>' : ""}</div><div class="tg-meta"><div class="tg-name">${escapeHtml(displayName)}</div><div class="tg-preview">${escapeHtml(peerId)}</div></div>`; }
+
+    function renderRoomBanner(peerId) {
+      const displayName = getUserDisplayName(peerId), photo = getUserPhoto(peerId), online = isUserOnline(peerId);
+      msgHeaderTitle.textContent = displayName;
+      msgRoomBanner.innerHTML = `
+        <div class="tg-avatar-wrap">
+          <div class="tg-avatar">${photo ? `<img src="${escapeHtml(photo)}" alt="" />` : escapeHtml(displayName.slice(0, 2).toUpperCase())}</div>
+          ${online ? '<span class="online-dot"></span>' : ""}
+        </div>
+        <div class="tg-meta">
+          <div class="tg-name">${escapeHtml(displayName)}</div>
+          <div class="tg-preview">${online ? "অনলাইন • " : ""}${escapeHtml(peerId)}</div>
+        </div>
+        <div class="msg-call-actions">
+          <button type="button" class="msg-call-btn" id="startAudioCallBtn" title="অডিও কল">📞</button>
+          <button type="button" class="msg-call-btn video" id="startVideoCallBtn" title="ভিডিও কল">📹</button>
+        </div>
+      `;
+      document.getElementById("startAudioCallBtn").onclick = () => { if (typeof window.__fbStartCall === "function") window.__fbStartCall(peerId, "audio"); };
+      document.getElementById("startVideoCallBtn").onclick = () => { if (typeof window.__fbStartCall === "function") window.__fbStartCall(peerId, "video"); };
+    }
+
     function showMessengerListView() { activePeerId = ""; clearDmDraft(); msgListView.style.display = "flex"; msgRoomView.style.display = "none"; msgBackBtn.style.display = "none"; msgHeaderTitle.textContent = "ম্যাসেঞ্জার"; }
-    function showMessengerRoomView(peerId) { activePeerId = peerId; msgListView.style.display = "none"; msgRoomView.style.display = "flex"; msgBackBtn.style.display = "flex"; renderRoomBanner(peerId); }
+    function showMessengerRoomView(peerId) { activePeerId = normalizeUserId(peerId); msgListView.style.display = "none"; msgRoomView.style.display = "flex"; msgBackBtn.style.display = "flex"; renderRoomBanner(activePeerId); }
     window.__showMessengerRoomView = showMessengerRoomView; window.__renderMessageBodyHtml = renderMessageBodyHtml; window.__getPreviewTextFromMsg = getPreviewTextFromMsg;
+    window.__autoAddContactIfMissing = (peerId) => {
+      const clean = normalizeUserId(peerId);
+      if (!clean || clean === MY_USER_ID) return;
+      dmContacts = JSON.parse(localStorage.getItem(DM_CONTACTS_KEY) || "[]").map(normalizeUserId).filter(Boolean);
+      if (!dmContacts.includes(clean)) { dmContacts.unshift(clean); localStorage.setItem(DM_CONTACTS_KEY, JSON.stringify(dmContacts)); }
+    };
+
     msgSearchInput.addEventListener("input", () => { const q = (msgSearchInput.value || "").trim().toLowerCase(); document.querySelectorAll("#msgContactList .tg-row").forEach(row => { row.style.display = !q || (row.dataset.search || "").includes(q) ? "flex" : "none"; }); });
     msgBackBtn.onclick = showMessengerListView;
-    function renderContactList(previews = {}) { window.__lastDmPreviews = previews; dmContacts = JSON.parse(localStorage.getItem(DM_CONTACTS_KEY) || "[]"); const listEl = document.getElementById("msgContactList"); if (!dmContacts.length) { listEl.innerHTML = '<div style="color:#94a3b8;font-size:13px;padding:16px;text-align:center;">কোনো কন্ট্যাক্ট নেই।</div>'; return; } listEl.innerHTML = dmContacts.map(peerId => { const roomId = makeDmRoomId(MY_USER_ID, peerId), last = previews[roomId] || { text: "মেসেজ দিতে ট্যাপ করুন", time: "" }, displayName = getUserDisplayName(peerId), photo = getUserPhoto(peerId), unread = dmUnreadCounts[roomId] || 0; return `<div class="tg-row" data-peer="${escapeHtml(peerId)}" data-search="${escapeHtml((displayName + " " + peerId).toLowerCase())}"><div class="tg-avatar-wrap"><div class="tg-avatar">${photo ? `<img src="${escapeHtml(photo)}" alt="" />` : escapeHtml(displayName.slice(0, 2).toUpperCase())}</div></div><div class="tg-meta"><div class="tg-top"><span class="tg-name">${escapeHtml(displayName)}</span><div class="tg-right"><span class="tg-time">${escapeHtml(last.time || "")}</span>${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ""}</div></div><div class="tg-preview">${escapeHtml(last.text || "")}</div></div></div>`; }).join(""); listEl.querySelectorAll(".tg-row").forEach(row => { row.onclick = () => { if (typeof window.__fbOpenDm === "function") window.__fbOpenDm(row.dataset.peer); }; }); }
+    function renderContactList(previews = {}) {
+      window.__lastDmPreviews = previews;
+      dmContacts = JSON.parse(localStorage.getItem(DM_CONTACTS_KEY) || "[]").map(normalizeUserId).filter(Boolean);
+      const listEl = document.getElementById("msgContactList");
+      if (!dmContacts.length) { listEl.innerHTML = '<div style="color:#94a3b8;font-size:13px;padding:16px;text-align:center;">কোনো কন্ট্যাক্ট নেই।</div>'; return; }
+      listEl.innerHTML = dmContacts.map(peerId => {
+        const roomId = makeDmRoomId(MY_USER_ID, peerId), last = previews[roomId] || { text: "মেসেজ দিতে ট্যাপ করুন", time: "" }, displayName = getUserDisplayName(peerId), photo = getUserPhoto(peerId), unread = dmUnreadCounts[roomId] || 0;
+        return `<div class="tg-row" data-peer="${escapeHtml(peerId)}" data-search="${escapeHtml((displayName + " " + peerId).toLowerCase())}"><div class="tg-avatar-wrap"><div class="tg-avatar">${photo ? `<img src="${escapeHtml(photo)}" alt="" />` : escapeHtml(displayName.slice(0, 2).toUpperCase())}</div>${isUserOnline(peerId) ? '<span class="online-dot"></span>' : ""}</div><div class="tg-meta"><div class="tg-top"><span class="tg-name">${escapeHtml(displayName)}</span><div class="tg-right"><span class="tg-time">${escapeHtml(last.time || "")}</span>${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ""}</div></div><div class="tg-preview">${escapeHtml(last.text || "")}</div></div></div>`;
+      }).join("");
+      listEl.querySelectorAll(".tg-row").forEach(row => { row.onclick = () => { if (typeof window.__fbOpenDm === "function") window.__fbOpenDm(row.dataset.peer); }; });
+    }
     window.__renderDmContacts = renderContactList;
     function pushFallbackDm(peerId, extra) { const roomId = makeDmRoomId(MY_USER_ID, peerId); if (!dmFallback[roomId]) dmFallback[roomId] = []; dmFallback[roomId].push({ sender: MY_USER_ID, time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }), ts: Date.now(), ...extra }); localStorage.setItem(DM_FALLBACK_KEY, JSON.stringify(dmFallback)); renderContactList(); }
-    function addContact(rawId) { const clean = String(rawId || "").trim().replace(/[.#$/\[\]\s]/g, "_"); if (!clean || clean === MY_USER_ID) return; if (!dmContacts.includes(clean)) { dmContacts.unshift(clean); localStorage.setItem(DM_CONTACTS_KEY, JSON.stringify(dmContacts)); } renderContactList(window.__lastDmPreviews || {}); if (typeof window.__fbOpenDm === "function") window.__fbOpenDm(clean); }
+    function addContact(rawId) { const clean = normalizeUserId(rawId); if (!clean || clean === MY_USER_ID) return; if (!dmContacts.includes(clean)) { dmContacts.unshift(clean); localStorage.setItem(DM_CONTACTS_KEY, JSON.stringify(dmContacts)); } renderContactList(window.__lastDmPreviews || {}); if (typeof window.__fbOpenDm === "function") window.__fbOpenDm(clean); }
     document.getElementById("addContactBtn").onclick = () => { const inp = document.getElementById("addContactInput"); addContact(inp.value); inp.value = ""; };
     document.getElementById("msgForm").onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById("msgInput"), text = inp.value.trim(); if (!text && !dmDraftPhoto && !dmDraftAudio) return; const payload = { text, image: dmDraftPhoto, audio: dmDraftAudio }; if (typeof window.__fbSendDm === "function") window.__fbSendDm(activePeerId, payload); else pushFallbackDm(activePeerId, payload); inp.value = ""; clearDmDraft(); };
 
@@ -1031,10 +1129,10 @@
     });
   </script>
 
-  <!-- Firebase Realtime Database Direct Messages (1-to-1) -->
+  <!-- Firebase Realtime Database Direct Messages (1-to-1) + WebRTC Call Signaling -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, update, push, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, update, push, set, onValue, onChildAdded, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCFxoHsHcgg3342p1p0fYNoHCfX3jsiycA",
@@ -1047,33 +1145,271 @@
       measurementId: "G-6GSW2Q7XLB"
     };
 
-    const myId = localStorage.getItem("ai_msg_sender");
-    let usersMap = {}, unsubRoom = null;
-    const makeRoomId = (a, b) => [String(a || ""), String(b || "")].sort().join("__");
+    const RTC_CONFIG = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] };
+    const myId = String(localStorage.getItem("ai_msg_sender") || "").trim().replace(/[.#$/\[\]\s]/g, "_");
+    let usersMap = {}, unsubRoom = null, lastSeenMsgTsByRoom = {};
+    const norm = (u) => String(u || "").trim().replace(/[.#$/\[\]\s]/g, "_");
+    const makeRoomId = (a, b) => [norm(a), norm(b)].sort().join("__");
     const escapeText = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const displayNameOf = (uid) => (usersMap[uid]?.name && String(usersMap[uid].name).trim()) || uid;
+
+    // Call state
+    const callOverlay = document.getElementById("callOverlay");
+    const callPeerNameEl = document.getElementById("callPeerName");
+    const callStatusTxt = document.getElementById("callStatusTxt");
+    const callAvatarPlaceholder = document.getElementById("callAvatarPlaceholder");
+    const localVideoEl = document.getElementById("localVideo");
+    const remoteVideoEl = document.getElementById("remoteVideo");
+    const callIncomingControls = document.getElementById("callIncomingControls");
+    const callActiveControls = document.getElementById("callActiveControls");
+    const toggleMuteCallBtn = document.getElementById("toggleMuteCallBtn");
+    const toggleCamCallBtn = document.getElementById("toggleCamCallBtn");
+
+    let pc = null, localStream = null, activeCallRoomId = "", activeCallPeerId = "", pendingOfferData = null, unsubCallRoom = null, unsubCandidates = null, isAudioMuted = false, isCamOff = false;
+
+    function resetCallUi() {
+      callOverlay.classList.remove("show");
+      callIncomingControls.style.display = "none";
+      callActiveControls.style.display = "flex";
+      localVideoEl.style.display = "none";
+      remoteVideoEl.style.display = "none";
+      callAvatarPlaceholder.style.display = "flex";
+      localVideoEl.srcObject = null;
+      remoteVideoEl.srcObject = null;
+      isAudioMuted = false; isCamOff = false;
+      toggleMuteCallBtn.classList.remove("muted"); toggleCamCallBtn.classList.remove("muted");
+    }
+
+    async function cleanupCall(db, notifyRemote = false) {
+      if (notifyRemote && activeCallRoomId) {
+        await set(ref(db, `calls/${activeCallRoomId}`), { status: "ended", updatedAt: Date.now() }).catch(() => {});
+      }
+      if (unsubCallRoom) { unsubCallRoom(); unsubCallRoom = null; }
+      if (unsubCandidates) { unsubCandidates(); unsubCandidates = null; }
+      if (pc) { try { pc.close(); } catch (_) {} pc = null; }
+      if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+      activeCallRoomId = ""; activeCallPeerId = ""; pendingOfferData = null;
+      resetCallUi();
+    }
+
+    function setupPeerConnection(db, roomId, callType) {
+      pc = new RTCPeerConnection(RTC_CONFIG);
+      pc.onicecandidate = (ev) => {
+        if (ev.candidate) {
+          push(ref(db, `calls/${roomId}/candidates/${myId}`), ev.candidate.toJSON()).catch(() => {});
+        }
+      };
+      pc.ontrack = (ev) => {
+        remoteVideoEl.srcObject = ev.streams[0];
+        remoteVideoEl.style.display = callType === "video" ? "block" : "none";
+        if (callType === "video") callAvatarPlaceholder.style.display = "none";
+        callStatusTxt.textContent = "কল সংযুক্ত হয়েছে";
+      };
+      const remoteSender = roomId.split("__").find(id => id !== myId) || "";
+      if (remoteSender) {
+        const candRef = ref(db, `calls/${roomId}/candidates/${remoteSender}`);
+        const seenCand = new Set();
+        unsubCandidates = onChildAdded(candRef, async (snap) => {
+          const val = snap.val();
+          if (!val || seenCand.has(snap.key) || !pc) return;
+          seenCand.add(snap.key);
+          try { await pc.addIceCandidate(new RTCIceCandidate(val)); } catch (_) {}
+        });
+      }
+    }
 
     try {
       const app = initializeApp(FIREBASE_CONFIG);
       const db = getDatabase(app);
       const savedProfile = JSON.parse(localStorage.getItem("ai_user_profile_v1") || "{}");
       update(ref(db, `users/${myId}`), { id: myId, name: savedProfile.name || "jann", lastSeen: Date.now() }).catch(() => {});
+      setInterval(() => update(ref(db, `users/${myId}`), { lastSeen: Date.now() }).catch(() => {}), 45000);
+
       window.__fbSaveProfile = (p) => update(ref(db, `users/${myId}`), { id: myId, name: p.name || "jann", lastSeen: Date.now() }).catch(() => {});
       onValue(ref(db, "users"), (snap) => { usersMap = snap.val() || {}; if (typeof window.__setFbUsersMap === "function") window.__setFbUsersMap(usersMap); });
+
+      // Global DMs listener for previews, auto-contacts, unread badge & toast
+      const previewsMap = {};
+      let initialDmsLoaded = false;
+      onValue(ref(db, "dms"), (snap) => {
+        const allRooms = snap.val() || {};
+        Object.entries(allRooms).forEach(([roomId, roomMsgs]) => {
+          const parts = roomId.split("__");
+          if (!parts.includes(myId)) return;
+          const peerId = parts.find(id => id !== myId);
+          const list = Object.values(roomMsgs || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+          if (!list.length) return;
+          const last = list[list.length - 1];
+          previewsMap[roomId] = {
+            text: typeof window.__getPreviewTextFromMsg === "function" ? window.__getPreviewTextFromMsg(last) : (last.text || ""),
+            time: last.time || ""
+          };
+          const lastRead = typeof window.__getRoomLastRead === "function" ? window.__getRoomLastRead(roomId) : 0;
+          const activePeer = typeof window.__getActivePeerId === "function" ? window.__getActivePeerId() : "";
+          const isCurrentOpenRoom = activePeer && makeRoomId(myId, activePeer) === roomId;
+          const unread = isCurrentOpenRoom ? 0 : list.filter(m => m.sender !== myId && (m.ts || 0) > lastRead).length;
+          if (typeof window.__setRoomUnread === "function") window.__setRoomUnread(roomId, unread);
+
+          const prevTs = lastSeenMsgTsByRoom[roomId] || 0;
+          if (initialDmsLoaded && last.sender !== myId && (last.ts || 0) > prevTs && !isCurrentOpenRoom) {
+            if (typeof window.__autoAddContactIfMissing === "function") window.__autoAddContactIfMissing(peerId);
+            if (typeof window.__showDmNotification === "function") {
+              window.__showDmNotification(peerId, displayNameOf(last.sender), previewsMap[roomId].text);
+            }
+          }
+          lastSeenMsgTsByRoom[roomId] = Math.max(prevTs, last.ts || 0);
+        });
+        initialDmsLoaded = true;
+        if (typeof window.__renderDmContacts === "function") window.__renderDmContacts(previewsMap);
+      });
+
       window.__fbOpenDm = (peerId) => {
-        if (typeof window.__showMessengerRoomView === "function") window.__showMessengerRoomView(peerId);
-        const roomId = makeRoomId(myId, peerId);
+        const cleanPeer = norm(peerId);
+        if (typeof window.__showMessengerRoomView === "function") window.__showMessengerRoomView(cleanPeer);
+        const roomId = makeRoomId(myId, cleanPeer);
         if (unsubRoom) unsubRoom();
         unsubRoom = onValue(ref(db, `dms/${roomId}`), (snap) => {
           const msgs = Object.values(snap.val() || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
           const box = document.getElementById("msgBox");
-          box.innerHTML = msgs.map(m => `<div class="msg-item ${m.sender === myId ? "outgoing" : "incoming"}"><div class="msg-meta">${escapeText(displayNameOf(m.sender))} • ${escapeText(m.time || "")}</div>${typeof window.__renderMessageBodyHtml === "function" ? window.__renderMessageBodyHtml(m) : escapeText(m.text || "")}</div>`).join("");
+          if (!msgs.length) {
+            box.innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:12.5px;margin:auto;">এখনো কোনো মেসেজ নেই। প্রথম মেসেজ পাঠান!</div>';
+          } else {
+            box.innerHTML = msgs.map(m => `<div class="msg-item ${m.sender === myId ? "outgoing" : "incoming"}"><div class="msg-meta">${escapeText(displayNameOf(m.sender))} • ${escapeText(m.time || "")}</div>${typeof window.__renderMessageBodyHtml === "function" ? window.__renderMessageBodyHtml(m) : escapeText(m.text || "")}</div>`).join("");
+          }
           box.scrollTop = box.scrollHeight;
+          const maxTs = msgs.length ? (msgs[msgs.length - 1].ts || Date.now()) : Date.now();
+          if (typeof window.__markRoomAsRead === "function") window.__markRoomAsRead(roomId, maxTs);
         });
       };
+
       window.__fbSendDm = async (peerId, payload) => {
-        const roomId = makeRoomId(myId, peerId);
-        await push(ref(db, `dms/${roomId}`), { sender: myId, to: peerId, text: payload.text || "", image: payload.image || "", audio: payload.audio || "", type: payload.type || "text", lat: payload.lat ?? null, lng: payload.lng ?? null, time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }), ts: Date.now() });
+        const cleanPeer = norm(peerId);
+        const roomId = makeRoomId(myId, cleanPeer);
+        const ts = Date.now();
+        await push(ref(db, `dms/${roomId}`), {
+          sender: myId, to: cleanPeer, text: payload.text || "", image: payload.image || "", audio: payload.audio || "",
+          type: payload.type || "text", lat: payload.lat ?? null, lng: payload.lng ?? null,
+          time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }), ts
+        });
+        if (typeof window.__markRoomAsRead === "function") window.__markRoomAsRead(roomId, ts);
+      };
+
+      // Global incoming call listener
+      onValue(ref(db, "calls"), (snap) => {
+        const calls = snap.val() || {};
+        if (activeCallRoomId) return;
+        for (const [roomId, data] of Object.entries(calls)) {
+          if (!data || data.status !== "ringing") continue;
+          if (data.to === myId && data.offer && data.from !== myId) {
+            activeCallRoomId = roomId;
+            activeCallPeerId = data.from;
+            pendingOfferData = data;
+            callPeerNameEl.textContent = displayNameOf(data.from);
+            callAvatarPlaceholder.textContent = displayNameOf(data.from).slice(0, 2).toUpperCase();
+            callStatusTxt.textContent = data.callType === "video" ? "ইনকামিং ভিডিও কল..." : "ইনকামিং অডিও কল...";
+            callIncomingControls.style.display = "flex";
+            callActiveControls.style.display = "none";
+            callOverlay.classList.add("show");
+            break;
+          }
+        }
+      });
+
+      window.__fbStartCall = async (peerId, callType = "audio") => {
+        const cleanPeer = norm(peerId);
+        const roomId = makeRoomId(myId, cleanPeer);
+        activeCallRoomId = roomId; activeCallPeerId = cleanPeer;
+        callPeerNameEl.textContent = displayNameOf(cleanPeer);
+        callAvatarPlaceholder.textContent = displayNameOf(cleanPeer).slice(0, 2).toUpperCase();
+        callStatusTxt.textContent = callType === "video" ? "ভিডিও কল হচ্ছে..." : "অডিও কল হচ্ছে...";
+        callIncomingControls.style.display = "none";
+        callActiveControls.style.display = "flex";
+        callOverlay.classList.add("show");
+
+        try {
+          localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: callType === "video" });
+          if (callType === "video") {
+            localVideoEl.srcObject = localStream;
+            localVideoEl.style.display = "block";
+            callAvatarPlaceholder.style.display = "none";
+          }
+          setupPeerConnection(db, roomId, callType);
+          localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+          const offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          await set(ref(db, `calls/${roomId}`), { from: myId, to: cleanPeer, callType, status: "ringing", offer: { type: offer.type, sdp: offer.sdp }, updatedAt: Date.now() });
+
+          unsubCallRoom = onValue(ref(db, `calls/${roomId}`), async (snap) => {
+            const val = snap.val();
+            if (!val) return;
+            if (val.status === "ended" || val.status === "rejected") {
+              await cleanupCall(db, false);
+              return;
+            }
+            if (val.answer && pc && !pc.currentRemoteDescription) {
+              await pc.setRemoteDescription(new RTCSessionDescription(val.answer));
+              callStatusTxt.textContent = "কল সংযুক্ত হয়েছে";
+            }
+          });
+        } catch (err) {
+          callStatusTxt.textContent = "মাইক/ক্যামেরা পারমিশন পাওয়া যায়নি";
+          setTimeout(() => cleanupCall(db, true), 1800);
+        }
+      };
+
+      document.getElementById("acceptCallBtn").onclick = async () => {
+        if (!pendingOfferData || !activeCallRoomId) return;
+        const callType = pendingOfferData.callType || "audio";
+        callIncomingControls.style.display = "none";
+        callActiveControls.style.display = "flex";
+        callStatusTxt.textContent = "সংযোগ হচ্ছে...";
+        try {
+          localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: callType === "video" });
+          if (callType === "video") {
+            localVideoEl.srcObject = localStream;
+            localVideoEl.style.display = "block";
+            callAvatarPlaceholder.style.display = "none";
+          }
+          setupPeerConnection(db, activeCallRoomId, callType);
+          localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+          await pc.setRemoteDescription(new RTCSessionDescription(pendingOfferData.offer));
+          const answer = await pc.createAnswer();
+          await pc.setLocalDescription(answer);
+          await update(ref(db, `calls/${activeCallRoomId}`), { status: "connected", answer: { type: answer.type, sdp: answer.sdp }, updatedAt: Date.now() });
+
+          unsubCallRoom = onValue(ref(db, `calls/${activeCallRoomId}`), async (snap) => {
+            const val = snap.val();
+            if (val && (val.status === "ended" || val.status === "rejected")) await cleanupCall(db, false);
+          });
+        } catch (_) {
+          await cleanupCall(db, true);
+        }
+      };
+
+      document.getElementById("rejectCallBtn").onclick = async () => {
+        if (activeCallRoomId) {
+          await set(ref(db, `calls/${activeCallRoomId}`), { status: "rejected", updatedAt: Date.now() }).catch(() => {});
+        }
+        await cleanupCall(db, false);
+      };
+
+      document.getElementById("hangupCallBtn").onclick = () => cleanupCall(db, true);
+
+      toggleMuteCallBtn.onclick = () => {
+        if (!localStream) return;
+        isAudioMuted = !isAudioMuted;
+        localStream.getAudioTracks().forEach(t => { t.enabled = !isAudioMuted; });
+        toggleMuteCallBtn.classList.toggle("muted", isAudioMuted);
+        toggleMuteCallBtn.textContent = isAudioMuted ? "🔇" : "🎙️";
+      };
+
+      toggleCamCallBtn.onclick = () => {
+        if (!localStream) return;
+        const vTracks = localStream.getVideoTracks();
+        if (!vTracks.length) return;
+        isCamOff = !isCamOff;
+        vTracks.forEach(t => { t.enabled = !isCamOff; });
+        toggleCamCallBtn.classList.toggle("muted", isCamOff);
       };
     } catch (err) { console.error("Firebase DM init failed:", err); }
   </script>
