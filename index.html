@@ -10,370 +10,122 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 50% 44%, rgba(168, 42, 34, 0.34) 0%, rgba(12, 18, 34, 0.92) 48%, #03060d 100%);
-      color: #ffffff;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 44%, rgba(168, 42, 34, 0.34) 0%, rgba(12, 18, 34, 0.92) 48%, #03060d 100%);
+      color: #ffffff; min-height: 100vh; display: flex; justify-content: center; overflow-x: hidden;
       transition: background 0.25s ease, color 0.25s ease;
     }
-
     .phone-frame {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
-      position: relative;
-      padding: 12px 14px 108px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.16) 0%, transparent 40%),
-        linear-gradient(180deg, #040914 0%, #060d1c 45%, #030711 100%);
+      width: 100%; max-width: 430px; min-height: 100vh; position: relative; padding: 12px 14px 108px;
+      background: radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.16) 0%, transparent 40%), linear-gradient(180deg, #040914 0%, #060d1c 45%, #030711 100%);
       transition: background 0.25s ease, color 0.25s ease;
     }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      position: relative;
-      z-index: 5;
-    }
-    .side-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 5; }
+    .side-btns { display: flex; flex-direction: column; gap: 10px; }
     .neon-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: rgba(6, 20, 42, 0.88);
-      border: 1.5px solid #00d9ff;
+      width: 42px; height: 42px; border-radius: 50%; background: rgba(6, 20, 42, 0.88); border: 1.5px solid #00d9ff;
       box-shadow: 0 0 12px rgba(0, 217, 255, 0.45), inset 0 0 8px rgba(0, 217, 255, 0.25);
-      color: #e6fbff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      cursor: pointer;
+      color: #e6fbff; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
     .neon-circle:active { transform: scale(0.92); }
-
     .top-avatar-pill {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 20px;
-      border-radius: 999px;
+      display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-radius: 999px;
       background: linear-gradient(90deg, rgba(0, 217, 255, 0.35), rgba(13, 33, 62, 0.92), rgba(0, 217, 255, 0.35));
-      border: 2px solid #38f2ff;
-      box-shadow: 0 0 24px rgba(56, 242, 255, 0.65);
-      transform: scale(1.06);
-      margin-top: 4px;
+      border: 2px solid #38f2ff; box-shadow: 0 0 24px rgba(56, 242, 255, 0.65); transform: scale(1.06); margin-top: 4px;
     }
-    .eq-bars {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      height: 28px;
-    }
-    .eq-bars span {
-      width: 4px;
-      height: 10px;
-      border-radius: 3px;
-      background: #67f8ff;
-    }
+    .eq-bars { display: flex; align-items: center; gap: 3px; height: 28px; }
+    .eq-bars span { width: 4px; height: 10px; border-radius: 3px; background: #67f8ff; }
     .eq-bars span:nth-child(2) { height: 20px; }
     .eq-bars span:nth-child(3) { height: 26px; }
     .eq-bars span:nth-child(4) { height: 15px; }
-    .speaking .eq-bars span {
-      animation: eqAnim 0.35s infinite alternate ease-in-out;
-    }
+    .speaking .eq-bars span { animation: eqAnim 0.35s infinite alternate ease-in-out; }
     .speaking .eq-bars span:nth-child(2) { animation-delay: 0.08s; }
     .speaking .eq-bars span:nth-child(3) { animation-delay: 0.16s; }
     .speaking .eq-bars span:nth-child(4) { animation-delay: 0.24s; }
-    @keyframes eqAnim {
-      from { height: 6px; }
-      to { height: 28px; }
-    }
-
-    .pill-face {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      padding: 0 6px;
-    }
-    .pill-eyes {
-      display: flex;
-      gap: 12px;
-    }
-    .pill-eyes i {
-      display: block;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 0 11px #00f0ff;
-      animation: blinkEyes 4.2s infinite;
-    }
-    @keyframes blinkEyes {
-      0%, 94%, 100% { transform: scaleY(1); }
-      97% { transform: scaleY(0.12); }
-    }
-    .pill-mouth {
-      width: 22px;
-      height: 4px;
-      border-radius: 4px;
-      background: #67f8ff;
-    }
-    .speaking .pill-mouth {
-      animation: mouthTalk 0.18s infinite alternate;
-    }
-    @keyframes mouthTalk {
-      from { height: 3px; width: 16px; }
-      to { height: 12px; width: 24px; }
-    }
-
+    @keyframes eqAnim { from { height: 6px; } to { height: 28px; } }
+    .pill-face { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 6px; }
+    .pill-eyes { display: flex; gap: 12px; }
+    .pill-eyes i { display: block; width: 11px; height: 11px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 11px #00f0ff; animation: blinkEyes 4.2s infinite; }
+    @keyframes blinkEyes { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.12); } }
+    .pill-mouth { width: 22px; height: 4px; border-radius: 4px; background: #67f8ff; }
+    .speaking .pill-mouth { animation: mouthTalk 0.18s infinite alternate; }
+    @keyframes mouthTalk { from { height: 3px; width: 16px; } to { height: 12px; width: 24px; } }
     .pill-mascot {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ffffff, #cdeeff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
-      overflow: hidden;
+      width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #cdeeff);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 0 12px rgba(255, 255, 255, 0.85); overflow: hidden;
     }
-
-    .clock-block {
-      text-align: center;
-      margin-top: -12px;
-      margin-bottom: 8px;
-    }
-    .greeting {
-      font-size: 15px;
-      font-weight: 600;
-      color: #f1f5f9;
-    }
-    .time-txt {
-      font-size: 40px;
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: 0.5px;
-      text-shadow: 0 0 16px rgba(255, 255, 255, 0.28);
-    }
-    .date-txt {
-      font-size: 14px;
-      font-weight: 600;
-      color: #5ce1ff;
-      margin-top: 2px;
-    }
-    .date-bar {
-      width: 44px;
-      height: 3px;
-      border-radius: 3px;
-      background: #00d9ff;
-      margin: 7px auto 0;
-      box-shadow: 0 0 10px #00d9ff;
-    }
-
-    .alarm-strip {
-      display: none;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-      margin-bottom: 8px;
-      z-index: 6;
-      position: relative;
-    }
+    .clock-block { text-align: center; margin-top: -12px; margin-bottom: 8px; }
+    .greeting { font-size: 15px; font-weight: 600; color: #f1f5f9; }
+    .time-txt { font-size: 40px; font-weight: 700; line-height: 1.12; letter-spacing: 0.5px; text-shadow: 0 0 16px rgba(255, 255, 255, 0.28); }
+    .date-txt { font-size: 14px; font-weight: 600; color: #5ce1ff; margin-top: 2px; }
+    .date-bar { width: 44px; height: 3px; border-radius: 3px; background: #00d9ff; margin: 7px auto 0; box-shadow: 0 0 10px #00d9ff; }
+    .alarm-strip { display: none; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 8px; z-index: 6; position: relative; }
     .alarm-strip.show { display: flex; }
     .alarm-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(14, 116, 144, 0.35);
-      border: 1px solid #38f2ff;
-      color: #e0f2fe;
-      font-size: 11.5px;
-      font-weight: 600;
-      box-shadow: 0 0 12px rgba(0, 217, 255, 0.25);
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      background: rgba(14, 116, 144, 0.35); border: 1px solid #38f2ff; color: #e0f2fe; font-size: 11.5px; font-weight: 600;
+      box-shadow: 0 0 12px rgba(0, 217, 255, 0.25); max-width: 100%;
     }
+    .alarm-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
     .alarm-chip button {
-      background: rgba(239, 68, 68, 0.25);
-      color: #fecaca;
-      border: 1px solid rgba(248, 113, 113, 0.6);
-      border-radius: 50%;
-      width: 18px;
-      height: 18px;
-      font-size: 10px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: rgba(239, 68, 68, 0.25); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.6);
+      border-radius: 50%; width: 18px; height: 18px; font-size: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-
     .alarm-ring-overlay {
-      position: fixed;
-      inset: 0;
-      max-width: 430px;
-      margin: 0 auto;
+      position: fixed; inset: 0; max-width: 430px; margin: 0 auto;
       background: radial-gradient(circle at 50% 35%, rgba(239, 68, 68, 0.35), rgba(3, 8, 19, 0.97) 65%);
-      backdrop-filter: blur(14px);
-      z-index: 200;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      gap: 16px;
+      backdrop-filter: blur(14px); z-index: 200; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; gap: 16px;
     }
     .alarm-ring-overlay.show { display: flex; }
     .alarm-bell {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fecaca, #ef4444);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 46px;
-      box-shadow: 0 0 40px rgba(239, 68, 68, 0.9);
-      animation: bellShake 0.45s infinite alternate ease-in-out;
+      width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle, #fecaca, #ef4444);
+      display: flex; align-items: center; justify-content: center; font-size: 46px; box-shadow: 0 0 40px rgba(239, 68, 68, 0.9); animation: bellShake 0.45s infinite alternate ease-in-out;
     }
-    @keyframes bellShake {
-      from { transform: rotate(-14deg) scale(1); }
-      to { transform: rotate(14deg) scale(1.08); }
-    }
-    .alarm-ring-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 24px;
-      font-weight: 900;
-      color: #ffffff;
-      text-shadow: 0 0 18px rgba(239, 68, 68, 0.9);
-    }
-    .alarm-ring-sub { font-size: 14px; color: #bae6fd; }
+    @keyframes bellShake { from { transform: rotate(-14deg) scale(1); } to { transform: rotate(14deg) scale(1.08); } }
+    .alarm-ring-title { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 900; color: #ffffff; text-shadow: 0 0 18px rgba(239, 68, 68, 0.9); }
+    .alarm-ring-sub { font-size: 15px; color: #bae6fd; line-height: 1.5; }
     .alarm-ring-actions { display: flex; gap: 12px; width: 100%; margin-top: 8px; }
-
-    .orb-stage {
-      position: relative;
-      height: 255px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 6px 0 10px;
-    }
-    .orb-ambient {
-      position: absolute;
-      width: 310px;
-      height: 270px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(226, 86, 68, 0.34) 0%, rgba(120, 42, 24, 0.14) 48%, transparent 72%);
-      filter: blur(10px);
-      pointer-events: none;
-    }
+    .orb-stage { position: relative; height: 255px; display: flex; align-items: center; justify-content: center; margin: 6px 0 10px; }
+    .orb-ambient { position: absolute; width: 310px; height: 270px; border-radius: 50%; background: radial-gradient(circle, rgba(226, 86, 68, 0.34) 0%, rgba(120, 42, 24, 0.14) 48%, transparent 72%); filter: blur(10px); pointer-events: none; }
     .orb-core {
-      position: relative;
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 32% 24%, rgba(255, 198, 185, 0.72) 0%, rgba(217, 83, 79, 0.78) 38%, rgba(92, 18, 24, 0.94) 76%, #240609 100%);
-      box-shadow:
-        0 0 34px rgba(235, 92, 74, 0.55),
-        inset -16px -18px 34px rgba(0, 0, 0, 0.72),
-        inset 12px 12px 26px rgba(255, 224, 214, 0.42);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-      overflow: hidden;
+      position: relative; width: 210px; height: 210px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 24%, rgba(255, 198, 185, 0.72) 0%, rgba(217, 83, 79, 0.78) 38%, rgba(92, 18, 24, 0.94) 76%, #240609 100%);
+      box-shadow: 0 0 34px rgba(235, 92, 74, 0.55), inset -16px -18px 34px rgba(0, 0, 0, 0.72), inset 12px 12px 26px rgba(255, 224, 214, 0.42);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; overflow: hidden;
     }
-    .orb-core::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        180deg,
-        transparent 0px,
-        transparent 22px,
-        rgba(255, 175, 120, 0.16) 24px,
-        rgba(255, 120, 90, 0.08) 34px
-      );
-      pointer-events: none;
-    }
+    .orb-core::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0px, transparent 22px, rgba(255, 175, 120, 0.16) 24px, rgba(255, 120, 90, 0.08) 34px); pointer-events: none; }
     .speaking .orb-core { animation: orbTalkPulse 0.55s infinite alternate ease-in-out; }
-    @keyframes orbTalkPulse {
-      from { transform: scale(1); }
-      to { transform: scale(1.05); }
-    }
-
-    .orbit {
-      position: absolute;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 212, 138, 0.88);
-      box-shadow: 0 0 12px rgba(255, 196, 112, 0.55);
-      pointer-events: none;
-      z-index: 3;
-    }
+    @keyframes orbTalkPulse { from { transform: scale(1); } to { transform: scale(1.05); } }
+    .orbit { position: absolute; border-radius: 50%; border: 2px solid rgba(255, 212, 138, 0.88); box-shadow: 0 0 12px rgba(255, 196, 112, 0.55); pointer-events: none; z-index: 3; }
     .orbit-a { width: 266px; height: 118px; transform: rotate(-27deg); animation: orbitSpinA 12s linear infinite; }
     .orbit-b { width: 262px; height: 112px; transform: rotate(34deg); border-color: rgba(255, 146, 126, 0.82); animation: orbitSpinB 16s linear infinite reverse; }
-    @keyframes orbitSpinA {
-      from { transform: rotate(-27deg) scaleX(1); }
-      50% { transform: rotate(-27deg) scaleX(0.95); }
-      to { transform: rotate(-27deg) scaleX(1); }
-    }
-    @keyframes orbitSpinB {
-      from { transform: rotate(34deg) scaleX(1); }
-      50% { transform: rotate(34deg) scaleX(0.96); }
-      to { transform: rotate(34deg) scaleX(1); }
-    }
-
+    @keyframes orbitSpinA { from { transform: rotate(-27deg) scaleX(1); } 50% { transform: rotate(-27deg) scaleX(0.95); } to { transform: rotate(-27deg) scaleX(1); } }
+    @keyframes orbitSpinB { from { transform: rotate(34deg) scaleX(1); } 50% { transform: rotate(34deg) scaleX(0.96); } to { transform: rotate(34deg) scaleX(1); } }
     .orb-crown { font-size: 26px; color: #6df6ff; text-shadow: 0 0 14px #00e5ff; line-height: 0.8; z-index: 4; }
     .orb-n-wrap { position: relative; display: flex; align-items: center; justify-content: center; z-index: 4; }
     .orb-n { font-family: 'Orbitron', sans-serif; font-size: 74px; font-weight: 900; color: #5cf2ff; text-shadow: 0 0 22px rgba(0, 238, 255, 0.95); line-height: 0.95; }
     .saturn-ring { position: absolute; width: 118px; height: 30px; border: 4px solid #7cf7ff; border-radius: 50%; transform: rotate(-16deg); box-shadow: 0 0 14px rgba(0, 238, 255, 0.85); pointer-events: none; }
     .orb-brand { font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 0.8px; color: #ffffff; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85); margin-top: 4px; z-index: 4; }
     .orb-sub { font-size: 9px; font-weight: 600; letter-spacing: 1.6px; color: #f1f5f9; text-transform: uppercase; opacity: 0.92; z-index: 4; }
-
     .speaking-wrap { text-align: center; margin: 4px 0 14px; }
     .speaking-row { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
     .speaking-pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 999px;
-      background: rgba(5, 19, 38, 0.9); border: 1.5px solid rgba(0, 217, 255, 0.55);
-      color: #7eeeff; font-size: 13px; font-weight: 700; letter-spacing: 0.6px; box-shadow: 0 0 16px rgba(0, 217, 255, 0.22);
+      background: rgba(5, 19, 38, 0.9); border: 1.5px solid rgba(0, 217, 255, 0.55); color: #7eeeff; font-size: 13px; font-weight: 700; letter-spacing: 0.6px; box-shadow: 0 0 16px rgba(0, 217, 255, 0.22);
     }
     .speaking-dot { width: 8px; height: 8px; border-radius: 50%; background: #00f0ff; box-shadow: 0 0 8px #00f0ff; }
     .voice-ctrl-btn {
-      width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(0, 217, 255, 0.55);
-      background: rgba(6, 20, 42, 0.9); color: #7eeeff; font-size: 14px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 10px rgba(0, 217, 255, 0.25);
+      width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(0, 217, 255, 0.55); background: rgba(6, 20, 42, 0.9); color: #7eeeff; font-size: 14px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 10px rgba(0, 217, 255, 0.25);
     }
     .voice-ctrl-btn:active { transform: scale(0.92); }
     .interrupt-hint { font-size: 12px; color: #94a3b8; margin-top: 6px; min-height: 18px; padding: 0 8px; word-break: break-word; }
-
     .weather-box {
       display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 18px;
-      background: linear-gradient(135deg, rgba(10, 29, 60, 0.88), rgba(4, 14, 32, 0.94));
-      border: 1.5px solid #00aaff; box-shadow: 0 0 20px rgba(0, 170, 255, 0.24), inset 0 0 12px rgba(0, 170, 255, 0.14); margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(10, 29, 60, 0.88), rgba(4, 14, 32, 0.94)); border: 1.5px solid #00aaff; box-shadow: 0 0 20px rgba(0, 170, 255, 0.24), inset 0 0 12px rgba(0, 170, 255, 0.14); margin-bottom: 12px;
     }
     .weather-temp-wrap { display: flex; align-items: center; gap: 12px; }
     .weather-bar { width: 3px; height: 46px; border-radius: 4px; background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
@@ -382,23 +134,13 @@
     .weather-place { font-size: 13.5px; font-weight: 600; color: #f8fafc; }
     .weather-detail { font-size: 11px; color: #94a3b8; line-height: 1.35; margin-top: 2px; }
     .weather-sun { font-size: 28px; color: #38bdf8; text-shadow: 0 0 14px rgba(56, 189, 248, 0.8); }
-
     .actions-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .action-card {
-      background: rgba(8, 22, 46, 0.88); border: 1.2px solid rgba(0, 190, 255, 0.45);
-      border-radius: 16px; padding: 12px 10px; display: flex; align-items: center; gap: 8px; cursor: pointer;
-      box-shadow: 0 0 14px rgba(0, 170, 255, 0.14);
-    }
+    .action-card { background: rgba(8, 22, 46, 0.88); border: 1.2px solid rgba(0, 190, 255, 0.45); border-radius: 16px; padding: 12px 10px; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 0 14px rgba(0, 170, 255, 0.14); }
     .action-card.live-active { border-color: #22c55e; box-shadow: 0 0 16px rgba(34, 197, 94, 0.45); }
     .action-icon { font-size: 18px; color: #2ce8ff; }
     .action-title { font-size: 11.5px; font-weight: 600; color: #f1f5f9; line-height: 1.2; }
     .action-sub { font-size: 9.5px; color: #94a3b8; }
-
-    .chat-overlay {
-      position: fixed; inset: 0; max-width: 430px; margin: 0 auto;
-      background: rgba(3, 8, 19, 0.96); backdrop-filter: blur(12px);
-      z-index: 60; display: none; flex-direction: column; padding: 16px;
-    }
+    .chat-overlay { position: fixed; inset: 0; max-width: 430px; margin: 0 auto; background: rgba(3, 8, 19, 0.96); backdrop-filter: blur(12px); z-index: 60; display: none; flex-direction: column; padding: 16px; }
     .chat-overlay.open { display: flex; }
     .chat-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(0, 217, 255, 0.25); gap: 8px; }
     .chat-log { flex: 1; overflow-y: auto; padding: 14px 0; display: flex; flex-direction: column; gap: 10px; }
@@ -406,133 +148,73 @@
     .bubble img { display: block; max-width: 100%; max-height: 240px; border-radius: 10px; margin-bottom: 6px; object-fit: contain; }
     .bubble.user { align-self: flex-end; background: #0284c7; color: #fff; }
     .bubble.ai { align-self: flex-start; background: #0f172a; border: 1px solid rgba(0, 217, 255, 0.3); color: #e2e8f0; }
-
     .chat-attach-bar { display: none; align-items: center; gap: 10px; padding: 8px 10px; margin-top: 8px; border-radius: 12px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(0, 217, 255, 0.35); }
     .chat-attach-bar.has-photo { display: flex; }
     .chat-attach-bar img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
     .chat-attach-clear { margin-left: auto; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); border-radius: 999px; padding: 4px 10px; font-size: 11px; cursor: pointer; }
     .chat-form { display: flex; gap: 6px; padding-top: 10px; align-items: center; }
     .upload-photo-btn { padding: 0 10px; height: 44px; border-radius: 999px; border: 1px solid rgba(0, 217, 255, 0.55); background: rgba(6, 20, 42, 0.95); color: #5ce1ff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; white-space: nowrap; }
-    .chat-voice-btn {
-      width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%;
-      border: 1px solid rgba(0, 217, 255, 0.55); background: rgba(6, 20, 42, 0.95);
-      color: #5ce1ff; font-size: 17px; display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer;
-    }
+    .chat-voice-btn { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(0, 217, 255, 0.55); background: rgba(6, 20, 42, 0.95); color: #5ce1ff; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .chat-voice-btn.recording { background: #ef4444; color: #fff; border-color: #fca5a5; animation: pulseRec 1s infinite; }
     .chat-form input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 13.5px; outline: none; }
     .chat-form button[type="submit"] { height: 44px; padding: 0 14px; border-radius: 999px; border: none; background: #00d9ff; color: #020617; font-weight: 700; cursor: pointer; white-space: nowrap; }
-
     .dock {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 430px; height: 90px;
-      background: linear-gradient(180deg, rgba(6, 28, 54, 0.98) 0%, rgba(3, 14, 30, 0.99) 100%);
-      border-top: 2px solid #38bdf8; box-shadow: 0 -6px 26px rgba(56, 189, 248, 0.32);
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; height: 90px;
+      background: linear-gradient(180deg, rgba(6, 28, 54, 0.98) 0%, rgba(3, 14, 30, 0.99) 100%); border-top: 2px solid #38bdf8; box-shadow: 0 -6px 26px rgba(56, 189, 248, 0.32);
       border-radius: 28px 28px 0 0; display: flex; align-items: center; justify-content: space-around; padding: 0 10px; z-index: 50;
     }
     .dock-btn {
-      position: relative;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #bae6fd;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.24), rgba(2, 132, 199, 0.28));
-      font-size: 12px; font-weight: 600; padding: 10px 12px; min-height: 60px; border-radius: 18px;
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #bae6fd;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.24), rgba(2, 132, 199, 0.28)); font-size: 12px; font-weight: 600; padding: 10px 12px; min-height: 60px; border-radius: 18px;
       border: 1.5px solid rgba(125, 211, 252, 0.65); box-shadow: 0 0 14px rgba(56, 189, 248, 0.25); cursor: pointer; white-space: nowrap; min-width: 0;
     }
     .dock-btn > div:first-child { font-size: 21px; line-height: 1; }
     .dock-btn.active { color: #031525; border-color: #e0f2fe; background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, #00d9ff 100%); box-shadow: 0 0 20px rgba(56, 189, 248, 0.65); }
-
     .dock-badge {
-      position: absolute; top: 4px; right: 8px; min-width: 18px; height: 18px; padding: 0 5px;
-      border-radius: 999px; background: #ef4444; color: #fff; font-size: 10px; font-weight: 700;
+      position: absolute; top: 4px; right: 8px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 10px; font-weight: 700;
       display: none; align-items: center; justify-content: center; box-shadow: 0 0 10px rgba(239, 68, 68, 0.75);
     }
     .dock-badge.show { display: inline-flex; }
-
     .dock-mic {
-      position: fixed; left: calc(50% - 35px); bottom: 58px; width: 70px; height: 70px; border-radius: 50%;
-      border: 3px solid #e0f2fe; background: radial-gradient(circle at 35% 28%, #e0f2fe 0%, #38bdf8 58%, #0284c7 100%);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.85); font-size: 28px; color: #031525; cursor: grab; z-index: 85;
-      touch-action: none; user-select: none; -webkit-user-select: none; display: flex; align-items: center; justify-content: center;
+      position: fixed; left: calc(50% - 35px); bottom: 58px; width: 70px; height: 70px; border-radius: 50%; border: 3px solid #e0f2fe;
+      background: radial-gradient(circle at 35% 28%, #e0f2fe 0%, #38bdf8 58%, #0284c7 100%); box-shadow: 0 0 28px rgba(56, 189, 248, 0.85);
+      font-size: 28px; color: #031525; cursor: grab; z-index: 85; touch-action: none; user-select: none; -webkit-user-select: none; display: flex; align-items: center; justify-content: center;
     }
     .dock-mic.dragging { cursor: grabbing; transform: scale(1.1); box-shadow: 0 0 36px rgba(56, 242, 255, 1); }
     .dock-mic.listening { background: radial-gradient(circle, #fecaca 0%, #ef4444 100%); color: #fff; }
-
-    .modal {
-      position: fixed; inset: 0; max-width: 430px; margin: 0 auto;
-      background: radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.12), rgba(3, 8, 19, 0.98) 55%);
-      backdrop-filter: blur(16px); z-index: 70; display: none; padding: 18px 16px 24px; flex-direction: column; overflow-y: auto;
-    }
+    .modal { position: fixed; inset: 0; max-width: 430px; margin: 0 auto; background: radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.12), rgba(3, 8, 19, 0.98) 55%); backdrop-filter: blur(16px); z-index: 70; display: none; padding: 18px 16px 24px; flex-direction: column; overflow-y: auto; }
     .modal.open { display: flex; }
-    .modal-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
-      padding-bottom: 10px; border-bottom: 1px solid rgba(0, 217, 255, 0.2);
-    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(0, 217, 255, 0.2); }
     .modal-title { font-family: 'Orbitron', sans-serif; color: #5ce1ff; font-size: 16px; letter-spacing: 0.6px; }
-
     .setting-group { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(0, 217, 255, 0.25); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
     .setting-label { font-size: 12px; color: #94a3b8; margin-bottom: 8px; display: block; }
-    .profile-input, .profile-select {
-      width: 100%; height: 42px; padding: 0 12px; border-radius: 12px;
-      border: 1px solid rgba(0, 217, 255, 0.35); background: #06142a; color: #f8fafc; font-size: 13.5px; outline: none;
-    }
+    .profile-input, .profile-select { width: 100%; height: 42px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(0, 217, 255, 0.35); background: #06142a; color: #f8fafc; font-size: 13.5px; outline: none; }
     .profile-input[readonly] { opacity: 0.9; background: rgba(2, 10, 24, 0.95); border-style: dashed; color: #5ce1ff; font-weight: 600; cursor: not-allowed; }
     .profile-avatar-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .profile-avatar-circle {
-      width: 96px; height: 96px; border-radius: 50%; border: 2.5px solid #00d9ff;
-      box-shadow: 0 0 22px rgba(0, 217, 255, 0.45); background: linear-gradient(135deg, #0b294f, #041124);
-      display: flex; align-items: center; justify-content: center; font-size: 36px; overflow: hidden;
-    }
+    .profile-avatar-circle { width: 96px; height: 96px; border-radius: 50%; border: 2.5px solid #00d9ff; box-shadow: 0 0 22px rgba(0, 217, 255, 0.45); background: linear-gradient(135deg, #0b294f, #041124); display: flex; align-items: center; justify-content: center; font-size: 36px; overflow: hidden; }
     .profile-avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
     .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(0, 217, 255, 0.45); background: rgba(6, 20, 42, 0.9); color: #e2e8f0; font-size: 12px; font-weight: 600; cursor: pointer; }
     .chip-btn.active { background: #00d9ff; color: #020617; border-color: #00d9ff; }
-
     .live-controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
-    .live-btn {
-      padding: 11px 10px; border-radius: 12px; border: 1px solid rgba(0, 217, 255, 0.45);
-      background: rgba(15, 23, 42, 0.95); color: #e2e8f0; font-weight: 700; font-size: 12px;
-      cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
+    .live-btn { padding: 11px 10px; border-radius: 12px; border: 1px solid rgba(0, 217, 255, 0.45); background: rgba(15, 23, 42, 0.95); color: #e2e8f0; font-weight: 700; font-size: 12px; cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .live-btn.primary { background: linear-gradient(135deg, #38f2ff, #00b8e6); color: #020617; border-color: #67f8ff; }
     .live-btn.danger { background: #ef4444; color: #fff; border-color: #ef4444; }
     .live-btn.active-live { background: #16a34a; color: #fff; border-color: #22c55e; }
-
     .msg-status { font-size: 11.5px; color: #7eeeff; margin-top: 2px; display: inline-flex; align-items: center; gap: 6px; }
-    .msg-id-pill {
-      padding: 2px 8px; border-radius: 999px; background: rgba(0, 217, 255, 0.14);
-      border: 1px solid rgba(0, 217, 255, 0.35); color: #a5f3fc; font-size: 10.5px; cursor: pointer;
-    }
-    .msg-toolbar {
-      display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 16px;
-      background: rgba(10, 24, 48, 0.78); border: 1px solid rgba(0, 217, 255, 0.22);
-      box-shadow: inset 0 0 18px rgba(0, 217, 255, 0.06);
-    }
-    .tg-row {
-      display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px;
-      background: linear-gradient(145deg, rgba(15, 29, 56, 0.92), rgba(7, 17, 36, 0.95));
-      border: 1px solid rgba(0, 217, 255, 0.22); color: #e2e8f0; cursor: pointer;
-    }
+    .msg-id-pill { padding: 2px 8px; border-radius: 999px; background: rgba(0, 217, 255, 0.14); border: 1px solid rgba(0, 217, 255, 0.35); color: #a5f3fc; font-size: 10.5px; cursor: pointer; }
+    .msg-toolbar { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 16px; background: rgba(10, 24, 48, 0.78); border: 1px solid rgba(0, 217, 255, 0.22); box-shadow: inset 0 0 18px rgba(0, 217, 255, 0.06); }
+    .tg-row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: linear-gradient(145deg, rgba(15, 29, 56, 0.92), rgba(7, 17, 36, 0.95)); border: 1px solid rgba(0, 217, 255, 0.22); color: #e2e8f0; cursor: pointer; }
     .tg-avatar-wrap { position: relative; width: 48px; height: 48px; flex-shrink: 0; }
-    .tg-avatar {
-      width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 15px; color: #020617;
-      background: linear-gradient(135deg, #38f2ff, #0284c7);
-      box-shadow: 0 0 14px rgba(0, 217, 255, 0.35); overflow: hidden;
-    }
+    .tg-avatar { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; color: #020617; background: linear-gradient(135deg, #38f2ff, #0284c7); box-shadow: 0 0 14px rgba(0, 217, 255, 0.35); overflow: hidden; }
     .tg-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .online-dot {
-      position: absolute; right: 1px; bottom: 1px; width: 12px; height: 12px; border-radius: 50%;
-      background: #22c55e; border: 2px solid #061327; box-shadow: 0 0 8px #22c55e;
-    }
+    .online-dot { position: absolute; right: 1px; bottom: 1px; width: 12px; height: 12px; border-radius: 50%; background: #22c55e; border: 2px solid #061327; box-shadow: 0 0 8px #22c55e; }
     .tg-meta { flex: 1; min-width: 0; }
     .tg-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .tg-name { font-size: 14px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tg-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
     .tg-time { font-size: 10.5px; color: #94a3b8; white-space: nowrap; }
-    .unread-badge {
-      min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
-      background: linear-gradient(135deg, #22c55e, #16a34a); color: #02120a;
-      font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
-    }
+    .unread-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: linear-gradient(135deg, #22c55e, #16a34a); color: #02120a; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
     .tg-preview { font-size: 12px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
     .msg-room-banner { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(11, 27, 54, 0.88); border: 1px solid rgba(0, 217, 255, 0.24); margin-bottom: 10px; }
     .msg-box { flex: 1; min-height: 240px; max-height: 56vh; overflow-y: auto; background: radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.08), rgba(8, 17, 36, 0.94) 60%); border: 1px solid rgba(0, 217, 255, 0.24); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 8px; }
@@ -550,18 +232,14 @@
     .msg-draft-preview { display: none; align-items: center; gap: 8px; padding: 6px 10px; margin-bottom: 6px; border-radius: 12px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(0, 217, 255, 0.35); font-size: 12px; color: #cbd5e1; }
     .msg-draft-preview.show { display: flex; }
     .msg-draft-preview img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; }
-
     .dm-toast {
-      position: fixed; top: 14px; left: 50%; transform: translate(-50%, -150%);
-      width: calc(100% - 28px); max-width: 402px; display: flex; align-items: center; gap: 10px;
-      padding: 11px 14px; border-radius: 16px;
-      background: linear-gradient(145deg, rgba(10, 29, 60, 0.96), rgba(4, 14, 32, 0.98));
-      border: 1.5px solid #38f2ff; color: #f8fafc; z-index: 120; cursor: pointer; transition: transform 0.25s ease;
+      position: fixed; top: 14px; left: 50%; transform: translate(-50%, -150%); width: calc(100% - 28px); max-width: 402px;
+      display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 16px;
+      background: linear-gradient(145deg, rgba(10, 29, 60, 0.96), rgba(4, 14, 32, 0.98)); border: 1.5px solid #38f2ff; color: #f8fafc; z-index: 120; cursor: pointer; transition: transform 0.25s ease;
     }
     .dm-toast.show { transform: translate(-50%, 0); }
     .dm-toast-title { font-size: 13px; font-weight: 700; color: #7eeeff; }
     .dm-toast-text { font-size: 12px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
     body.light-mode { background: linear-gradient(180deg, #e8f3ff 0%, #f5f9ff 55%, #e6eef8 100%); color: #0f172a; }
     body.light-mode .phone-frame { background: radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.14) 0%, transparent 45%), linear-gradient(180deg, #eef6ff 0%, #f8fbff 55%, #eaf2fb 100%); }
     body.light-mode .neon-circle, body.light-mode .voice-ctrl-btn { background: rgba(255, 255, 255, 0.92); border-color: #0284c7; color: #0369a1; }
@@ -589,19 +267,12 @@
 <body>
   <div class="phone-frame" id="appFrame">
     <div class="top-bar">
-      <div class="side-btns">
-        <button type="button" class="neon-circle" id="openChatBtn" title="Chat">💬</button>
-      </div>
-
+      <div class="side-btns"><button type="button" class="neon-circle" id="openChatBtn" title="Chat">💬</button></div>
       <div class="top-avatar-pill">
         <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
-        <div class="pill-face">
-          <div class="pill-eyes"><i></i><i></i></div>
-          <div class="pill-mouth"></div>
-        </div>
+        <div class="pill-face"><div class="pill-eyes"><i></i><i></i></div><div class="pill-mouth"></div></div>
         <div class="pill-mascot" id="topMascotAvatar">🐶</div>
       </div>
-
       <div class="side-btns">
         <button type="button" class="neon-circle" id="themeToggleBtn" title="Dark / Light Mode">🌙</button>
         <button type="button" class="neon-circle" id="settingsBtn" title="Settings">⚙️</button>
@@ -624,10 +295,7 @@
       <div class="orbit orbit-b"></div>
       <div class="orb-core">
         <div class="orb-crown">👑</div>
-        <div class="orb-n-wrap">
-          <div class="orb-n" id="orbLetter">A</div>
-          <div class="saturn-ring"></div>
-        </div>
+        <div class="orb-n-wrap"><div class="orb-n" id="orbLetter">A</div><div class="saturn-ring"></div></div>
         <div class="orb-brand" id="brandTitle">AI_ASSISTANT</div>
         <div class="orb-sub">YOUR PERSONAL ASSISTANT</div>
       </div>
@@ -635,10 +303,7 @@
 
     <div class="speaking-wrap">
       <div class="speaking-row">
-        <div class="speaking-pill">
-          <span class="speaking-dot"></span>
-          <span id="statusLabel">AI_ASSISTANT READY...</span>
-        </div>
+        <div class="speaking-pill"><span class="speaking-dot"></span><span id="statusLabel">AI_ASSISTANT READY...</span></div>
         <button type="button" class="voice-ctrl-btn" id="voicePauseBtn" title="ভয়েস পজ/চালু">⏸️</button>
         <button type="button" class="voice-ctrl-btn" id="voiceResetBtn" title="ভয়েস রিসেট">🔄</button>
       </div>
@@ -646,57 +311,23 @@
     </div>
 
     <div class="weather-box">
-      <div class="weather-temp-wrap">
-        <div class="weather-bar"></div>
-        <div class="weather-temp">27°C</div>
-      </div>
-      <div class="weather-info">
-        <div class="weather-place">Clear Sky • Kushtia District</div>
-        <div class="weather-detail">Feels 29° • H 28° L 18° • 52% humidity</div>
-      </div>
+      <div class="weather-temp-wrap"><div class="weather-bar"></div><div class="weather-temp">27°C</div></div>
+      <div class="weather-info"><div class="weather-place">Clear Sky • Kushtia District</div><div class="weather-detail">Feels 29° • H 28° L 18° • 52% humidity</div></div>
       <div class="weather-sun">☀️</div>
     </div>
 
     <div class="actions-row">
-      <div class="action-card" id="screenCard">
-        <div class="action-icon">🖥️</div>
-        <div>
-          <div class="action-title">Screen</div>
-          <div class="action-sub" id="screenStatus">Live screen</div>
-        </div>
-      </div>
-      <div class="action-card" id="mediaCard">
-        <div class="action-icon">▶️</div>
-        <div>
-          <div class="action-title">Media Hub</div>
-          <div class="action-sub">YT • TikTok • Archive</div>
-        </div>
-      </div>
-      <div class="action-card" id="memoriesCard">
-        <div class="action-icon">💎</div>
-        <div>
-          <div class="action-title">Memories</div>
-          <div class="action-sub" id="memoriesCountSub">Recall Core</div>
-        </div>
-      </div>
-      <div class="action-card" id="langCard">
-        <div class="action-icon">🌐</div>
-        <div>
-          <div class="action-title">Language</div>
-          <div class="action-sub" id="langMode">Auto</div>
-        </div>
-      </div>
+      <div class="action-card" id="screenCard"><div class="action-icon">🖥️</div><div><div class="action-title">Screen</div><div class="action-sub" id="screenStatus">Live screen</div></div></div>
+      <div class="action-card" id="mediaCard"><div class="action-icon">▶️</div><div><div class="action-title">Media Hub</div><div class="action-sub">YT • TikTok • Archive</div></div></div>
+      <div class="action-card" id="memoriesCard"><div class="action-icon">💎</div><div><div class="action-title">Memories</div><div class="action-sub" id="memoriesCountSub">Recall Core</div></div></div>
+      <div class="action-card" id="langCard"><div class="action-icon">🌐</div><div><div class="action-title">Language</div><div class="action-sub" id="langMode">Auto</div></div></div>
     </div>
 
     <div class="dock">
       <div class="dock-btn active" id="dockHome"><div>🏠</div><div>Home</div></div>
       <div class="dock-btn" id="dockChat"><div>💬</div><div>Chat</div></div>
       <div style="width:70px;flex-shrink:0;"></div>
-      <div class="dock-btn" id="dockMessenger">
-        <div>📨</div>
-        <div>ম্যাসেঞ্জার</div>
-        <span class="dock-badge" id="dockMsgBadge">0</span>
-      </div>
+      <div class="dock-btn" id="dockMessenger"><div>📨</div><div>ম্যাসেঞ্জার</div><span class="dock-badge" id="dockMsgBadge">0</span></div>
       <div class="dock-btn" id="dockProfile"><div>👤</div><div>প্রোফাইল</div></div>
     </div>
   </div>
@@ -704,8 +335,8 @@
   <!-- Ringing Alarm Overlay -->
   <div class="alarm-ring-overlay" id="alarmRingOverlay">
     <div class="alarm-bell">⏰</div>
-    <div class="alarm-ring-title">মাস্টার উঠুন!</div>
-    <div class="alarm-ring-sub" id="alarmRingText">মাস্টার উঠুন, মাস্টার উঠুন!</div>
+    <div class="alarm-ring-title" id="alarmRingTitle">মাস্টার, সময় হয়েছে!</div>
+    <div class="alarm-ring-sub" id="alarmRingText">মাস্টার, আপনার সময় হয়েছে।</div>
     <div class="alarm-ring-actions">
       <button type="button" class="live-btn" id="snoozeAlarmBtn" style="flex:1;padding:14px;font-size:14px;">💤 ৫ মিনিট পর</button>
       <button type="button" class="live-btn danger" id="stopAlarmBtn" style="flex:1;padding:14px;font-size:14px;">🛑 বন্ধ করুন</button>
@@ -716,10 +347,7 @@
 
   <!-- Media Hub Modal -->
   <div class="modal" id="mediaModal">
-    <div class="modal-header">
-      <span class="modal-title">MEDIA HUB</span>
-      <button type="button" class="neon-circle" id="closeMediaBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
-    </div>
+    <div class="modal-header"><span class="modal-title">MEDIA HUB</span><button type="button" class="neon-circle" id="closeMediaBtn" style="width:34px;height:34px;font-size:14px;">✕</button></div>
     <div class="chip-row" style="margin-bottom:12px;" id="mediaTabs">
       <button type="button" class="chip-btn active" data-tab="yt">YouTube</button>
       <button type="button" class="chip-btn" data-tab="tt">TikTok</button>
@@ -730,40 +358,24 @@
         <input type="text" id="ytSearchInput" placeholder="YouTube ভিডিও সার্চ করুন..." autocomplete="off" style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;" />
         <button type="submit" class="live-btn primary" style="padding:0 14px;">খুঁজুন</button>
       </form>
-      <div id="ytPlayerWrap" style="display:none;margin-bottom:10px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,217,255,0.35);">
-        <iframe id="ytIframe" width="100%" height="210" style="border:0;display:block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
+      <div id="ytPlayerWrap" style="display:none;margin-bottom:10px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,217,255,0.35);"><iframe id="ytIframe" width="100%" height="210" style="border:0;display:block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
       <div id="ytResults" style="display:flex;flex-direction:column;gap:8px;max-height:54vh;overflow-y:auto;"></div>
     </div>
     <div id="tabTt" style="display:none;">
-      <form id="ttSearchForm" style="display:flex;gap:8px;margin-bottom:10px;">
-        <input type="text" id="ttSearchInput" placeholder="TikTok সার্চ..." autocomplete="off" style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;" />
-        <button type="submit" class="live-btn primary" style="padding:0 14px;">সার্চ</button>
-      </form>
-      <form id="ttEmbedForm" style="display:flex;gap:8px;margin-bottom:10px;">
-        <input type="text" id="ttUrlInput" placeholder="TikTok ভিডিও লিংক বা ID..." autocomplete="off" style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;" />
-        <button type="submit" class="live-btn" style="padding:0 14px;">প্লে</button>
-      </form>
+      <form id="ttSearchForm" style="display:flex;gap:8px;margin-bottom:10px;"><input type="text" id="ttSearchInput" placeholder="TikTok সার্চ..." autocomplete="off" style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;" /><button type="submit" class="live-btn primary" style="padding:0 14px;">সার্চ</button></form>
+      <form id="ttEmbedForm" style="display:flex;gap:8px;margin-bottom:10px;"><input type="text" id="ttUrlInput" placeholder="TikTok ভিডিও লিংক বা ID..." autocomplete="off" style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;" /><button type="submit" class="live-btn" style="padding:0 14px;">প্লে</button></form>
       <div id="ttPlayerWrap" style="display:none;max-height:56vh;overflow-y:auto;border-radius:12px;"></div>
     </div>
     <div id="tabArchive" style="display:none;">
-      <form id="archiveSearchForm" style="display:flex;gap:8px;margin-bottom:10px;">
-        <input type="text" id="archiveInput" placeholder="Archive ভিডিও খুঁজুন বা URL দিন..." autocomplete="off" style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;" />
-        <button type="submit" class="live-btn primary" style="padding:0 14px;">খুঁজুন</button>
-      </form>
-      <div id="archivePlayerWrap" style="display:none;margin-bottom:10px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,217,255,0.35);">
-        <iframe id="archiveIframe" width="100%" height="210" style="border:0;display:block;" allowfullscreen></iframe>
-      </div>
+      <form id="archiveSearchForm" style="display:flex;gap:8px;margin-bottom:10px;"><input type="text" id="archiveInput" placeholder="Archive ভিডিও খুঁজুন বা URL দিন..." autocomplete="off" style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;" /><button type="submit" class="live-btn primary" style="padding:0 14px;">খুঁজুন</button></form>
+      <div id="archivePlayerWrap" style="display:none;margin-bottom:10px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,217,255,0.35);"><iframe id="archiveIframe" width="100%" height="210" style="border:0;display:block;" allowfullscreen></iframe></div>
       <div id="archiveResults" style="display:flex;flex-direction:column;gap:8px;max-height:54vh;overflow-y:auto;"></div>
     </div>
   </div>
 
   <!-- Profile Modal -->
   <div class="modal" id="profileModal">
-    <div class="modal-header">
-      <span class="modal-title">প্রোফাইল</span>
-      <button type="button" class="neon-circle" id="closeProfileBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
-    </div>
+    <div class="modal-header"><span class="modal-title">প্রোফাইল</span><button type="button" class="neon-circle" id="closeProfileBtn" style="width:34px;height:34px;font-size:14px;">✕</button></div>
     <div class="profile-avatar-wrap">
       <div class="profile-avatar-circle" id="profileAvatarPreview">👤</div>
       <div style="display:flex;gap:8px;">
@@ -772,21 +384,10 @@
       </div>
     </div>
     <form id="profileForm">
-      <div class="setting-group">
-        <span class="setting-label">ইউজার আইডি (পরিবর্তনযোগ্য নয় 🔒)</span>
-        <div style="display:flex;gap:8px;">
-          <input type="text" class="profile-input" id="profileUserId" readonly />
-          <button type="button" class="live-btn" id="copyUserIdBtn" style="padding:0 12px;white-space:nowrap;">কপি</button>
-        </div>
-      </div>
+      <div class="setting-group"><span class="setting-label">ইউজার আইডি (পরিবর্তনযোগ্য নয় 🔒)</span><div style="display:flex;gap:8px;"><input type="text" class="profile-input" id="profileUserId" readonly /><button type="button" class="live-btn" id="copyUserIdBtn" style="padding:0 12px;white-space:nowrap;">কপি</button></div></div>
       <div class="setting-group"><span class="setting-label">নাম</span><input type="text" class="profile-input" id="profileNameInput" maxlength="50" /></div>
       <div class="setting-group"><span class="setting-label">জন্ম তারিখ</span><input type="date" class="profile-input" id="profileDobInput" /></div>
-      <div class="setting-group">
-        <span class="setting-label">লিঙ্গ</span>
-        <select class="profile-select" id="profileGenderInput">
-          <option value="">নির্বাচন করুন</option><option value="পুরুষ">পুরুষ</option><option value="মহিলা">মহিলা</option><option value="অন্যান্য">অন্যান্য</option>
-        </select>
-      </div>
+      <div class="setting-group"><span class="setting-label">লিঙ্গ</span><select class="profile-select" id="profileGenderInput"><option value="">নির্বাচন করুন</option><option value="পুরুষ">পুরুষ</option><option value="মহিলা">মহিলা</option><option value="অন্যান্য">অন্যান্য</option></select></div>
       <button type="submit" class="live-btn primary" style="width:100%;padding:13px;font-size:14px;">প্রোফাইল সেভ করুন</button>
       <div id="profileSaveMsg" style="text-align:center;font-size:12px;color:#4ade80;margin-top:8px;min-height:18px;"></div>
     </form>
@@ -795,22 +396,13 @@
   <!-- Messenger Modal -->
   <div class="modal" id="messengerModal">
     <div class="modal-header">
-      <div>
-        <span class="modal-title" id="msgHeaderTitle">ম্যাসেঞ্জার</span>
-        <div class="msg-status"><span id="msgMyIdLabel">আপনার ID: লোড হচ্ছে...</span><button type="button" class="msg-id-pill" id="msgCopyMyIdBtn">কপি</button></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <button type="button" class="neon-circle" id="msgBackBtn" style="display:none;width:34px;height:34px;font-size:14px;">←</button>
-        <button type="button" class="neon-circle" id="closeMessengerBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
-      </div>
+      <div><span class="modal-title" id="msgHeaderTitle">ম্যাসেঞ্জার</span><div class="msg-status"><span id="msgMyIdLabel">আপনার ID: লোড হচ্ছে...</span><button type="button" class="msg-id-pill" id="msgCopyMyIdBtn">কপি</button></div></div>
+      <div style="display:flex;gap:8px;align-items:center;"><button type="button" class="neon-circle" id="msgBackBtn" style="display:none;width:34px;height:34px;font-size:14px;">←</button><button type="button" class="neon-circle" id="closeMessengerBtn" style="width:34px;height:34px;font-size:14px;">✕</button></div>
     </div>
     <div id="msgListView" style="display:flex;flex-direction:column;gap:10px;flex:1;overflow-y:auto;">
       <div class="msg-toolbar">
         <input type="text" id="msgSearchInput" placeholder="নাম বা ID দিয়ে খুঁজুন..." style="height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;" />
-        <div style="display:flex;gap:8px;">
-          <input type="text" id="addContactInput" placeholder="কারো User ID..." style="flex:1;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;" />
-          <button type="button" class="live-btn primary" id="addContactBtn" style="padding:0 14px;">+ অ্যাড</button>
-        </div>
+        <div style="display:flex;gap:8px;"><input type="text" id="addContactInput" placeholder="কারো User ID..." style="flex:1;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(0,217,255,0.35);background:#0f172a;color:#fff;font-size:13px;outline:none;" /><button type="button" class="live-btn primary" id="addContactBtn" style="padding:0 14px;">+ অ্যাড</button></div>
       </div>
       <div id="msgContactList" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
@@ -822,11 +414,7 @@
         <button type="button" class="msg-tool-btn" id="msgRecordAudioBtn">🎤 ভয়েস</button>
         <button type="button" class="msg-tool-btn" id="msgLocationBtn">📍 লোকেশন</button>
       </div>
-      <div class="msg-draft-preview" id="msgDraftPreview">
-        <img id="msgDraftThumb" alt="" style="display:none;" />
-        <span id="msgDraftLabel" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
-        <button type="button" class="chat-attach-clear" id="msgDraftClear">বাতিল</button>
-      </div>
+      <div class="msg-draft-preview" id="msgDraftPreview"><img id="msgDraftThumb" alt="" style="display:none;" /><span id="msgDraftLabel" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span><button type="button" class="chat-attach-clear" id="msgDraftClear">বাতিল</button></div>
       <form id="msgForm" style="display:flex;gap:6px;align-items:center;">
         <button type="button" class="live-btn" id="msgVoiceBtn" style="padding:0 10px;height:42px;">🎙️</button>
         <input type="text" id="msgInput" placeholder="মেসেজ লিখুন..." autocomplete="off" style="flex:1;min-width:0;height:42px;padding:0 12px;border-radius:999px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:13px;outline:none;" />
@@ -837,10 +425,7 @@
 
   <!-- Screen Modal -->
   <div class="modal" id="screenModal">
-    <div class="modal-header">
-      <span class="modal-title">LIVE SCREEN & CAM</span>
-      <button type="button" class="neon-circle" id="closeScreenBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
-    </div>
+    <div class="modal-header"><span class="modal-title">LIVE SCREEN & CAM</span><button type="button" class="neon-circle" id="closeScreenBtn" style="width:34px;height:34px;font-size:14px;">✕</button></div>
     <video id="screenPreview" autoplay playsinline muted style="display:none;width:100%;border-radius:12px;background:#020617;border:1px solid rgba(0,217,255,0.35);max-height:46vh;object-fit:contain;"></video>
     <img id="screenImgPreview" alt="Screenshot preview" style="display:none;width:100%;border-radius:12px;border:1px solid rgba(0,217,255,0.35);max-height:46vh;object-fit:contain;" />
     <div id="screenHelpMsg" style="margin-top:10px;font-size:13px;color:#94a3b8;line-height:1.5;"></div>
@@ -869,17 +454,11 @@
         <button type="button" class="neon-circle" id="closeChatBtn" style="width:30px;height:30px;font-size:13px;">✕</button>
       </div>
     </div>
-    <div class="chat-log" id="chatLog">
-      <div class="bubble ai">হ্যালো! ছবি দিয়ে বলুন "ব্ল্যাক অ্যান্ড হোয়াইট করো", "ব্লার করো" বা "ওপেন ফ্রি ফায়ার"।</div>
-    </div>
-    <div class="chat-attach-bar" id="chatAttachBar">
-      <img id="chatAttachThumb" alt="Selected photo" />
-      <span id="chatAttachName" style="font-size:12px;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
-      <button type="button" class="chat-attach-clear" id="chatAttachClear">বাদ দিন</button>
-    </div>
+    <div class="chat-log" id="chatLog"><div class="bubble ai">হ্যালো! বলুন "এক মিনিট পর দোকানে যাব, মনে করিয়ে দিও" বা ছবি এডিট / অ্যাপ ওপেন করুন।</div></div>
+    <div class="chat-attach-bar" id="chatAttachBar"><img id="chatAttachThumb" alt="Selected photo" /><span id="chatAttachName" style="font-size:12px;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span><button type="button" class="chat-attach-clear" id="chatAttachClear">বাদ দিন</button></div>
     <form class="chat-form" id="chatForm">
       <label class="upload-photo-btn">📷 ফটো <input type="file" id="chatPhotoInput" accept="image/*" hidden /></label>
-      <input type="text" id="chatInput" placeholder="ছবি এডিট, অ্যাপ ওপেন বা চ্যাট..." autocomplete="off" />
+      <input type="text" id="chatInput" placeholder="রিমাইন্ডার, ছবি এডিট বা চ্যাট..." autocomplete="off" />
       <button type="button" class="chat-voice-btn" id="chatVoiceInputBtn">🎙️</button>
       <button type="submit">পাঠান</button>
     </form>
@@ -897,22 +476,8 @@
   <!-- Settings Modal -->
   <div class="modal" id="settingsModal">
     <div class="modal-header"><span class="modal-title">SETTINGS</span><button type="button" class="neon-circle" id="closeSettingsBtn" style="width:34px;height:34px;font-size:14px;">✕</button></div>
-    <div class="setting-group">
-      <span class="setting-label">Language Mode</span>
-      <div class="chip-row" id="langChips">
-        <button type="button" class="chip-btn active" data-lang="auto">Auto</button>
-        <button type="button" class="chip-btn" data-lang="bn">Bangla</button>
-        <button type="button" class="chip-btn" data-lang="en">English</button>
-      </div>
-    </div>
-    <div class="setting-group">
-      <span class="setting-label">Voice Gender Switch</span>
-      <div class="chip-row" id="voiceChips">
-        <button type="button" class="chip-btn active" data-voice="female">Female</button>
-        <button type="button" class="chip-btn" data-voice="male">Male</button>
-        <button type="button" class="chip-btn" data-voice="auto">Auto</button>
-      </div>
-    </div>
+    <div class="setting-group"><span class="setting-label">Language Mode</span><div class="chip-row" id="langChips"><button type="button" class="chip-btn active" data-lang="auto">Auto</button><button type="button" class="chip-btn" data-lang="bn">Bangla</button><button type="button" class="chip-btn" data-lang="en">English</button></div></div>
+    <div class="setting-group"><span class="setting-label">Voice Gender Switch</span><div class="chip-row" id="voiceChips"><button type="button" class="chip-btn active" data-voice="female">Female</button><button type="button" class="chip-btn" data-voice="male">Male</button><button type="button" class="chip-btn" data-voice="auto">Auto</button></div></div>
     <div class="setting-group">
       <span class="setting-label">Custom App Shortcut (নাম = লিংক বা intent://)</span>
       <div style="display:flex;gap:6px;margin-bottom:8px;">
@@ -922,10 +487,7 @@
       </div>
       <div id="customAppsList" style="display:flex;flex-direction:column;gap:6px;font-size:12px;"></div>
     </div>
-    <div class="setting-group">
-      <span class="setting-label">YouTube API Key (ঐচ্ছিক)</span>
-      <input type="text" class="profile-input" id="ytKeyInput" placeholder="AIzaSy..." />
-    </div>
+    <div class="setting-group"><span class="setting-label">YouTube API Key (ঐচ্ছিক)</span><input type="text" class="profile-input" id="ytKeyInput" placeholder="AIzaSy..." /></div>
     <button type="button" id="testVoiceBtn" style="padding:12px;border-radius:12px;background:#00d9ff;color:#020617;font-weight:700;border:none;cursor:pointer;">Test Voice</button>
   </div>
 
@@ -933,25 +495,16 @@
   <div class="modal" id="memoriesModal">
     <div class="modal-header">
       <span class="modal-title">MEMORIES</span>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <button type="button" class="neon-circle" id="clearMemoriesBtn" style="width:34px;height:34px;font-size:13px;">🗑️</button>
-        <button type="button" class="neon-circle" id="closeMemoriesBtn" style="width:34px;height:34px;font-size:14px;">✕</button>
-      </div>
+      <div style="display:flex;gap:8px;align-items:center;"><button type="button" class="neon-circle" id="clearMemoriesBtn" style="width:34px;height:34px;font-size:13px;">🗑️</button><button type="button" class="neon-circle" id="closeMemoriesBtn" style="width:34px;height:34px;font-size:14px;">✕</button></div>
     </div>
-    <form id="memoryForm" style="display:flex;gap:8px;margin-bottom:14px;">
-      <input type="text" id="memoryInput" placeholder="মেমোরি লিখুন..." autocomplete="off" style="flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(0,217,255,0.4);background:#0f172a;color:#fff;font-size:13px;outline:none;" />
-      <button type="submit" style="height:44px;padding:0 16px;border-radius:12px;border:none;background:#00d9ff;color:#020617;font-weight:700;cursor:pointer;">সেভ</button>
-    </form>
+    <form id="memoryForm" style="display:flex;gap:8px;margin-bottom:14px;"><input type="text" id="memoryInput" placeholder="মেমোরি লিখুন..." autocomplete="off" style="flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(0,217,255,0.4);background:#0f172a;color:#fff;font-size:13px;outline:none;" /><button type="submit" style="height:44px;padding:0 16px;border-radius:12px;border:none;background:#00d9ff;color:#020617;font-weight:700;cursor:pointer;">সেভ</button></form>
     <div id="memoriesList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
   </div>
 
   <!-- Incoming DM Toast -->
   <div class="dm-toast" id="dmToast">
     <div class="tg-avatar" style="width:38px;height:38px;font-size:13px;" id="dmToastAvatar">💬</div>
-    <div style="min-width:0;flex:1;">
-      <div class="dm-toast-title" id="dmToastTitle">নতুন মেসেজ</div>
-      <div class="dm-toast-text" id="dmToastText"></div>
-    </div>
+    <div style="min-width:0;flex:1;"><div class="dm-toast-title" id="dmToastTitle">নতুন মেসেজ</div><div class="dm-toast-text" id="dmToastText"></div></div>
   </div>
 
   <script>
@@ -973,16 +526,7 @@
 
     // ================= IMAGE EDIT ENGINE (CANVAS + AI) =================
     let lastUploadedPhoto = null;
-    let editState = {
-      grayscale: 0,
-      sepia: 0,
-      brightness: 100,
-      contrast: 100,
-      saturate: 100,
-      blur: 0,
-      rotate: 0,
-      flipX: 1
-    };
+    let editState = { grayscale: 0, sepia: 0, brightness: 100, contrast: 100, saturate: 100, blur: 0, rotate: 0, flipX: 1 };
 
     function parseImageEditCommand(rawText) {
       const t = String(rawText || "").toLowerCase().trim();
@@ -1001,49 +545,29 @@
 
     async function applyLocalImageEdit(photo, cmd) {
       if (!photo?.dataUrl) return null;
-      if (cmd.type === "reset") {
-        editState = { grayscale: 0, sepia: 0, brightness: 100, contrast: 100, saturate: 100, blur: 0, rotate: 0, flipX: 1 };
-      } else if (cmd.type === "grayscale") {
-        editState.grayscale = editState.grayscale ? 0 : 100;
-      } else if (cmd.type === "sepia") {
-        editState.sepia = editState.sepia ? 0 : 85;
-      } else if (cmd.type === "blur") {
-        editState.blur = editState.blur ? 0 : 4;
-      } else if (cmd.type === "brightness") {
-        editState.brightness = Math.min(180, Math.max(40, editState.brightness + (cmd.delta || 20)));
-      } else if (cmd.type === "contrast") {
-        editState.contrast = Math.min(180, Math.max(50, editState.contrast + (cmd.delta || 20)));
-      } else if (cmd.type === "rotate") {
-        editState.rotate = (editState.rotate + (cmd.deg || 90)) % 360;
-      } else if (cmd.type === "flip") {
-        editState.flipX = editState.flipX === 1 ? -1 : 1;
-      }
+      if (cmd.type === "reset") editState = { grayscale: 0, sepia: 0, brightness: 100, contrast: 100, saturate: 100, blur: 0, rotate: 0, flipX: 1 };
+      else if (cmd.type === "grayscale") editState.grayscale = editState.grayscale ? 0 : 100;
+      else if (cmd.type === "sepia") editState.sepia = editState.sepia ? 0 : 85;
+      else if (cmd.type === "blur") editState.blur = editState.blur ? 0 : 4;
+      else if (cmd.type === "brightness") editState.brightness = Math.min(180, Math.max(40, editState.brightness + (cmd.delta || 20)));
+      else if (cmd.type === "contrast") editState.contrast = Math.min(180, Math.max(50, editState.contrast + (cmd.delta || 20)));
+      else if (cmd.type === "rotate") editState.rotate = (editState.rotate + (cmd.deg || 90)) % 360;
+      else if (cmd.type === "flip") editState.flipX = editState.flipX === 1 ? -1 : 1;
 
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
           const rad = (editState.rotate * Math.PI) / 180;
           const swap = editState.rotate === 90 || editState.rotate === 270;
-          const w = swap ? img.height : img.width;
-          const h = swap ? img.width : img.height;
           const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
+          canvas.width = swap ? img.height : img.width;
+          canvas.height = swap ? img.width : img.height;
           const ctx = canvas.getContext("2d");
-          ctx.save();
-          ctx.translate(w / 2, h / 2);
-          ctx.rotate(rad);
-          ctx.scale(editState.flipX, 1);
+          ctx.save(); ctx.translate(canvas.width / 2, canvas.height / 2); ctx.rotate(rad); ctx.scale(editState.flipX, 1);
           ctx.filter = `grayscale(${editState.grayscale}%) sepia(${editState.sepia}%) brightness(${editState.brightness}%) contrast(${editState.contrast}%) saturate(${editState.saturate}%) blur(${editState.blur}px)`;
-          ctx.drawImage(img, -img.width / 2, -img.height / 2);
-          ctx.restore();
+          ctx.drawImage(img, -img.width / 2, -img.height / 2); ctx.restore();
           const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-          resolve({
-            name: photo.name || "edited.jpg",
-            mimeType: "image/jpeg",
-            dataUrl,
-            base64: dataUrl.split(",")[1] || ""
-          });
+          resolve({ name: photo.name || "edited.jpg", mimeType: "image/jpeg", dataUrl, base64: dataUrl.split(",")[1] || "" });
         };
         img.src = photo.dataUrl;
       });
@@ -1055,22 +579,17 @@
       const sourcePhoto = photo || attachedPhoto || lastUploadedPhoto;
       if (!sourcePhoto) {
         const msg = "ছবি এডিট করতে আগে একটি ছবি আপলোড করুন মাস্টার।";
-        addBubble(rawText, "user");
-        addBubble(msg, "ai");
-        speak(msg, { resumeAfter: shouldListen, lang: "bn" });
+        addBubble(rawText, "user"); addBubble(msg, "ai"); speak(msg, { resumeAfter: shouldListen, lang: "bn" });
         return true;
       }
       addBubble(rawText, "user", photo ? photo.dataUrl : "");
       const edited = await applyLocalImageEdit(sourcePhoto, cmd);
       if (!edited) return true;
       attachedPhoto = edited;
-      chatAttachThumb.src = edited.dataUrl;
-      chatAttachName.textContent = "edited_" + (edited.name || "photo.jpg");
-      chatAttachBar.classList.add("has-photo");
+      chatAttachThumb.src = edited.dataUrl; chatAttachName.textContent = "edited_" + (edited.name || "photo.jpg"); chatAttachBar.classList.add("has-photo");
       const reply = "ছবি এডিট করে দিয়েছি মাস্টার। (চাইলে আবার পাঠাতে পারেন)";
       addBubble(reply, "ai", edited.dataUrl);
-      chatHistory.push({ role: "user", text: rawText });
-      chatHistory.push({ role: "model", text: reply });
+      chatHistory.push({ role: "user", text: rawText }); chatHistory.push({ role: "model", text: reply });
       speak(reply, { resumeAfter: shouldListen, lang: "bn" });
       return true;
     }
@@ -1078,37 +597,25 @@
     // ================= APP LAUNCHER COMMANDS =================
     const CUSTOM_APPS_KEY = "ai_custom_apps_v1";
     let customApps = JSON.parse(localStorage.getItem(CUSTOM_APPS_KEY) || "{}");
-
     const BUILTIN_APPS = {
       "free fire": { label: "Free Fire", intent: "intent://#Intent;scheme=freefire;package=com.dts.freefireth;end", fallback: "https://play.google.com/store/apps/details?id=com.dts.freefireth" },
       "ফ্রি ফায়ার": { label: "Free Fire", intent: "intent://#Intent;scheme=freefire;package=com.dts.freefireth;end", fallback: "https://play.google.com/store/apps/details?id=com.dts.freefireth" },
       "pubg": { label: "PUBG Mobile", intent: "intent://#Intent;package=com.tencent.ig;end", fallback: "https://play.google.com/store/apps/details?id=com.tencent.ig" },
-      "youtube": { label: "YouTube", url: "https://www.youtube.com/" },
-      "ইউটিউব": { label: "YouTube", url: "https://www.youtube.com/" },
-      "tiktok": { label: "TikTok", url: "https://www.tiktok.com/" },
-      "টিকটক": { label: "TikTok", url: "https://www.tiktok.com/" },
-      "telegram": { label: "Telegram", url: "https://t.me/" },
-      "টেলিগ্রাম": { label: "Telegram", url: "https://t.me/" },
-      "facebook": { label: "Facebook", url: "https://www.facebook.com/" },
-      "ফেসবুক": { label: "Facebook", url: "https://www.facebook.com/" },
-      "instagram": { label: "Instagram", url: "https://www.instagram.com/" },
-      "whatsapp": { label: "WhatsApp", url: "https://wa.me/" },
-      "gmail": { label: "Gmail", url: "https://mail.google.com/" },
-      "maps": { label: "Google Maps", url: "https://maps.google.com/" },
-      "ম্যাপ": { label: "Google Maps", url: "https://maps.google.com/" }
+      "youtube": { label: "YouTube", url: "https://www.youtube.com/" }, "ইউটিউব": { label: "YouTube", url: "https://www.youtube.com/" },
+      "tiktok": { label: "TikTok", url: "https://www.tiktok.com/" }, "টিকটক": { label: "TikTok", url: "https://www.tiktok.com/" },
+      "telegram": { label: "Telegram", url: "https://t.me/" }, "টেলিগ্রাম": { label: "Telegram", url: "https://t.me/" },
+      "facebook": { label: "Facebook", url: "https://www.facebook.com/" }, "ফেসবুক": { label: "Facebook", url: "https://www.facebook.com/" },
+      "instagram": { label: "Instagram", url: "https://www.instagram.com/" }, "whatsapp": { label: "WhatsApp", url: "https://wa.me/" },
+      "gmail": { label: "Gmail", url: "https://mail.google.com/" }, "maps": { label: "Google Maps", url: "https://maps.google.com/" }, "ম্যাপ": { label: "Google Maps", url: "https://maps.google.com/" }
     };
 
     function renderCustomAppsList() {
-      const box = document.getElementById("customAppsList");
-      if (!box) return;
+      const box = document.getElementById("customAppsList"); if (!box) return;
       const entries = Object.entries(customApps);
       if (!entries.length) { box.innerHTML = '<div style="color:#94a3b8;">কোনো কাস্টম অ্যাপ শর্টকাট নেই।</div>'; return; }
       box.innerHTML = entries.map(([k, v]) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;background:#06142a;border:1px solid rgba(0,217,255,0.25);"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${escapeHtml(k)}</strong> → ${escapeHtml(v)}</span><button type="button" data-appdel="${escapeHtml(k)}" style="background:rgba(239,68,68,0.25);color:#fca5a5;border:none;border-radius:6px;padding:2px 7px;cursor:pointer;">✕</button></div>`).join("");
-      box.querySelectorAll("[data-appdel]").forEach(btn => {
-        btn.onclick = () => { delete customApps[btn.dataset.appdel]; localStorage.setItem(CUSTOM_APPS_KEY, JSON.stringify(customApps)); renderCustomAppsList(); };
-      });
+      box.querySelectorAll("[data-appdel]").forEach(btn => { btn.onclick = () => { delete customApps[btn.dataset.appdel]; localStorage.setItem(CUSTOM_APPS_KEY, JSON.stringify(customApps)); renderCustomAppsList(); }; });
     }
-
     document.getElementById("saveCustomAppBtn").onclick = () => {
       const name = (document.getElementById("customAppName").value || "").trim().toLowerCase();
       const url = (document.getElementById("customAppUrl").value || "").trim();
@@ -1116,19 +623,12 @@
       customApps[name] = url; localStorage.setItem(CUSTOM_APPS_KEY, JSON.stringify(customApps));
       document.getElementById("customAppName").value = ""; document.getElementById("customAppUrl").value = ""; renderCustomAppsList();
     };
-
     function launchExternalApp(entry) {
-      if (entry.intent) {
-        window.location.href = entry.intent;
-        if (entry.fallback) setTimeout(() => { if (!document.hidden) window.open(entry.fallback, "_blank", "noopener,noreferrer"); }, 1400);
-        return;
-      }
+      if (entry.intent) { window.location.href = entry.intent; if (entry.fallback) setTimeout(() => { if (!document.hidden) window.open(entry.fallback, "_blank", "noopener,noreferrer"); }, 1400); return; }
       if (entry.url) window.open(entry.url, "_blank", "noopener,noreferrer");
     }
-
     function tryHandleAppCommand(rawText, showInChat = false) {
-      const text = String(rawText || "").toLowerCase().trim();
-      if (!text) return false;
+      const text = String(rawText || "").toLowerCase().trim(); if (!text) return false;
       if (/(light mode|লাইট মোড)/i.test(text)) { applyTheme("light"); const msg = "লাইট মোড চালু করেছি।"; if (showInChat) { addBubble(rawText, "user"); addBubble(msg, "ai"); } speak(msg, { resumeAfter: shouldListen, lang: "bn" }); return true; }
       if (/(dark mode|ডার্ক মোড)/i.test(text)) { applyTheme("dark"); const msg = "ডার্ক মোড চালু করেছি।"; if (showInChat) { addBubble(rawText, "user"); addBubble(msg, "ai"); } speak(msg, { resumeAfter: shouldListen, lang: "bn" }); return true; }
       if (/(open chat|চ্যাট খোলো|চ্যাট ওপেন)/i.test(text)) { openChat(); return true; }
@@ -1136,8 +636,7 @@
       if (/(open profile|প্রোফাইল খোলো|প্রোফাইল ওপেন)/i.test(text)) { renderProfileUI(); profileModal.classList.add("open"); return true; }
       if (/(open settings|সেটিংস খোলো|সেটিংস ওপেন)/i.test(text)) { settingsModal.classList.add("open"); return true; }
       if (/(open media|মিডিয়া হাব|media hub)/i.test(text)) { mediaModal.classList.add("open"); return true; }
-      const openMatch = text.match(/^(?:open|ওপেন|খোলো|চালু করো|launch)\s+(.+)$/i);
-      if (!openMatch) return false;
+      const openMatch = text.match(/^(?:open|ওপেন|খোলো|চালু করো|launch)\s+(.+)$/i); if (!openMatch) return false;
       const target = openMatch[1].replace(/\b(game|গেম|app|অ্যাপ)\b/gi, "").trim();
       if (customApps[target]) { const reply = `${target} ওপেন করছি মাস্টার।`; if (showInChat) { addBubble(rawText, "user"); addBubble(reply, "ai"); } speak(reply, { resumeAfter: false, lang: "bn" }); launchExternalApp({ url: customApps[target].startsWith("intent://") ? "" : customApps[target], intent: customApps[target].startsWith("intent://") ? customApps[target] : "" }); return true; }
       const foundKey = Object.keys(BUILTIN_APPS).find(k => target.includes(k) || k.includes(target));
@@ -1148,41 +647,180 @@
       return true;
     }
 
-    // ================= VOICE ALARM & WAKE SYSTEM =================
-    const ALARM_STORAGE_KEY = "ai_voice_alarms_v1";
-    const alarmStrip = document.getElementById("alarmStrip"), alarmRingOverlay = document.getElementById("alarmRingOverlay"), alarmRingText = document.getElementById("alarmRingText"), stopAlarmBtn = document.getElementById("stopAlarmBtn"), snoozeAlarmBtn = document.getElementById("snoozeAlarmBtn");
-    let activeAlarms = JSON.parse(localStorage.getItem(ALARM_STORAGE_KEY) || "[]"), ringingAlarm = null, alarmLoopTimer = null, alarmAudioCtx = null;
+    // ================= TASK-AWARE VOICE ALARM & REMINDER SYSTEM =================
+    const ALARM_STORAGE_KEY = "ai_voice_alarms_v2";
+    const alarmStrip = document.getElementById("alarmStrip");
+    const alarmRingOverlay = document.getElementById("alarmRingOverlay");
+    const alarmRingTitle = document.getElementById("alarmRingTitle");
+    const alarmRingText = document.getElementById("alarmRingText");
+    const stopAlarmBtn = document.getElementById("stopAlarmBtn");
+    const snoozeAlarmBtn = document.getElementById("snoozeAlarmBtn");
+
+    let activeAlarms = JSON.parse(localStorage.getItem(ALARM_STORAGE_KEY) || "[]");
+    let ringingAlarm = null, alarmLoopTimer = null, alarmAudioCtx = null;
+
     function saveAlarms() { localStorage.setItem(ALARM_STORAGE_KEY, JSON.stringify(activeAlarms)); renderAlarmStrip(); }
-    function bnDigitsToEn(str) { const map = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" }; return String(str || "").replace(/[০-৯]/g, d => map[d]); }
-    function wordToNumber(token) { const t = bnDigitsToEn(String(token || "").trim().toLowerCase()); if (/^\d+(\.\d+)?$/.test(t)) return parseFloat(t); const map = { "এক": 1, "one": 1, "দুই": 2, "two": 2, "তিন": 3, "three": 3, "চার": 4, "four": 4, "পাঁচ": 5, "five": 5, "ছয়": 6, "six": 6, "সাত": 7, "seven": 7, "আট": 8, "eight": 8, "নয়": 9, "nine": 9, "দশ": 10, "ten": 10, "আধা": 0.5, "half": 0.5 }; return map[t] ?? null; }
+    function bnDigitsToEn(str) {
+      const map = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
+      return String(str || "").replace(/[০-৯]/g, d => map[d]);
+    }
+    function wordToNumber(token) {
+      const t = bnDigitsToEn(String(token || "").trim().toLowerCase());
+      if (/^\d+(\.\d+)?$/.test(t)) return parseFloat(t);
+      const map = { "এক": 1, "one": 1, "দুই": 2, "two": 2, "তিন": 3, "three": 3, "চার": 4, "four": 4, "পাঁচ": 5, "five": 5, "ছয়": 6, "six": 6, "সাত": 7, "seven": 7, "আট": 8, "eight": 8, "নয়": 9, "nine": 9, "দশ": 10, "ten": 10, "আধা": 0.5, "half": 0.5 };
+      return map[t] ?? null;
+    }
+
+    function extractTaskFromReminderText(rawText, timeMatchStr) {
+      let task = String(rawText || "").trim();
+      if (timeMatchStr) task = task.replace(timeMatchStr, " ");
+      task = task
+        .replace(/^(?:আমাকে|আমারে|মাস্টার)?\s*(?:একটু|দয়া করে)?\s*(?:মনে\s*(?:কইরা|করে|করিয়ে)?\s*(?:দিও|দিবেন|দিবা|দাও|রাখো)|রিমাইন্ডার\s*(?:দাও|সেট\s*করো)|অ্যালার্ম\s*(?:দাও|সেট\s*করো)|এলার্ম\s*(?:দাও|সেট\s*করো)|remind\s*me|set\s*(?:an?\s*)?(?:alarm|reminder))\s*/i, "")
+        .replace(/\b(?:পরে|পর|এর\s*পর|later|in)\b/gi, " ")
+        .replace(/\b(?:মনে\s*(?:কইরা|করে|করিয়ে)?\s*(?:দিও|দিবেন|দিবা|দাও|রাখো)|কইরা\s*দিও|করে\s*দিও|বলবা|বলিও|ডাইকো|ডাকবা|অ্যালার্ম\s*দিও|এলার্ম\s*দিও|remind\s*me)\b/gi, " ")
+        .replace(/\s+/g, " ")
+        .replace(/^[,.\-–:\s]+|[,.\-–:\s]+$/g, "")
+        .trim();
+
+      if (!task) return "";
+      if (/^(?:যামু|যাব|যাবো|করমু|করবো|খামু|খাবো)$/i.test(task)) return task;
+      return task;
+    }
+
+    function buildReminderSpokenMessage(task) {
+      const cleanTask = String(task || "").trim();
+      if (!cleanTask) return "মাস্টার, আপনার সময় হয়েছে!";
+      if (/(যামু|যাব|যাবো|যাওয়া|go\s+to|visit)/i.test(cleanTask)) {
+        const place = cleanTask.replace(/\b(যামু|যাব|যাবো|যাওয়া|দিবো|করবো)\b/gi, "").trim();
+        return place ? `মাস্টার, আপনার সময় হয়েছে! আপনি এখন ${place} যান।` : `মাস্টার, আপনার সময় হয়েছে! আপনি এখন ${cleanTask}।`;
+      }
+      return `মাস্টার, আপনার সময় হয়েছে! ${cleanTask}।`;
+    }
+
     function parseAlarmCommand(rawText) {
-      const text = bnDigitsToEn(String(rawText || "")).toLowerCase().trim();
+      const original = String(rawText || "").trim();
+      const text = bnDigitsToEn(original).toLowerCase().trim();
       if (!text) return null;
-      if (/(সব এলার্ম|এলার্ম বন্ধ|অ্যালার্ম বন্ধ|cancel alarm|stop alarm|clear alarm)/i.test(text)) return { action: "clear" };
-      const hasAlarmWord = /(এলার্ম|অ্যালার্ম|alarm|ঘুম|উঠ|ভাঙ্গা|ভাঙা|ডাক|wake|remind)/i.test(text);
-      const relMatch = text.match(/(?:([০-৯\d]+(?:\.\d+)?|এক|দুই|তিন|চার|পাঁচ|ছয়|সাত|আট|নয়|দশ|আধা|one|two|three|four|five|six|seven|eight|nine|ten|half))\s*(সেকেন্ড|sec|seconds?|মিনিট|min|mins|minutes?|ঘণ্টা|ঘন্টা|hour|hours|hr|hrs)/i);
-      if (relMatch && (hasAlarmWord || /(পরে|পর|later|in\s)/i.test(text))) {
-        const num = wordToNumber(relMatch[1]); const unit = relMatch[2].toLowerCase();
+      if (/(সব এলার্ম|এলার্ম বন্ধ|অ্যালার্ম বন্ধ|রিমাইন্ডার বন্ধ|cancel alarm|stop alarm|clear alarm)/i.test(text)) return { action: "clear" };
+
+      const hasTriggerWord = /(এলার্ম|অ্যালার্ম|alarm|রিমাইন্ডার|reminder|ঘুম|উঠ|ভাঙ্গা|ভাঙা|ডাক|wake|remind|মনে\s*(?:কইরা|করে|করিয়ে)|কইরা\s*দিও|করে\s*দিও)/i.test(text);
+      const relMatch = original.match(/(?:([০-৯\d]+(?:\.\d+)?|এক|দুই|তিন|চার|পাঁচ|ছয়|সাত|আট|নয়|দশ|আধা|one|two|three|four|five|six|seven|eight|nine|ten|half))\s*(সেকেন্ড|sec|seconds?|মিনিট|min|mins|minutes?|ঘণ্টা|ঘন্টা|hour|hours|hr|hrs)/i);
+
+      if (relMatch && (hasTriggerWord || /(পরে|পর|later|in\s)/i.test(text))) {
+        const num = wordToNumber(relMatch[1]);
+        const unit = relMatch[2].toLowerCase();
         if (num && num > 0) {
           let ms = 0, label = "";
           if (unit.startsWith("সেক") || unit.startsWith("sec")) { ms = num * 1000; label = `${num} সেকেন্ড`; }
           else if (unit.startsWith("মিনি") || unit.startsWith("min")) { ms = num * 60 * 1000; label = `${num} মিনিট`; }
           else { ms = num * 60 * 60 * 1000; label = `${num} ঘণ্টা`; }
-          return { action: "set", targetTs: Date.now() + ms, label };
+          const task = extractTaskFromReminderText(original, relMatch[0]);
+          return { action: "set", targetTs: Date.now() + ms, label, task };
         }
       }
       return null;
     }
+
     function playAlarmBeep() {
-      try { const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return; if (!alarmAudioCtx) alarmAudioCtx = new AudioCtx(); const ctx = alarmAudioCtx; if (ctx.state === "suspended") ctx.resume().catch(() => {}); const now = ctx.currentTime; [0, 0.22, 0.44].forEach((offset, i) => { const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = "sawtooth"; osc.frequency.setValueAtTime(i % 2 === 0 ? 880 : 1174, now + offset); gain.gain.setValueAtTime(0.08, now + offset); gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18); osc.connect(gain); gain.connect(ctx.destination); osc.start(now + offset); osc.stop(now + offset + 0.2); }); } catch (_) {}
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return;
+        if (!alarmAudioCtx) alarmAudioCtx = new AudioCtx();
+        const ctx = alarmAudioCtx; if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        const now = ctx.currentTime;
+        [0, 0.22, 0.44].forEach((offset, i) => {
+          const osc = ctx.createOscillator(); const gain = ctx.createGain();
+          osc.type = "sawtooth"; osc.frequency.setValueAtTime(i % 2 === 0 ? 880 : 1174, now + offset);
+          gain.gain.setValueAtTime(0.08, now + offset); gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(now + offset); osc.stop(now + offset + 0.2);
+        });
+      } catch (_) {}
     }
-    function stopRingingAlarm() { ringingAlarm = null; if (alarmLoopTimer) { clearInterval(alarmLoopTimer); alarmLoopTimer = null; } alarmRingOverlay.classList.remove("show"); if ("speechSynthesis" in window) window.speechSynthesis.cancel(); isSpeaking = false; if (shouldListen) scheduleRestart(250); }
+
+    function requestNotificationPermissionIfNeeded() {
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+    }
+
+    function showSystemReminderNotification(alarm) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      try { new Notification("AI_ASSISTANT রিমাইন্ডার", { body: buildReminderSpokenMessage(alarm.task) }); } catch (_) {}
+    }
+
+    function stopRingingAlarm() {
+      ringingAlarm = null;
+      if (alarmLoopTimer) { clearInterval(alarmLoopTimer); alarmLoopTimer = null; }
+      alarmRingOverlay.classList.remove("show");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      isSpeaking = false;
+      if (shouldListen) scheduleRestart(250);
+    }
     stopAlarmBtn.onclick = stopRingingAlarm;
-    snoozeAlarmBtn.onclick = () => { stopRingingAlarm(); activeAlarms.push({ id: "alm_" + Date.now(), targetTs: Date.now() + 5 * 60 * 1000, label: "Snooze 5m" }); saveAlarms(); speak("৫ মিনিট পর আবার ডাকবো মাস্টার।", { resumeAfter: shouldListen, lang: "bn" }); };
-    function triggerAlarm(alarm) { ringingAlarm = alarm; alarmRingText.textContent = `মাস্টার উঠুন, মাস্টার উঠুন! (${alarm.label})`; alarmRingOverlay.classList.add("show"); const fireOnce = () => { if (!ringingAlarm) return; playAlarmBeep(); speak("মাস্টার উঠুন, মাস্টার উঠুন!", { resumeAfter: false, lang: "bn" }); }; fireOnce(); if (alarmLoopTimer) clearInterval(alarmLoopTimer); alarmLoopTimer = setInterval(fireOnce, 4500); }
-    function renderAlarmStrip() { if (!activeAlarms.length) { alarmStrip.classList.remove("show"); alarmStrip.innerHTML = ""; return; } const now = Date.now(); alarmStrip.classList.add("show"); alarmStrip.innerHTML = activeAlarms.map(a => { const remSec = Math.max(0, Math.round((a.targetTs - now) / 1000)); const h = Math.floor(remSec / 3600), m = Math.floor((remSec % 3600) / 60), s = remSec % 60; const remTxt = h > 0 ? `${h}h ${m}m` : m > 0 ? `${m}m ${s}s` : `${s}s`; return `<div class="alarm-chip">⏰ ${escapeHtml(a.label)} (${remTxt})<button type="button" data-aid="${escapeHtml(a.id)}">✕</button></div>`; }).join(""); alarmStrip.querySelectorAll("[data-aid]").forEach(btn => { btn.onclick = () => { activeAlarms = activeAlarms.filter(x => x.id !== btn.dataset.aid); saveAlarms(); }; }); }
-    setInterval(() => { const now = Date.now(); let changed = false; const due = []; activeAlarms = activeAlarms.filter(a => { if (now >= a.targetTs) { due.push(a); changed = true; return false; } return true; }); if (changed) saveAlarms(); else renderAlarmStrip(); if (due.length && !ringingAlarm) triggerAlarm(due[0]); }, 1000);
-    function tryHandleAlarmCommand(text, showInChat = false) { const parsed = parseAlarmCommand(text); if (!parsed) return false; if (parsed.action === "clear") { activeAlarms = []; saveAlarms(); stopRingingAlarm(); const msg = "সব অ্যালার্ম বন্ধ করে দিয়েছি মাস্টার।"; if (showInChat) { addBubble(text, "user"); addBubble(msg, "ai"); } speak(msg, { resumeAfter: shouldListen, lang: "bn" }); return true; } if (parsed.action === "set") { activeAlarms.push({ id: "alm_" + Date.now(), targetTs: parsed.targetTs, label: parsed.label }); saveAlarms(); const reply = `ঠিক আছে মাস্টার, ${parsed.label} পর অ্যালার্ম সেট করেছি।`; if (showInChat) { addBubble(text, "user"); chatHistory.push({ role: "user", text }); addBubble(reply, "ai"); chatHistory.push({ role: "model", text: reply }); } speak(reply, { resumeAfter: shouldListen, lang: "bn" }); return true; } return false; }
+    snoozeAlarmBtn.onclick = () => {
+      const task = ringingAlarm?.task || "";
+      stopRingingAlarm();
+      activeAlarms.push({ id: "alm_" + Date.now(), targetTs: Date.now() + 5 * 60 * 1000, label: "Snooze 5m", task });
+      saveAlarms();
+      speak("৫ মিনিট পর আবার মনে করিয়ে দেবো মাস্টার।", { resumeAfter: shouldListen, lang: "bn" });
+    };
+
+    function triggerAlarm(alarm) {
+      ringingAlarm = alarm;
+      const spoken = buildReminderSpokenMessage(alarm.task);
+      alarmRingTitle.textContent = alarm.task ? `⏰ ${alarm.task}` : "মাস্টার, সময় হয়েছে!";
+      alarmRingText.textContent = spoken;
+      alarmRingOverlay.classList.add("show");
+      showSystemReminderNotification(alarm);
+      const fireOnce = () => { if (!ringingAlarm) return; playAlarmBeep(); speak(spoken, { resumeAfter: false, lang: "bn" }); };
+      fireOnce();
+      if (alarmLoopTimer) clearInterval(alarmLoopTimer);
+      alarmLoopTimer = setInterval(fireOnce, 5200);
+    }
+
+    function renderAlarmStrip() {
+      if (!activeAlarms.length) { alarmStrip.classList.remove("show"); alarmStrip.innerHTML = ""; return; }
+      const now = Date.now();
+      alarmStrip.classList.add("show");
+      alarmStrip.innerHTML = activeAlarms.map(a => {
+        const remSec = Math.max(0, Math.round((a.targetTs - now) / 1000));
+        const h = Math.floor(remSec / 3600), m = Math.floor((remSec % 3600) / 60), s = remSec % 60;
+        const remTxt = h > 0 ? `${h}h ${m}m` : m > 0 ? `${m}m ${s}s` : `${s}s`;
+        const tag = a.task ? `${a.task} • ${remTxt}` : `${a.label} (${remTxt})`;
+        return `<div class="alarm-chip">⏰ <span>${escapeHtml(tag)}</span><button type="button" data-aid="${escapeHtml(a.id)}">✕</button></div>`;
+      }).join("");
+      alarmStrip.querySelectorAll("[data-aid]").forEach(btn => { btn.onclick = () => { activeAlarms = activeAlarms.filter(x => x.id !== btn.dataset.aid); saveAlarms(); }; });
+    }
+
+    setInterval(() => {
+      const now = Date.now(); let changed = false; const due = [];
+      activeAlarms = activeAlarms.filter(a => { if (now >= a.targetTs) { due.push(a); changed = true; return false; } return true; });
+      if (changed) saveAlarms(); else renderAlarmStrip();
+      if (due.length && !ringingAlarm) triggerAlarm(due[0]);
+    }, 1000);
+
+    function tryHandleAlarmCommand(text, showInChat = false) {
+      const parsed = parseAlarmCommand(text);
+      if (!parsed) return false;
+      if (parsed.action === "clear") {
+        activeAlarms = []; saveAlarms(); stopRingingAlarm();
+        const msg = "সব রিমাইন্ডার ও অ্যালার্ম বন্ধ করে দিয়েছি মাস্টার।";
+        if (showInChat) { addBubble(text, "user"); addBubble(msg, "ai"); }
+        speak(msg, { resumeAfter: shouldListen, lang: "bn" });
+        return true;
+      }
+      if (parsed.action === "set") {
+        requestNotificationPermissionIfNeeded();
+        activeAlarms.push({ id: "alm_" + Date.now(), targetTs: parsed.targetTs, label: parsed.label, task: parsed.task });
+        saveAlarms();
+        const reply = parsed.task
+          ? `ঠিক আছে মাস্টার, ${parsed.label} পর "${parsed.task}"-এর কথা মনে করিয়ে দেবো।`
+          : `ঠিক আছে মাস্টার, ${parsed.label} পর অ্যালার্ম সেট করেছি।`;
+        if (showInChat) { addBubble(text, "user"); chatHistory.push({ role: "user", text }); addBubble(reply, "ai"); chatHistory.push({ role: "model", text: reply }); }
+        speak(reply, { resumeAfter: shouldListen, lang: "bn" });
+        return true;
+      }
+      return false;
+    }
 
     // ================= EXISTING APP CODE =================
     const THEME_KEY = "ai_theme_mode";
@@ -1294,19 +932,13 @@
     setInterval(updateClock, 1000); updateClock();
 
     function pauseRecognitionForSpeech() { clearRestartTimer(); clearSilenceTimer(); pendingTranscript = ""; if (recognition && isRecognizing) { try { recognition.abort(); } catch (_) {} } }
-    function speak(text, options = {}) { const resumeAfter = options.resumeAfter !== false; if (!("speechSynthesis" in window)) return; const clean = String(text || "").replace(/[*#_`]/g, "").trim(); if (!clean) return; isSpeaking = true; pauseRecognitionForSpeech(); window.speechSynthesis.cancel(); const utter = new SpeechSynthesisUtterance(clean); utter.lang = (options.lang || detectLanguage(clean)) === "en" ? "en-US" : "bn-BD"; utter.rate = 1.12; const finish = () => { isSpeaking = false; if (!ringingAlarm && shouldListen && resumeAfter) scheduleRestart(260); }; utter.onstart = () => setState("speaking", `${BRAND_NAME} SPEAKING...`, "Tap mic to interrupt"); utter.onend = finish; utter.onerror = finish; window.speechSynthesis.speak(utter); }
+    function speak(text, options = {}) { const resumeAfter = options.resumeAfter !== false; if (!("speechSynthesis" in window)) return; const clean = String(text || "").replace(/[*#_`]/g, "").trim(); if (!clean) return; isSpeaking = true; pauseRecognitionForSpeech(); window.speechSynthesis.cancel(); const utter = new SpeechSynthesisUtterance(clean); utter.lang = (options.lang || detectLanguage(clean)) === "en" ? "en-US" : "bn-BD"; utter.rate = 1.08; const finish = () => { isSpeaking = false; if (!ringingAlarm && shouldListen && resumeAfter) scheduleRestart(260); }; utter.onstart = () => setState("speaking", `${BRAND_NAME} SPEAKING...`, "Tap mic to interrupt"); utter.onend = finish; utter.onerror = finish; window.speechSynthesis.speak(utter); }
 
     function addBubble(text, who, photoDataUrl = "") { const el = document.createElement("div"); el.className = "bubble " + who; if (photoDataUrl) { const img = document.createElement("img"); img.src = photoDataUrl; el.appendChild(img); } if (text) { const d = document.createElement("div"); d.textContent = text; el.appendChild(d); } chatLog.appendChild(el); chatLog.scrollTop = chatLog.scrollHeight; }
 
     function clearAttachedPhoto() { attachedPhoto = null; chatPhotoInput.value = ""; chatAttachThumb.src = ""; chatAttachName.textContent = ""; chatAttachBar.classList.remove("has-photo"); }
     function compressImageFile(file, maxSide = 960, quality = 0.78) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onerror = reject; reader.onload = () => { const img = new Image(); img.onerror = reject; img.onload = () => { let { width, height } = img; if (width > maxSide || height > maxSide) { if (width >= height) { height = Math.round((height * maxSide) / width); width = maxSide; } else { width = Math.round((width * maxSide) / height); height = maxSide; } } const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height; canvas.getContext("2d").drawImage(img, 0, 0, width, height); const dataUrl = canvas.toDataURL("image/jpeg", quality); resolve({ name: file.name, mimeType: "image/jpeg", dataUrl, base64: dataUrl.split(",")[1] || "" }); }; img.src = reader.result; }; reader.readAsDataURL(file); }); }
-    chatPhotoInput.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0]; if (!file) return;
-      attachedPhoto = await compressImageFile(file);
-      lastUploadedPhoto = attachedPhoto;
-      editState = { grayscale: 0, sepia: 0, brightness: 100, contrast: 100, saturate: 100, blur: 0, rotate: 0, flipX: 1 };
-      chatAttachThumb.src = attachedPhoto.dataUrl; chatAttachName.textContent = attachedPhoto.name; chatAttachBar.classList.add("has-photo");
-    });
+    chatPhotoInput.addEventListener("change", async (e) => { const file = e.target.files?.[0]; if (!file) return; attachedPhoto = await compressImageFile(file); lastUploadedPhoto = attachedPhoto; editState = { grayscale: 0, sepia: 0, brightness: 100, contrast: 100, saturate: 100, blur: 0, rotate: 0, flipX: 1 }; chatAttachThumb.src = attachedPhoto.dataUrl; chatAttachName.textContent = attachedPhoto.name; chatAttachBar.classList.add("has-photo"); });
     chatAttachClear.addEventListener("click", clearAttachedPhoto);
 
     async function sendMessage(prompt, photo = null, options = {}) {
@@ -1359,7 +991,7 @@
     document.querySelectorAll("#langChips .chip-btn").forEach(b => { b.onclick = () => applyLangPreference(b.dataset.lang); });
     document.querySelectorAll("#voiceChips .chip-btn").forEach(b => { b.onclick = () => { voicePreference = b.dataset.voice; localStorage.setItem("ai_voice_pref", voicePreference); syncPreferenceUI(); }; });
     document.getElementById("langCard").onclick = () => { const order = ["auto", "bn", "en"]; applyLangPreference(order[(order.indexOf(langPreference) + 1) % 3]); };
-    document.getElementById("testVoiceBtn").onclick = () => speak("হ্যালো মাস্টার, ইমেজ এডিট, ভয়েস এবং অ্যাপ কমান্ড সক্রিয় আছে।", { resumeAfter: shouldListen, lang: "bn" });
+    document.getElementById("testVoiceBtn").onclick = () => speak("হ্যালো মাস্টার, কাজভিত্তিক রিমাইন্ডার, ইমেজ এডিট এবং অ্যাপ কমান্ড সক্রিয় আছে।", { resumeAfter: shouldListen, lang: "bn" });
 
     function stopAutoLive() { if (autoLiveTimer) { clearInterval(autoLiveTimer); autoLiveTimer = null; } toggleAutoLiveBtn.textContent = "🟢 Auto Live: OFF"; toggleAutoLiveBtn.classList.remove("active-live"); }
     function stopLiveStream() { stopAutoLive(); if (liveStream) { liveStream.getTracks().forEach(t => t.stop()); liveStream = null; } liveMode = "none"; screenPreview.style.display = "none"; screenStatusEl.textContent = "Live screen"; }
@@ -1384,7 +1016,7 @@
       if (tryHandleAppCommand(text, true)) return;
       sendMessage(text);
     }
-    function initRecognition() { if (!SpeechRec) return; recognition = new SpeechRec(); recognition.continuous = true; recognition.interimResults = true; recognition.onstart = () => { isRecognizing = true; if (!isSpeaking && !isThinking) setState("listening", "LISTENING...", 'বলুন "ব্ল্যাক অ্যান্ড হোয়াইট করো" বা "ওপেন ফ্রি ফায়ার"'); }; recognition.onresult = (e) => { if (!shouldListen || isSpeaking || isThinking) return; let finalText = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const c = (e.results[i][0]?.transcript || "").trim(); if (e.results[i].isFinal) finalText += " " + c; } if (finalText) { pendingTranscript = (pendingTranscript + " " + finalText).trim(); clearSilenceTimer(); silenceTimer = setTimeout(flushPendingTranscript, 650); } }; recognition.onerror = () => { isRecognizing = false; if (shouldListen) scheduleRestart(500); }; recognition.onend = () => { isRecognizing = false; if (pendingTranscript) { flushPendingTranscript(); return; } if (shouldListen) scheduleRestart(250); }; }
+    function initRecognition() { if (!SpeechRec) return; recognition = new SpeechRec(); recognition.continuous = true; recognition.interimResults = true; recognition.onstart = () => { isRecognizing = true; if (!isSpeaking && !isThinking) setState("listening", "LISTENING...", 'বলুন "এক মিনিট পর দোকানে যাব, মনে করিয়ে দিও"'); }; recognition.onresult = (e) => { if (!shouldListen || isSpeaking || isThinking) return; let finalText = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const c = (e.results[i][0]?.transcript || "").trim(); if (e.results[i].isFinal) finalText += " " + c; } if (finalText) { pendingTranscript = (pendingTranscript + " " + finalText).trim(); clearSilenceTimer(); silenceTimer = setTimeout(flushPendingTranscript, 650); } }; recognition.onerror = () => { isRecognizing = false; if (shouldListen) scheduleRestart(500); }; recognition.onend = () => { isRecognizing = false; if (pendingTranscript) { flushPendingTranscript(); return; } if (shouldListen) scheduleRestart(250); }; }
     function toggleMicAction() { if (ringingAlarm) { stopRingingAlarm(); return; } if (isSpeaking) { window.speechSynthesis.cancel(); isSpeaking = false; scheduleRestart(150); return; } if (!shouldListen || !isRecognizing) startListening(); else stopListening(false); }
 
     let dragActive = false, dragMoved = false, dragStartX = 0, dragStartY = 0, micStartLeft = 0, micStartTop = 0;
@@ -1393,7 +1025,10 @@
     micBtn.addEventListener("pointermove", (e) => { if (!dragActive) return; const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY; if (Math.hypot(dx, dy) > 6) dragMoved = true; if (dragMoved) applyMicPos(micStartLeft + dx, micStartTop + dy); });
     micBtn.addEventListener("pointerup", (e) => { if (!dragActive) return; dragActive = false; if (!dragMoved) toggleMicAction(); });
 
-    window.addEventListener("load", () => { renderProfileUI(); syncPreferenceUI(); updateMemoriesBadge(); renderAlarmStrip(); renderCustomAppsList(); renderContactList(); initRecognition(); startListening(); document.addEventListener("click", () => { if (shouldListen && !isRecognizing && !isSpeaking && !isThinking && !ringingAlarm) startListening(); }, { once: true }); });
+    window.addEventListener("load", () => {
+      renderProfileUI(); syncPreferenceUI(); updateMemoriesBadge(); renderAlarmStrip(); renderCustomAppsList(); renderContactList(); initRecognition(); startListening();
+      document.addEventListener("click", () => { requestNotificationPermissionIfNeeded(); if (shouldListen && !isRecognizing && !isSpeaking && !isThinking && !ringingAlarm) startListening(); }, { once: true });
+    });
   </script>
 
   <!-- Firebase Realtime Database Direct Messages (1-to-1) -->
@@ -1413,8 +1048,7 @@
     };
 
     const myId = localStorage.getItem("ai_msg_sender");
-    let usersMap = {};
-    let unsubRoom = null;
+    let usersMap = {}, unsubRoom = null;
     const makeRoomId = (a, b) => [String(a || ""), String(b || "")].sort().join("__");
     const escapeText = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const displayNameOf = (uid) => (usersMap[uid]?.name && String(usersMap[uid].name).trim()) || uid;
